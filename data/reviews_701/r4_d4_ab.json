@@ -1,0 +1,170 @@
+[
+ {
+  "n": 1,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 2,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 3,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 4,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 5,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 6,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 7,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 8,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 9,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 10,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 11,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 12,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 13,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 14,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 15,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 16,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 17,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 18,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 19,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 20,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 21,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 22,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 23,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 24,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 25,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 26,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 27,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 28,
+  "verdict": "FLAWED",
+  "issue": "The explanation's first sentence ('Speed of patching does not determine priority') addresses a distractor that does not exist in the options; the remaining sentences correctly reject the other options.",
+  "fix": "Replace the stray sentence with an explanation of why the other options fail (e.g., vendors do not rescore a customer's environment, equal base scores do not make findings unrankable, and the isolated lab appliance has lower exposure and criticality)."
+ }
+]

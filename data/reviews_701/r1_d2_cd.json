@@ -1,0 +1,134 @@
+[
+ {
+  "n": 1,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 2,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 3,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 4,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 5,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 6,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 7,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 8,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 9,
+  "verdict": "MIS_SCOPED",
+  "issue": "Shadow IT is listed under objective 2.1 (threat actors), not 2.3 (vulnerability types). The stem also asks about an 'attack surface', which belongs to 2.2.",
+  "fix": "Remap to objective 2.1 (shadow IT threat actor) or rewrite the stem to ask about a vulnerability type such as cloud-specific or misconfiguration under 2.3."
+ },
+ {
+  "n": 10,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 11,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 12,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 13,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 14,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 15,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 16,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 17,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 18,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 19,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 20,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 21,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 22,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ }
+]

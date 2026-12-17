@@ -1,0 +1,74 @@
+[
+ {
+  "n": 1,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 2,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 3,
+  "verdict": "MIS_SCOPED",
+  "issue": "Defense in depth is not one of the concepts enumerated in objective 1.1 (control categories and types) or 1.2 (CIA, non-repudiation, AAA, gap analysis, Zero Trust, physical security, deception/disruption). The stem describes layered controls failing safely, which is a general security concept rather than a control category/type comparison.",
+  "fix": "Either re-scope the item to a concept actually listed in 1.1/1.2 (e.g., ask which control type the endpoint detection or segmentation represents, or reframe around Zero Trust/gap analysis), or move the item to an objective where defense in depth is explicitly in scope."
+ },
+ {
+  "n": 4,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 5,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 6,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 7,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 8,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 9,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 10,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 11,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 12,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ }
+]

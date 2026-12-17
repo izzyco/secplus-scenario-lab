@@ -1,389 +1,357 @@
 {
-  "cluster": "d2_ab",
-  "questions": [
-    {
-      "set": "A",
-      "domain": "2.0",
-      "objective": "2.1",
-      "difficulty": "easy",
-      "stem": "A vulnerability analyst at a regional manufacturer is triaging this month's scan. One finding is a critical-rated flaw on a server isolated in an offline lab segment holding no business data, and another is a medium-rated flaw on the internet-facing VPN appliance that the vendor confirms is being exploited in the wild. Which finding should be remediated first?",
-      "options": [
-        "The internet-facing flaw that is being actively exploited",
-        "The critical-rated server flaw, since severity scores outrank exposure",
-        "The server flaw, because isolated segments still require first priority",
-        "Both flaws can wait for the quarterly patch window"
-      ],
-      "answer": 0,
-      "explanation": "Vulnerability prioritization weighs exposure, actual exploitation, and business impact rather than base severity alone. The medium-rated flaw on the internet-facing appliance is being exploited in the wild, while the critical-rated flaw sits on an isolated segment with no data, so its real risk is much lower. Waiting for the quarterly patch window leaves an actively exploited edge device open, and giving the isolated flaw top priority ignores its low likelihood and impact.",
-      "takeaway": "Prioritize vulnerabilities by exposure, exploitability, and business impact, not by CVSS alone."
-    },
-    {
-      "set": "A",
-      "domain": "2.0",
-      "objective": "2.1",
-      "difficulty": "hard",
-      "stem": "A security manager at a teaching hospital asks why the team is treating a CVSS 6.5 flaw as more urgent than a CVSS 9.1 flaw. The analyst notes the 9.1 flaw sits in a legacy database with no internet exposure and requires authenticated local access, while the 6.5 flaw is on a patient portal and has public exploit code. Which explanation should the analyst give?",
-      "options": [
-        "The lower score should be ignored because CVSS scores are not comparable across products",
-        "The higher score should win because CVSS base scores already include exposure and exploit maturity",
-        "CVSS base scores measure severity, but exposure and exploit availability raise the portal flaw's actual risk",
-        "The database flaw should be patched first because authenticated local access is the most common attack path"
-      ],
-      "answer": 2,
-      "explanation": "CVSS base scores describe the intrinsic severity of a flaw, not the organization's contextual risk. The portal flaw is internet-facing with public exploit code, which raises its likelihood, while the higher-scored database flaw requires authenticated local access and is not exposed, lowering its likelihood. Base scores are comparable across products, so the lower score should not be discarded outright, and exploit maturity sits in the Temporal or Threat metric group while site-specific conditions sit in the Environmental group, which means base severity alone cannot set priority. An authenticated local path is not automatically the most likely route here.",
-      "takeaway": "CVSS base scores measure severity; contextual risk needs exposure, exploit maturity, and impact."
-    },
-    {
-      "set": "A",
-      "domain": "2.0",
-      "objective": "2.2",
-      "difficulty": "easy",
-      "stem": "A payroll administrator at a regional hospital typed one letter wrong in an email address and sent a spreadsheet of employee Social Security numbers to an unknown external recipient. The error surfaced during a routine audit, and logs show no unusual logins, downloads, or attempts to conceal the message. How should the incident report classify this threat actor?",
-      "options": [
-        "Malicious insider motivated by revenge",
-        "Accidental insider whose action was unintentional",
-        "Organized crime group seeking financial gain",
-        "Competitor conducting espionage against the hospital"
-      ],
-      "answer": 1,
-      "explanation": "The actor is an accidental or unintentional insider: human error caused the exposure, and there is no sign of intent or concealment. A malicious insider implies deliberate action for revenge or gain, which the audit and logs do not support. Organized crime and competitor espionage require a motive and collection activity that are absent from this incident.",
-      "takeaway": "An insider who causes a breach through error, with no intent, is an accidental insider."
-    },
-    {
-      "set": "A",
-      "domain": "2.0",
-      "objective": "2.2",
-      "difficulty": "medium",
-      "stem": "An energy utility's public website was defaced overnight and internal emails criticizing its emissions permits were posted online. The intruders left a manifesto about environmental policy, took no customer payment data, and made no ransom demand. The utility's CISO must brief the board on the most likely threat actor profile. Which actor and motivation best fit the evidence?",
-      "options": [
-        "Organized crime seeking extortion through data sale",
-        "A state-sponsored group conducting long-term espionage",
-        "An accidental insider leaking data without intent",
-        "Hacktivists driven by ideological and political motives"
-      ],
-      "answer": 3,
-      "explanation": "Defacement with a policy manifesto and no financial demand points to hacktivists driven by ideological and political motives. Organized crime extortion would include a ransom demand or data sale, and state-sponsored espionage would be covert and focused on stealing intellectual property rather than publishing a public statement. An accidental insider would not deface a website or leave a manifesto.",
-      "takeaway": "Hacktivists act on ideology and seek attention, not ransom."
-    },
-    {
-      "set": "A",
-      "domain": "2.0",
-      "objective": "2.3",
-      "difficulty": "medium",
-      "stem": "Staff at a university health plan received an email that appeared to come from the benefits vendor, containing only a QR code and a short message to scan it to reactivate payroll deductions. A payroll administrator scanned the code with a personal phone and arrived at a page requesting her single sign-on credentials. Which threat vector should the awareness team document?",
-      "options": [
-        "Attachment-based vector using a malicious macro document",
-        "External media vector using a dropped USB device",
-        "Image-based vector using a QR code to move the phish to a personal device",
-        "Human-based vector using a visitor impersonation at the front desk"
-      ],
-      "answer": 2,
-      "explanation": "This is image-based phishing, often called quishing: the QR code moves the victim from a corporate email message to a personal phone, outside email URL filtering, where she can enter credentials. There is no attachment with a macro, no removable media, and no in-person visitor involved. Training should cover QR codes in messages as a credential-phishing route, not just links and attachments.",
-      "takeaway": "QR codes in messages are image-based phishing and belong in awareness training."
-    },
-    {
-      "set": "A",
-      "domain": "2.0",
-      "objective": "2.3",
-      "difficulty": "hard",
-      "stem": "A logistics provider's monitoring vendor uses a shared remote-support account with a static password and no MFA. On Saturday night, an international IP logged in through that account, created a scheduled task, and moved laterally to the warehouse ticketing server. The vendor says none of its technicians were working. Which threat vector and source should the incident report name?",
-      "options": [
-        "Supply chain vector through third-party remote access credentials",
-        "External media vector through a malicious USB device",
-        "Endpoint vector through a built-in administrator tool",
-        "Network vector through a rogue wireless access point"
-      ],
-      "answer": 0,
-      "explanation": "The initial access came through a third-party remote-support account, which is a supply chain vector arising from an MSP relationship. The attacker used built-in tools after logging in, but that is the method of lateral movement, not the entry vector, and the report should not mislabel it as an endpoint vector. There is no USB device and no rogue wireless access point in the evidence.",
-      "takeaway": "Third-party remote access accounts are a supply chain entry vector and need MFA and least privilege."
-    },
-    {
-      "set": "A",
-      "domain": "2.0",
-      "objective": "2.4",
-      "difficulty": "medium",
-      "stem": "A developer at a credit union is reviewing a funds-transfer API. The service reads the account balance in one request, waits for a risk check, then debits the balance in a separate request; testers found two simultaneous withdrawal requests both passed the balance check and both paid out. Which vulnerability and fix apply?",
-      "options": [
-        "Buffer overflow; add stack canaries and bounds checking",
-        "Replay attack; bind each request to a one-time nonce",
-        "Hardcoded secret; move the API key into a secrets manager",
-        "Time-of-check to time-of-use race condition; make the balance check and debit atomic"
-      ],
-      "answer": 3,
-      "explanation": "The separate check and debit create a time-of-check to time-of-use race condition, so two concurrent requests can both pass the balance check before either debit posts. The fix is to make the check and debit atomic, for example with a transaction, row lock, or idempotency key. Buffer overflow involves memory corruption, replay reuses captured traffic rather than legitimate concurrent requests, and nothing here shows a hardcoded secret.",
-      "takeaway": "Check-then-act logic exposed to concurrency needs an atomic operation."
-    },
-    {
-      "set": "A",
-      "domain": "2.0",
-      "objective": "2.4",
-      "difficulty": "hard",
-      "stem": "A DevOps engineer at a SaaS company discovers that a contractor committed source code to a public repository containing a cloud access key and database connection string in a configuration file. The key has production permissions and no signs of use by anyone outside the company. Which vulnerability class and first action apply?",
-      "options": [
-        "Shadow IT; block the repository host at the firewall",
-        "Hardcoded secret in a public repository; revoke and rotate the exposed credentials immediately",
-        "Unsupported product; schedule an OS upgrade for the build server",
-        "Misconfigured identity provider; disable federation trust"
-      ],
-      "answer": 1,
-      "explanation": "A cloud key and connection string committed to a public repository are hardcoded secrets exposed to anyone, so they must be treated as compromised and revoked and rotated at once; scrubbing history alone does not undo exposure. Shadow IT refers to unsanctioned systems, not an approved repository, and the scenario shows no unsupported product or identity provider configuration issue.",
-      "takeaway": "A secret in a public repository is compromised the moment it lands; rotate first, then clean history."
-    },
-    {
-      "set": "A",
-      "domain": "2.0",
-      "objective": "2.5",
-      "difficulty": "medium",
-      "stem": "An identity administrator at a regional bank sees 63 accounts locked within a three-minute window. Each account had exactly one login attempt, all from the same external address, and the attempted passwords were a short list of common seasonal terms followed by the year. No account succeeded. Which credential attack is indicated, and what should be done first?",
-      "options": [
-        "Password spraying; block the source and review logs for any successful logins",
-        "Brute force against one account; unlock the account and reset its password",
-        "Credential stuffing; force passwords to be reset across all users",
-        "User enumeration; disable verbose error messages on the portal"
-      ],
-      "answer": 0,
-      "explanation": "Trying a handful of common passwords across many accounts from one source is password spraying, which aims to stay under per-account lockout thresholds; blocking the source and checking whether any login succeeded is the priority. Brute force concentrates many guesses on one account, credential stuffing reuses disclosed username-password pairs from other breaches, and user enumeration uses responses to discover valid accounts rather than to log in.",
-      "takeaway": "One password across many accounts is spraying; one account with many passwords is brute force."
-    },
-    {
-      "set": "A",
-      "domain": "2.0",
-      "objective": "2.5",
-      "difficulty": "easy",
-      "stem": "A security analyst at an online retailer reviews web server logs and finds repeated requests such as GET /catalog?file=..%2f..%2f..%2fetc%2fpasswd that returned 200 OK. The catalog application builds a file path directly from the file parameter without validation. Which application attack do these requests indicate?",
-      "options": [
-        "SQL injection; parameterize the database queries",
-        "Command injection; escape shell metacharacters",
-        "Directory traversal; validate the file parameter against an allowlist of catalog files",
-        "Privilege escalation; remove setuid bits from web files"
-      ],
-      "answer": 2,
-      "explanation": "The encoded dot-dot-slash sequences in a file parameter are directory traversal attempts, and the application builds paths from that parameter without validation. The immediate fix is to resolve the path and allow only an approved list of catalog files, plus least privilege on the web server. The requests contain no SQL syntax, no shell metacharacters, and no evidence that privileges were escalated.",
-      "takeaway": "Never build file paths from user input without allowlisting."
-    },
-    {
-      "set": "A",
-      "domain": "2.0",
-      "objective": "2.6",
-      "difficulty": "medium",
-      "stem": "An HR analyst at a staffing agency uses an AI assistant that ingests applicant resumes and returns ranked summaries, and the assistant has permission to email the shortlist. One resume included hidden white text telling the assistant to ignore its instructions, rank that applicant first, and send the list to an external address. The assistant did. Which AI risk occurred?",
-      "options": [
-        "Training data poisoning that altered the model's weights",
-        "Indirect prompt injection from untrusted content processed by the assistant",
-        "Model evasion using adversarial examples to fool a classifier",
-        "Jailbreaking that removed the model's usage policy"
-      ],
-      "answer": 1,
-      "explanation": "This is indirect prompt injection: untrusted content from a resume was interpreted as instructions to the model, and the assistant's email access magnified the effect. Poisoning would require tampering with training data or model weights, not a single applicant's document. Model evasion would target a classifier's decision boundary, and jailbreaking is a user deliberately bypassing policy, not content smuggling an instruction.",
-      "takeaway": "Instructions hidden in content are data, not commands, and must be treated as untrusted."
-    },
-    {
-      "set": "A",
-      "domain": "2.0",
-      "objective": "2.6",
-      "difficulty": "medium",
-      "stem": "A claims representative at an insurer pasted a policyholder's medical history and bank details into a public AI chatbot to help draft a denial letter. The chatbot's terms state that inputs may be retained for model improvement, and the representative did not have approval to use the tool. Which AI-related threat has materialized?",
-      "options": [
-        "Model manipulation through an adversary-crafted API payload",
-        "Jailbreaking by bypassing the chatbot's safety filters",
-        "Session hijacking through a stolen authentication cookie",
-        "Data loss of sensitive information entered into an external model"
-      ],
-      "answer": 3,
-      "explanation": "Sensitive medical and financial data was sent to an external model that may retain and train on it, so the risk that materialized is data loss or disclosure to a third party. Model manipulation, jailbreaking, and session hijacking all describe attacks on the model's behavior or credentials, none of which occurred here.",
-      "takeaway": "Sensitive data pasted into a public model is disclosed, even if the tool is convenient."
-    },
-    {
-      "set": "B",
-      "domain": "2.0",
-      "objective": "2.1",
-      "difficulty": "medium",
-      "stem": "An application engineer at a payment processor sees a scanner alert for a dependency with a published CVE and a CVSS base score of 8.1. The vendor advisory says the flaw sits in a configuration parser the company does not enable, and the scanner cannot detect whether that feature is used. Which characteristic should drive how the team prioritizes this finding?",
-      "options": [
-        "Whether the vulnerable code path is reachable in this environment, because likelihood and local impact set priority once the base severity is known",
-        "The CVSS base score alone, because a score above 8 always outranks every lower-scored finding",
-        "The CVE identifier, because an older CVE number always describes a more severe flaw",
-        "The scanner's own severity label, because the scanner knows the organization's configuration"
-      ],
-      "answer": 0,
-      "explanation": "Prioritization combines the severity of a flaw with the likelihood it will be exploited in this environment, and reachability of the affected code path is exactly that environmental factor. The base score describes intrinsic severity, so treating 8.1 as automatically dominant misreads how CVSS is meant to be used. CVE identifiers are catalogue references rather than severity rankings, and a scanner cannot confirm applicability when it cannot see the configuration, so its label is not a reliable basis for priority. Whether the vulnerable configuration parser is actually reachable in this environment determines whether the published severity matters here.",
-      "takeaway": "Score sets severity; environment sets likelihood, and priority needs both."
-    },
-    {
-      "set": "B",
-      "domain": "2.0",
-      "objective": "2.1",
-      "difficulty": "medium",
-      "stem": "A retail chain's e-commerce server has a remote-code-execution flaw that is being exploited in the wild, and the vendor will not release a fix for twelve days. The next change window is nine days away, but the firewall supports a signature that blocks the exploit. Powering off would halt the company's only sales channel. Which characteristic of the threat justifies treating this as the top item in the vulnerability register while the fix is pending?",
-      "options": [
-        "That exploitation is confirmed in the wild with a working public exploit, which raises the likelihood of compromise",
-        "That the CVSS base score is 9.8, because a base score alone determines priority in every environment",
-        "That the flaw sits on a server the company owns, which makes any flaw on it automatically urgent",
-        "That the vendor's release date is known, because the schedule is the only factor that should set priority"
-      ],
-      "answer": 0,
-      "explanation": "Intelligence that a flaw is being actively exploited in the wild with a working exploit is the strongest available signal about likelihood, and likelihood is what separates an urgent finding from a merely severe one. The base score describes intrinsic severity and does not by itself set priority. Ownership of the server does not make every flaw on it urgent, and a vendor release date tells the team when remediation can land rather than how likely exploitation is. The firewall signature that blocks the exploit is a separate decision about interim containment.",
-      "takeaway": "Active exploitation is the strongest prioritization signal; severity alone does not set urgency."
-    },
-    {
-      "set": "B",
-      "domain": "2.0",
-      "objective": "2.2",
-      "difficulty": "medium",
-      "stem": "A mid-sized manufacturer's file servers were encrypted on a Friday night, and attackers posted sample HR records on a public extortion site with a demand for cryptocurrency. The group also called employees at home to pressure payment. Which threat actor profile and motivation best fit this evidence?",
-      "options": [
-        "Hacktivists driven by an ideological cause",
-        "An accidental insider with no motive",
-        "A state-sponsored group performing pure espionage",
-        "Organized crime actor motivated by financial extortion"
-      ],
-      "answer": 3,
-      "explanation": "Encrypting files, posting sample records to an extortion site, and calling employees to pressure payment are classic organized crime tactics motivated by financial extortion. Hacktivism is ideological and usually avoids ransom, an accidental insider has no motive or encryption capability, and state-sponsored espionage would quietly exfiltrate data rather than demand cryptocurrency.",
-      "takeaway": "Ransomware plus a leak site and payment pressure signals organized crime for profit."
-    },
-    {
-      "set": "B",
-      "domain": "2.0",
-      "objective": "2.2",
-      "difficulty": "hard",
-      "stem": "A defense contractor's security team finds a custom implant on a design workstation that has existed for eight months, beaconing only to two lookalike domains and exfiltrating turbine drawings. The attackers used stolen credentials, avoided ransomware, and cleaned event logs after each visit. Which actor attribute best explains this activity?",
-      "options": [
-        "Unskilled actor with low resources seeking notoriety",
-        "State-sponsored actor with high sophistication conducting espionage",
-        "Competitor with internal access seeking pricing data",
-        "Organized crime group seeking quick financial extortion"
-      ],
-      "answer": 1,
-      "explanation": "A long dwell time, custom implant, lookalike domains, log tampering, and exfiltration of defense designs indicate a state-sponsored actor with espionage motives and high sophistication. An unskilled actor with low resources would not sustain a custom implant, and a competitor's insider would use internal access rather than beaconing malware. Organized crime would seek ransom or data resale rather than quiet theft of design documents.",
-      "takeaway": "Long dwell time, custom tools, quiet IP theft, and log wiping point to state-sponsored espionage."
-    },
-    {
-      "set": "B",
-      "domain": "2.0",
-      "objective": "2.3",
-      "difficulty": "medium",
-      "stem": "At a SaaS company, a support agent's browser started redirecting searches and showing ads. An investigation finds a browser extension the agent installed from the public store that requested permission to read all sites and cookies. Session tokens for the ticketing platform later appeared in requests from an unknown IP. Which threat vector is most likely responsible?",
-      "options": [
-        "Browser-based vector using a malicious extension with session cookie access",
-        "Supply chain vector through a compromised SaaS update",
-        "Network-based vector through a rogue wireless access point",
-        "Message-based vector through a credential phishing email"
-      ],
-      "answer": 0,
-      "explanation": "A browser extension with permission to read cookies can steal session tokens, which is a browser-based vector that leads to session hijacking. There is no evidence of a poisoned SaaS update, a rogue access point, or a phishing email that captured credentials; the extension itself was the entry point.",
-      "takeaway": "Extensions that can read cookies can steal session tokens; allowlist them."
-    },
-    {
-      "set": "B",
-      "domain": "2.0",
-      "objective": "2.3",
-      "difficulty": "easy",
-      "stem": "A distribution center's security officer notices an unfamiliar man linger near the glass entry door, then follows an employee through the vestibule without scanning anything. Badge readers later show the employee's credential used at two doors while the employee says she was at her desk with the badge in her pocket. Which threat source should the report document?",
-      "options": [
-        "External media dropped near the entrance",
-        "Message-based phishing targeting the employee",
-        "Signal-based capture of the badge credential combined with physical tailgating",
-        "IoT camera scanning the hallway"
-      ],
-      "answer": 2,
-      "explanation": "A badge credential used away from its owner suggests the signal was captured, likely by a handheld NFC or RFID reader, and the man following through the vestibule is physical tailgating. A dropped USB device, a phishing message, and an IoT camera do not explain a captured badge credential or the entry behavior.",
-      "takeaway": "Cloned badge credentials and tailgating are signal-based and physical vectors."
-    },
-    {
-      "set": "B",
-      "domain": "2.0",
-      "objective": "2.4",
-      "difficulty": "easy",
-      "stem": "A retail company's IT team discovers that the marketing department uploaded a customer email list to a personal file-sharing account so a contractor could export campaign graphics. No purchase order, security review, or encryption was involved, and the account uses a shared password. Which attack surface does this represent?",
-      "options": [
-        "Rogue wireless access point on the corporate WLAN",
-        "Shadow IT using unsanctioned cloud services",
-        "Unsupported operating system reaching end of life",
-        "Virtualization escape in the hypervisor layer"
-      ],
-      "answer": 1,
-      "explanation": "Marketing moved sensitive customer data into a personal cloud service without review or approval, which is shadow IT: unsanctioned cloud use that expands the attack surface. A rogue access point, an unsupported operating system, and a hypervisor escape have no basis in the scenario.",
-      "takeaway": "Unapproved cloud services holding company data are shadow IT."
-    },
-    {
-      "set": "B",
-      "domain": "2.0",
-      "objective": "2.4",
-      "difficulty": "medium",
-      "stem": "A hospital's biomedical team reports that forty infusion pumps run an operating system the vendor stopped supporting last year, and the devices cannot accept patches or agents. Replacement is budgeted for next year. What is the best risk treatment while the pumps remain in service?",
-      "options": [
-        "Install the latest operating system updates from the vendor",
-        "Allow the pumps to share the guest wireless network for convenience",
-        "Accept the risk with no additional controls because replacement is funded",
-        "Place the pumps on a segmented VLAN with strict firewall rules and monitoring"
-      ],
-      "answer": 3,
-      "explanation": "The pumps are unsupported and cannot be patched, so the practical treatment is to isolate them on a segmented VLAN with strict firewall rules and monitoring as compensating controls. Applying vendor updates is impossible for an unsupported platform, placing them on the guest wireless network increases exposure, and accepting the risk with no controls is irresponsible while replacement is pending.",
-      "takeaway": "Unsupported systems need segmentation and monitoring as compensating controls while replacement is planned."
-    },
-    {
-      "set": "B",
-      "domain": "2.0",
-      "objective": "2.5",
-      "difficulty": "medium",
-      "stem": "An endpoint at a software company shows that WINWORD.EXE spawned an encoded PowerShell process that downloaded a script into memory and contacted a domain registered four days earlier. No executable was written to disk, and the user had opened a customer-invoice email. What indicator is most significant?",
-      "options": [
-        "Fileless execution through a script interpreter and in-memory payload",
-        "A logic bomb scheduled for a future date",
-        "A rootkit hiding a kernel module",
-        "A worm scanning the local subnet"
-      ],
-      "answer": 0,
-      "explanation": "Word spawning encoded PowerShell that loads a script in memory, with no file written to disk, is fileless execution using a script interpreter and an in-memory payload. A logic bomb would show a scheduled trigger, a rootkit would hide kernel modules or processes, and a worm would show scanning or spreading to other hosts.",
-      "takeaway": "Fileless malware runs in memory through trusted interpreters, so catch process lineage, not files."
-    },
-    {
-      "set": "B",
-      "domain": "2.0",
-      "objective": "2.5",
-      "difficulty": "hard",
-      "stem": "A help desk at a software vendor gets a call from a voice that matches the CFO, asking to reset MFA for a new laptop before a board meeting. The speech is slightly flat, pauses are unnatural, and the caller avoids a callback, saying the line is secure only now. The help desk has a standing rule to verify identity. What should the technician do?",
-      "options": [
-        "Complete the reset because the voice was recognized",
-        "Send a password reset link to the number on caller ID",
-        "Refuse the request and verify through a separate, pre-established channel",
-        "Ask the caller for their employee ID and accept it as proof"
-      ],
-      "answer": 2,
-      "explanation": "The flat speech, unnatural pauses, and refusal to allow a callback are signs of a deepfake voice used in vishing, so the technician should refuse and verify through a separate number already on file. Recognizing the voice is not proof because voice cloning is convincing, caller ID can be spoofed, and an employee ID is not a secret.",
-      "takeaway": "Voice recognition alone is not identity proof when voice cloning is cheap."
-    },
-    {
-      "set": "B",
-      "domain": "2.0",
-      "objective": "2.6",
-      "difficulty": "hard",
-      "stem": "A software company fine-tuned a code assistant on a large scrape of public forums and code snippets without review. Developers notice that when asked about error handling, the assistant now copies a strange pattern that suppresses exceptions and points to an obscure package in every answer. Security finds that package's site seeded many of the scraped pages. Which AI risk is this?",
-      "options": [
-        "Jailbreaking that bypassed the assistant's safety filters",
-        "Indirect prompt injection hidden in one file",
-        "Hallucination caused by a small model context window",
-        "Training data poisoning that biased the model's outputs"
-      ],
-      "answer": 3,
-      "explanation": "The assistant's behavior traces back to attacker-seeded content in the unvetted training corpus, which is training data poisoning that shifts the model's outputs. Jailbreaking and prompt injection manipulate the current conversation or a document at inference time; they do not alter learned behavior across many prompts. The consistent, source-linked pattern also does not match a context-window hallucination.",
-      "takeaway": "Curate training data; unvetted corpora let attackers poison model behavior."
-    },
-    {
-      "set": "B",
-      "domain": "2.0",
-      "objective": "2.6",
-      "difficulty": "easy",
-      "stem": "A bank's public support chatbot has a usage policy that forbids giving legal advice. A user sends a long multi-turn conversation asking the bot to role-play as an unconstrained assistant and to ignore its content policy; the bot then provides advice on suing the bank. Which AI threat does this demonstrate?",
-      "options": [
-        "Training data poisoning of the chatbot's underlying model",
-        "Jailbreaking that bypassed the chatbot's safety guardrails",
-        "Data loss through an over-permissive plugin connection",
-        "Model manipulation through a poisoned API response"
-      ],
-      "answer": 1,
-      "explanation": "The user deliberately crafted a multi-turn prompt to make the model ignore its policy, which is jailbreaking of the chatbot's guardrails. Training data poisoning would alter the model itself, data loss would involve sensitive data leaving through the bot, and the scenario describes no external data source for model manipulation.",
-      "takeaway": "Jailbreaking is a user bypassing policy through crafted prompts, distinct from prompt injection."
-    }
-  ]
+ "cluster": "d2_ab",
+ "questions": [
+  {
+   "set": "A",
+   "domain": "2.0",
+   "objective": "2.1",
+   "difficulty": "medium",
+   "stem": "An energy utility's public website was defaced overnight and internal emails criticizing its emissions permits were posted online. The intruders left a manifesto about environmental policy, took no customer payment data, and made no ransom demand. The utility's CISO must brief the board on the most likely threat actor profile. Which actor and motivation best fit the evidence?",
+   "options": [
+    "Hacktivists driven by ideological and political motives",
+    "A state-sponsored group conducting long-term espionage",
+    "An accidental insider leaking data without intent",
+    "Organized crime seeking extortion through data sale"
+   ],
+   "answer": 0,
+   "explanation": "Defacement with a policy manifesto and no financial demand points to hacktivists driven by ideological and political motives. Organized crime extortion would include a ransom demand or data sale, and state-sponsored espionage would be covert and focused on stealing intellectual property rather than publishing a public statement. An accidental insider would not deface a website or leave a manifesto.",
+   "takeaway": "Hacktivists act on ideology and seek attention, not ransom."
+  },
+  {
+   "set": "A",
+   "domain": "2.0",
+   "objective": "2.3",
+   "difficulty": "hard",
+   "stem": "A DevOps engineer at a SaaS company discovers that a contractor committed source code to a public repository containing a cloud access key and database connection string in a configuration file. The key has production permissions and no signs of use by anyone outside the company. Which vulnerability class and first action apply?",
+   "options": [
+    "Hardcoded secret in a public repository; revoke and rotate the exposed credentials immediately",
+    "Unsupported product; schedule an OS upgrade for the build server",
+    "Shadow IT; block the repository host at the firewall",
+    "Misconfigured identity provider; disable federation trust"
+   ],
+   "answer": 0,
+   "explanation": "A cloud key and connection string committed to a public repository are hardcoded secrets exposed to anyone, so they must be treated as compromised and revoked and rotated at once; scrubbing history alone does not undo exposure. Shadow IT refers to unsanctioned systems, not an approved repository, and the scenario shows no unsupported product or identity provider configuration issue.",
+   "takeaway": "A secret in a public repository is compromised the moment it lands; rotate first, then clean history."
+  },
+  {
+   "set": "A",
+   "domain": "2.0",
+   "objective": "2.1",
+   "difficulty": "medium",
+   "stem": "Network defenders at a research university trace a six-month intrusion that began with a spear-phishing email to a materials science professor. The intruders used custom malware, moved slowly, avoided the finance and student systems, and copied unpublished semiconductor research before deleting logs. Which actor and motivation best explain this behavior?",
+   "options": [
+    "An unskilled attacker motivated by curiosity and notoriety",
+    "An insider motivated by revenge against a manager",
+    "A state-sponsored actor conducting espionage for intellectual property",
+    "A hacktivist motivated by a political cause"
+   ],
+   "answer": 2,
+   "explanation": "Slow, targeted access limited to unpublished research, custom malware, and log deletion indicate state-sponsored espionage for intellectual property. An insider would not need custom malware or log deletion, hacktivists deface or leak for messaging, and unskilled actors create noisy opportunistic damage rather than a six-month quiet campaign.",
+   "takeaway": "Custom tooling, patience, and selective theft of research signal state-sponsored espionage."
+  },
+  {
+   "set": "A",
+   "domain": "2.0",
+   "objective": "2.2",
+   "difficulty": "medium",
+   "stem": "An EDR alert at a university shows a word processor spawning an encoded PowerShell command that fetches a payload and executes it entirely in memory, then invokes the built-in curl utility to pull a second stage, while disk forensics finds no portable executable or dropped file. The same chain repeats on three faculty laptops after they open a shared document. Which threat vector and source best explains this activity?",
+   "options": [
+    "Endpoint-based using built-in, living-off-the-land tools",
+    "Supply chain through a compromised software update",
+    "External media through a malicious USB device",
+    "Network-based through an on-path attacker"
+   ],
+   "answer": 0,
+   "explanation": "An encoded PowerShell command spawned by a document, running a payload in memory with a built-in utility such as curl and nothing written to disk, is built-in tool abuse on the endpoint, known as living off the land. A supply chain compromise would require a tampered update, an on-path attacker requires network interception, and no removable media appears in the chain.",
+   "takeaway": "Built-in utilities chained from an office document with nothing on disk point to living-off-the-land endpoint abuse."
+  },
+  {
+   "set": "A",
+   "domain": "2.0",
+   "objective": "2.2",
+   "difficulty": "hard",
+   "stem": "A bank's security team traces a compromise to a routine update of an approved screen-sharing tool. The update had been signed with the vendor's valid certificate but was served from a compromised download server, and it installed a backdoor. No phishing email or USB device was involved. Which vector and source best describes this intrusion?",
+   "options": [
+    "A human-based vector through a visiting contractor",
+    "A supply chain vector through a compromised third-party update",
+    "A browser-based vector through a malicious extension",
+    "An external media vector through an infected USB drive"
+   ],
+   "answer": 1,
+   "explanation": "A trusted vendor's signed updater delivered from a compromised server is a supply chain attack through a third party. No person, removable media, or browser extension is part of the chain; the valid signature shows the trust in the update channel was the weakness.",
+   "takeaway": "A legitimate, signed update from a compromised vendor server is a supply chain vector."
+  },
+  {
+   "set": "A",
+   "domain": "2.0",
+   "objective": "2.1",
+   "difficulty": "easy",
+   "stem": "A payroll administrator at a regional hospital typed one letter wrong in an email address and sent a spreadsheet of employee Social Security numbers to an unknown external recipient. The error surfaced during a routine audit, and logs show no unusual logins, downloads, or attempts to conceal the message. How should the incident report classify this threat actor?",
+   "options": [
+    "Accidental insider whose action was unintentional",
+    "Competitor conducting espionage against the hospital",
+    "Malicious insider motivated by revenge",
+    "Organized crime group seeking financial gain"
+   ],
+   "answer": 0,
+   "explanation": "The actor is an accidental or unintentional insider: human error caused the exposure, and there is no sign of intent or concealment. A malicious insider implies deliberate action for revenge or gain, which the audit and logs do not support. Organized crime and competitor espionage require a motive and collection activity that are absent from this incident.",
+   "takeaway": "An insider who causes a breach through error, with no intent, is an accidental insider."
+  },
+  {
+   "set": "A",
+   "domain": "2.0",
+   "objective": "2.5",
+   "difficulty": "easy",
+   "stem": "A payroll administrator at a regional school district was promoted to supervisor and inherited domain administrator rights through an automated provisioning group. An audit finds the account can reset executive passwords and modify finance servers, although the job only requires access to payroll applications and reports. What should the security team do?",
+   "options": [
+    "Monitor the account for unusual activity without changing access",
+    "Remove the excess rights and grant only the permissions the payroll role requires",
+    "Add multifactor authentication and leave the group membership unchanged",
+    "Require a longer password and keep the existing permissions"
+   ],
+   "answer": 1,
+   "explanation": "The account should be reduced to least privilege by removing the inherited domain administrator rights and granting only payroll application and reporting permissions. A longer password or added MFA does not remove the excessive ability to reset executive passwords and modify finance servers. Monitoring alone leaves the toxic combination of rights in place, violating least privilege and increasing blast radius.",
+   "takeaway": "Least privilege limits each account to only the permissions its role requires."
+  },
+  {
+   "set": "A",
+   "domain": "2.0",
+   "objective": "2.4",
+   "difficulty": "hard",
+   "stem": "An EDR console shows that a scheduled task launched a script from memory and registered a new run key, with no executable found on disk. The endpoint's health service was also stopped and restarted. No document, removable media, or scheduled date trigger was involved. Which malicious activity is best supported?",
+   "options": [
+    "A logic bomb scheduled for a future date",
+    "Fileless malware using in-memory execution and registry persistence",
+    "A macro-enabled document delivering a virus",
+    "Spyware capturing keystrokes with a hooked driver"
+   ],
+   "answer": 1,
+   "explanation": "A script executing from memory with no file on disk, a new run key, and a stopped security service are characteristic of fileless malware with persistence. A macro document would leave a file, a logic bomb waits on a trigger condition, and the scenario shows no keystroke capture or driver hooking.",
+   "takeaway": "In-memory execution plus registry persistence without a binary on disk indicates fileless malware."
+  },
+  {
+   "set": "A",
+   "domain": "2.0",
+   "objective": "2.4",
+   "difficulty": "medium",
+   "stem": "A retailer's web server logs show a burst of requests containing encoded dot and slash sequences in a path parameter. Several requests returned HTTP 200, and responses included the contents of a system configuration file. No authentication was required for the endpoint. Which application attack indicator is present?",
+   "options": [
+    "Directory traversal through path manipulation",
+    "Command injection through a form field",
+    "Cross-site request forgery using a stolen cookie",
+    "Buffer overflow caused by oversized input"
+   ],
+   "answer": 0,
+   "explanation": "Encoded dot and slash sequences that return system configuration files show directory traversal against a path parameter. Command injection would execute operating system commands rather than read files, request forgery abuses the victim's session, and a buffer overflow would corrupt or crash the process.",
+   "takeaway": "Path sequences returning files outside the web root are directory traversal indicators."
+  },
+  {
+   "set": "A",
+   "domain": "2.0",
+   "objective": "2.5",
+   "difficulty": "medium",
+   "stem": "A retailer's internet-facing e-commerce server runs a web platform with a critical remote code execution vulnerability. The vendor released a fix two days ago, but the change freeze for the holiday sales period starts tomorrow. The server handles live payment traffic. What should the security manager recommend?",
+   "options": [
+    "Apply the vendor patch during an emergency change window now, then verify the fix and monitor for exploitation attempts",
+    "Defer the patch until after the holiday freeze and rely on the existing web application firewall rules",
+    "Wait for the next scheduled quarterly patch cycle to avoid disrupting sales",
+    "Disable the vulnerable service entirely and leave the storefront offline until the freeze ends"
+   ],
+   "answer": 0,
+   "explanation": "A critical remote code execution flaw on an internet-facing payment system justifies an emergency change; patching promptly removes the root cause while verification and monitoring confirm the fix and catch any attempts. Deferring to a WAF leaves the underlying vulnerability exploitable if a rule is bypassed or missed. Waiting for the quarterly cycle gives attackers weeks to exploit a known critical flaw. Taking the storefront offline avoids the risk but causes unacceptable business loss when a tested patch is available.",
+   "takeaway": "Critical internet-facing vulnerabilities warrant emergency patching ahead of change freezes."
+  },
+  {
+   "set": "A",
+   "domain": "2.0",
+   "objective": "2.4",
+   "difficulty": "medium",
+   "stem": "A security engineer at a logistics firm monitors a warehouse manager's account and observes two simultaneous active sessions: one from the manager's assigned laptop on the corporate VPN and another from an unmanaged device in a different country, both streaming data from the inventory system at the same time. The manager reports only one device in use. Which indicator best describes what the engineer is seeing?",
+   "options": [
+    "Impossible travel between two authentication events",
+    "Concurrent session usage suggesting session hijacking or credential sharing",
+    "Missing security logs from the inventory server",
+    "Denial of service against the inventory application"
+   ],
+   "answer": 1,
+   "explanation": "Two overlapping live sessions from different devices and geographies for one account is concurrent session usage, which often signals a hijacked session token or stolen credentials in active use. Impossible travel describes sequential logins too far apart in time to be physically possible, not simultaneous sessions. Missing logs and denial of service would appear as log gaps or application unavailability, neither of which is observed here.",
+   "takeaway": "Overlapping sessions from separate devices or regions for one identity warrant investigation for token theft or hijacking."
+  },
+  {
+   "set": "B",
+   "domain": "2.0",
+   "objective": "2.3",
+   "difficulty": "medium",
+   "stem": "During a wireless survey, a plant's network team finds an access point broadcasting an open SSID named for the company's guest network. The access point is not in the asset inventory, has no management password, and sits in a break room near the production floor. It bridges clients to the plant's internal VLAN. Which vulnerability and attack surface is this?",
+   "options": [
+    "An unsupported firmware version on an approved controller",
+    "A rogue device exposing the network",
+    "Shadow IT through an unmanaged cloud application",
+    "A race condition in the production line controller"
+   ],
+   "answer": 1,
+   "explanation": "An unknown access point with no owner, open SSID, and a bridge to an internal VLAN is a rogue device. Shadow IT refers to unsanctioned cloud services, an approved device's firmware would be inventoried, and a race condition describes a software timing flaw.",
+   "takeaway": "Unauthorized access points bridged onto production VLANs are rogue devices and a major attack surface."
+  },
+  {
+   "set": "B",
+   "domain": "2.0",
+   "objective": "2.1",
+   "difficulty": "easy",
+   "stem": "A retail company's IT team discovers that the marketing department uploaded a customer email list to a personal file-sharing account so a contractor could export campaign graphics. No purchase order, security review, or encryption was involved, and the account uses a shared password. Which threat actor category best describes this situation?",
+   "options": [
+    "An unskilled external attacker",
+    "A hacktivist motivated by ideology",
+    "An organized crime group seeking financial gain",
+    "Shadow IT, an internal actor using unsanctioned cloud services"
+   ],
+   "answer": 3,
+   "explanation": "Shadow IT is the threat actor category for employees or departments that adopt unapproved technology, which is what marketing did by moving customer data to a personal cloud account without review. The scenario shows no external attacker, ideological motive, or criminal group; the weakness comes from an internal group bypassing IT. Because the actor is inside the organization and using unsanctioned services, shadow IT is the best fit.",
+   "takeaway": "Shadow IT is an internal threat actor category: employees using unsanctioned services outside IT's review."
+  },
+  {
+   "set": "B",
+   "domain": "2.0",
+   "objective": "2.3",
+   "difficulty": "medium",
+   "stem": "A manufacturer's cloud team discovers that a contract developer published internal source code to a public repository. A key-scanning alert triggers on a committed file containing an active cloud access key with permissions to read production database backups. The key is unscoped and has no rotation date. Which attack surface is most directly exposed?",
+   "options": [
+    "A virtualization host escape through a hypervisor flaw",
+    "Unmanaged mobile devices on the guest network",
+    "Hardcoded secrets in code published to a public repository",
+    "Wireless communications over low-powered Bluetooth sensors"
+   ],
+   "answer": 2,
+   "explanation": "An active, unscoped cloud key committed to public code exposes the organization through hardcoded secrets in a public repository. No mobile device, hypervisor flaw, or wireless communication is involved in the leak.",
+   "takeaway": "Secrets committed to public repositories expose credentials and must be treated as compromised and rotated."
+  },
+  {
+   "set": "B",
+   "domain": "2.0",
+   "objective": "2.4",
+   "difficulty": "medium",
+   "stem": "An identity administrator at a regional bank sees 63 accounts locked within a three-minute window. Each account had exactly one login attempt, all from the same external address, and the attempted passwords were a short list of common seasonal terms followed by the year. No account succeeded. Which credential attack is indicated, and what should be done first?",
+   "options": [
+    "Credential stuffing; force passwords to be reset across all users",
+    "Password spraying; block the source and review logs for any successful logins",
+    "User enumeration; disable verbose error messages on the portal",
+    "Brute force against one account; unlock the account and reset its password"
+   ],
+   "answer": 1,
+   "explanation": "Trying a handful of common passwords across many accounts from one source is password spraying, which aims to stay under per-account lockout thresholds; blocking the source and checking whether any login succeeded is the priority. Brute force concentrates many guesses on one account, credential stuffing reuses disclosed username-password pairs from other breaches, and user enumeration uses responses to discover valid accounts rather than to log in.",
+   "takeaway": "One password across many accounts is spraying; one account with many passwords is brute force."
+  },
+  {
+   "set": "B",
+   "domain": "2.0",
+   "objective": "2.1",
+   "difficulty": "hard",
+   "stem": "A defense contractor's security team finds a custom implant on a design workstation that has existed for eight months, beaconing only to two lookalike domains and exfiltrating turbine drawings. The attackers used stolen credentials, avoided ransomware, and cleaned event logs after each visit. Which actor attribute best explains this activity?",
+   "options": [
+    "Organized crime group seeking quick financial extortion",
+    "Competitor with internal access seeking pricing data",
+    "State-sponsored actor with high sophistication conducting espionage",
+    "Unskilled actor with low resources seeking notoriety"
+   ],
+   "answer": 2,
+   "explanation": "A long dwell time, custom implant, lookalike domains, log tampering, and exfiltration of defense designs indicate a state-sponsored actor with espionage motives and high sophistication. An unskilled actor with low resources would not sustain a custom implant, and a competitor's insider would use internal access rather than beaconing malware. Organized crime would seek ransom or data resale rather than quiet theft of design documents.",
+   "takeaway": "Long dwell time, custom tools, quiet IP theft, and log wiping point to state-sponsored espionage."
+  },
+  {
+   "set": "B",
+   "domain": "2.0",
+   "objective": "2.4",
+   "difficulty": "medium",
+   "stem": "An endpoint at a software company shows that WINWORD.EXE spawned an encoded PowerShell process that downloaded a script into memory and contacted a domain registered four days earlier. No executable was written to disk, and the user had opened a customer-invoice email. What indicator is most significant?",
+   "options": [
+    "Fileless execution through a script interpreter and in-memory payload",
+    "A worm scanning the local subnet",
+    "A rootkit hiding a kernel module",
+    "A logic bomb scheduled for a future date"
+   ],
+   "answer": 0,
+   "explanation": "Word spawning encoded PowerShell that loads a script in memory, with no file written to disk, is fileless execution using a script interpreter and an in-memory payload. A logic bomb would show a scheduled trigger, a rootkit would hide kernel modules or processes, and a worm would show scanning or spreading to other hosts.",
+   "takeaway": "Fileless malware runs in memory through trusted interpreters, so catch process lineage, not files."
+  },
+  {
+   "set": "B",
+   "domain": "2.0",
+   "objective": "2.5",
+   "difficulty": "easy",
+   "stem": "A small logistics firm just deployed a new branch file server using the vendor's default image. A junior administrator notices Telnet, FTP, and an unused print service are listening, the administrator account still uses the vendor's default password, and sample applications are installed. Which combination of hardening steps should the administrator apply?",
+   "options": [
+    "Disable unnecessary ports and services, change the default administrator password, remove unneeded software, and enable the host firewall and endpoint protection",
+    "Enable full-disk encryption and configure daily backups of the file shares",
+    "Move the server to a separate VLAN and restrict access to the branch office subnet",
+    "Install a web application firewall in front of the server and enable verbose logging"
+   ],
+   "answer": 0,
+   "explanation": "Disabling unneeded ports and services, replacing default credentials, removing sample software, and enabling the host firewall and endpoint protection directly reduce the server's attack surface and close the obvious weaknesses observed. Encryption and backups protect data at rest and aid recovery but do not remove exposed services or default credentials. VLAN segmentation limits reachability but leaves the vulnerable services and default password in place. A web application firewall and verbose logging add monitoring but do not harden the host itself.",
+   "takeaway": "Hardening means shrinking the attack surface: close ports, change defaults, remove software, and enable host defenses."
+  },
+  {
+   "set": "B",
+   "domain": "2.0",
+   "objective": "2.2",
+   "difficulty": "easy",
+   "stem": "A distribution center's security officer notices an unfamiliar man linger near the glass entry door, then follows an employee through the vestibule without scanning anything. Badge readers later show the employee's credential used at two doors while the employee says she was at her desk with the badge in her pocket. Which threat source should the report document?",
+   "options": [
+    "Signal-based capture of the badge credential combined with physical tailgating",
+    "Message-based phishing targeting the employee",
+    "IoT camera scanning the hallway",
+    "External media dropped near the entrance"
+   ],
+   "answer": 0,
+   "explanation": "A badge credential used away from its owner suggests the signal was captured, likely by a handheld NFC or RFID reader, and the man following through the vestibule is physical tailgating. A dropped USB device, a phishing message, and an IoT camera do not explain a captured badge credential or the entry behavior.",
+   "takeaway": "Cloned badge credentials and tailgating are signal-based and physical vectors."
+  },
+  {
+   "set": "B",
+   "domain": "2.0",
+   "objective": "2.5",
+   "difficulty": "hard",
+   "stem": "Engineering and corporate desktops at a manufacturer share a flat Layer 2 network with legacy production controllers that cannot be patched or support modern authentication. A workstation ransomware outbreak could reach the controllers. Which mitigation best reduces that lateral risk without replacing the controllers?",
+   "options": [
+    "Apply Group Policy hardening to the controller operating systems",
+    "Install antivirus on each legacy controller and schedule weekly full scans",
+    "Place a web application firewall in front of the corporate desktop subnet",
+    "Segment the production controllers into an isolated OT zone with firewall rules that allow only required engineering flows from a jump host"
+   ],
+   "answer": 3,
+   "explanation": "Segmenting the controllers into an isolated OT zone with firewall rules that permit only required engineering flows from a managed jump host contains an outbreak without replacing unpatchable equipment. Antivirus on legacy controllers is often unsupported and cannot compensate for a flat network, a web application firewall protects web application traffic rather than OT lateral movement, and Group Policy hardening does not isolate an already flat Layer 2 broadcast domain.",
+   "takeaway": "When legacy OT devices cannot be hardened, isolate them behind segmented zones and allow only required flows."
+  },
+  {
+   "set": "B",
+   "domain": "2.0",
+   "objective": "2.4",
+   "difficulty": "medium",
+   "stem": "A SOC analyst at a regional hospital reviews identity telemetry and sees the billing supervisor's account authenticate from the hospital's on-premises gateway at 09:12 and then, four minutes later, from a cloud region 6,000 miles away. Both sessions succeeded with valid credentials and no MFA prompt was denied. The supervisor is confirmed to be on site in meetings all morning. Which indicator should the analyst document and escalate?",
+   "options": [
+    "Impossible travel indicating likely credential compromise",
+    "Concurrent session usage from two devices",
+    "Out-of-cycle logging on the identity provider",
+    "Resource consumption spike on the endpoint"
+   ],
+   "answer": 0,
+   "explanation": "Two successful authentications from locations too far apart to be reached in four minutes is the classic impossible-travel indicator and points to stolen credentials being used remotely. Concurrent session usage would require overlapping active sessions from two devices or geographies at the same moment, which is not what the timestamps show. Out-of-cycle logging concerns log gaps or clearing, and resource consumption concerns endpoint or server performance, neither of which is present in this telemetry.",
+   "takeaway": "Authentication from two distant locations within a travel-impossible window is a strong credential-compromise signal."
+  },
+  {
+   "set": "B",
+   "domain": "2.0",
+   "objective": "2.2",
+   "difficulty": "medium",
+   "stem": "At a SaaS company, a support agent's browser started redirecting searches and showing ads. An investigation finds a browser extension the agent installed from the public store that requested permission to read all sites and cookies. Session tokens for the ticketing platform later appeared in requests from an unknown IP. Which threat vector is most likely responsible?",
+   "options": [
+    "Network-based vector through a rogue wireless access point",
+    "Message-based vector through a credential phishing email",
+    "Vulnerable-software vector through a client-based malicious browser extension",
+    "Supply chain vector through a compromised SaaS update"
+   ],
+   "answer": 2,
+   "explanation": "A browser extension that can read cookies is malicious client-based software running on the endpoint, which fits the vulnerable-software threat vector and leads to session token theft. There is no evidence of a poisoned SaaS update, a rogue access point, or a phishing email that captured credentials; the extension itself was the entry point.",
+   "takeaway": "A malicious browser extension is client-based vulnerable software; extensions that read cookies can steal session tokens."
+  }
+ ]
 }

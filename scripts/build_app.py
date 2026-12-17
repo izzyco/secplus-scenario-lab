@@ -55,8 +55,8 @@ TEMPLATE = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SEC+ Scenario Lab — CompTIA Security+ SY0-801 Practice</title>
-<meta name="description" content="200 scenario-based practice questions for CompTIA Security+ SY0-801 (V8), in four 50-question sets, with instant explanations.">
+<title>SEC+ Scenario Lab — CompTIA Security+ SY0-701 Practice</title>
+<meta name="description" content="200 scenario-based practice questions for CompTIA Security+ SY0-701 (V7), in four 50-question sets, with instant explanations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -291,7 +291,7 @@ footer.page{border-top:1px solid var(--border);margin-top:34px;padding:22px 0 30
   <div class="wrap">
     <div class="brand">
       <b>SEC+ Scenario Lab</b>
-      <span class="mono">SY0-801 · V8 · 200 scenarios</span>
+      <span class="mono">SY0-701 · V7 · 200 scenarios</span>
     </div>
     <div class="pill mono" id="pillTop">Set A</div>
   </div>
@@ -310,7 +310,7 @@ footer.page{border-top:1px solid var(--border);margin-top:34px;padding:22px 0 30
 <div id="screenHome">
   <section class="block wrap">
     <h1 class="hero">Pass Security+ by answering scenarios, not definitions.</h1>
-    <p class="lede">Four sets of 50 scenario questions mapped to the SY0-801 (V8) objectives and domain weights. Tap an answer, get the reasoning immediately, and drill what you miss.</p>
+    <p class="lede">Four sets of 50 scenario questions mapped to the SY0-701 (V7) objectives and domain weights. Tap an answer, get the reasoning immediately, and drill what you miss.</p>
   </section>
 
   <section class="block wrap">
@@ -355,7 +355,7 @@ footer.page{border-top:1px solid var(--border);margin-top:34px;padding:22px 0 30
     <h2 class="sec">Study plan</h2>
     <div class="card plan">
       <ol>
-        <li><b>Day 1 — map the exam.</b> Read the domain weights below, then skim the 27 objectives. Know that Operations (27%) and Threats (24%) together are 51% of the exam.</li>
+        <li><b>Day 1 — map the exam.</b> Read the domain weights below, then skim the 28 objectives. Know that Operations (28%) and Threats (22%) together are 50% of the exam.</li>
         <li><b>Days 2–5 — one set per day, untimed.</b> Do Set A on day 2. The instant explanations are the study material; read every one, including the ones you got right.</li>
         <li><b>Days 6–9 — timed sets.</b> 50 questions in 55 minutes. The real exam allows 90 minutes for up to 90 questions, so 55 minutes for 50 is deliberately faster.</li>
         <li><b>Days 10–13 — drill misses only.</b> Tick "Only questions I got wrong before." No new content. Re-read the takeaway line for each miss.</li>
@@ -372,7 +372,7 @@ footer.page{border-top:1px solid var(--border);margin-top:34px;padding:22px 0 30
         <thead><tr><th>Domain</th><th>Weight</th><th>Objectives</th></tr></thead>
         <tbody id="blueprint"></tbody>
       </table>
-      <p class="disclaimer">Practice content generated with AI and checked against the official CompTIA SY0-801 exam objectives document (v2.0). Not official exam material, not affiliated with or endorsed by CompTIA, Inc. CompTIA, Security+ and SY0-801 are trademarks of CompTIA, Inc., used here only to identify the exam. Verify against primary sources. All scenarios are synthetic — no real people, systems, or organizations.</p>
+      <p class="disclaimer">Practice content generated with AI and checked against the official CompTIA SY0-701 exam objectives document (v6.0, 2023). Not official exam material, not affiliated with or endorsed by CompTIA, Inc. CompTIA, Security+ and SY0-701 are trademarks of CompTIA, Inc., used here only to identify the exam. Verify against primary sources. All scenarios are synthetic — no real people, systems, or organizations.</p>
     </div>
   </section>
 

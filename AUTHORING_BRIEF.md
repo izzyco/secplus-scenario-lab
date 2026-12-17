@@ -1,4 +1,6 @@
-# Authoring brief — SEC+ Scenario Lab (SY0-801, V8)
+# Authoring brief — SEC+ Scenario Lab (SY0-801, V8 draft)
+
+> **ARCHIVED.** The site was refactored to **SY0-701 (V7)**. The active source of truth is `data/objectives.json`, `data/clusters/`, and `data/new_701.json`. The SY0-801/V8 details below are kept only as provenance for the original authoring pass.
 
 ## Mission
 Write original, scenario-based multiple-choice practice questions for CompTIA Security+ SY0-801 (V8). This is an UNOFFICIAL study aid. Do not copy real exam questions, braindumps, or third-party question banks. Every item must be a workplace vignette that asks the candidate to apply a concept, not recall a definition.

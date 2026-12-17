@@ -1,229 +1,325 @@
 {
-  "cluster": "d5_cd",
-  "questions": [
-    {
-      "set": "C",
-      "domain": "5.0",
-      "objective": "5.1",
-      "difficulty": "easy",
-      "stem": "A regional health insurer discovers claims adjusters are forwarding member spreadsheets to personal email so they can work from home. The CIO wants one approved document that states management's intent to protect member data on any device, sets expectations for acceptable use, and applies to all staff. Which governance artifact should the team create?",
-      "options": [
-        "An encryption standard listing approved cipher suites and key lengths",
-        "An acceptable use policy approved by management",
-        "A step-by-step procedure for encrypting email attachments",
-        "A vendor advisory summarizing current data-exfiltration threats"
-      ],
-      "answer": 1,
-      "explanation": "An acceptable use policy is management's high-level statement of intent and required behavior for staff using company and personal resources, which fits the need for one approved document covering all staff. An encryption standard defines specific technical values rather than behavioral expectations, a procedure gives stepwise instructions for a task, and a vendor advisory provides threat information but carries no internal policy authority.",
-      "takeaway": "Use a policy for management's mandated rules of behavior, a standard for required technical values, and a procedure for step-by-step tasks."
-    },
-    {
-      "set": "C",
-      "domain": "5.0",
-      "objective": "5.2",
-      "difficulty": "hard",
-      "stem": "A midwest logistics firm stores shipment manifests on an unpatched server valued at $180,000. A risk assessment estimates a ransomware incident would destroy 30 percent of the data, and the firm expects one such incident every four years. What annualized loss expectancy should the risk team record in the risk register?",
-      "options": [
-        "$54,000",
-        "$6,750",
-        "$13,500",
-        "$108,000"
-      ],
-      "answer": 2,
-      "explanation": "Annualized loss expectancy equals single loss expectancy multiplied by annualized rate of occurrence; here the single loss expectancy is $180,000 times 30 percent, or $54,000, and the annualized rate of occurrence is 0.25, giving $13,500. The $54,000 figure is only the single loss expectancy and is not annualized, $6,750 uses an incorrect rate of occurrence of 0.125, and $108,000 results from multiplying the single loss expectancy by two rather than by the correct annualized rate.",
-      "takeaway": "ALE is SLE (asset value times exposure factor) multiplied by ARO."
-    },
-    {
-      "set": "C",
-      "domain": "5.0",
-      "objective": "5.3",
-      "difficulty": "medium",
-      "stem": "A regional credit union has outsourced card processing to a third-party payment processor. The contract already includes an uptime service-level agreement and annual compliance attestations, but the board wants the contractual ability to inspect the processor's logs and hire an independent assessor when concerns arise. Which agreement element should legal negotiate?",
-      "options": [
-        "A service-level agreement covering uptime and response times",
-        "A right-to-audit clause in the master services agreement",
-        "A non-disclosure agreement protecting customer data",
-        "A statement of work listing implementation milestones"
-      ],
-      "answer": 1,
-      "explanation": "A right-to-audit clause gives the credit union contractual authority to examine the processor's records, controls, and logs and to bring an independent assessor, which is exactly the board's concern. A service-level agreement measures performance commitments, a non-disclosure agreement restricts disclosure of confidential information, and a statement of work defines project deliverables and milestones; none grants inspection rights.",
-      "takeaway": "Negotiate a right-to-audit clause when the organization needs contractual inspection and independent assessment of a vendor."
-    },
-    {
-      "set": "C",
-      "domain": "5.0",
-      "objective": "5.4",
-      "difficulty": "medium",
-      "stem": "A national retailer receives notice that it is being sued over a payment-card breach that occurred eighteen months ago. The security team's normal retention policy deletes endpoint logs after ninety days, and a new analytics tool is about to purge old email. What should the legal and security teams do first?",
-      "options": [
-        "Pause deletion of relevant email and logs and issue a legal hold to custodians",
-        "Continue routine deletion so the company stays compliant with its data-retention schedule",
-        "Encrypt the old email and logs in place and keep the scheduled deletions",
-        "Compress relevant files and move them to the analytics tool's storage bucket"
-      ],
-      "answer": 0,
-      "explanation": "A legal hold requires the organization to preserve potentially relevant evidence and suspend routine destruction once litigation is reasonably anticipated, so deletion of endpoint logs and email must stop and custodians must be notified. Continuing scheduled deletion risks spoliation of evidence, encrypting data does not preserve it from deletion, and moving files into an analytics tool does not establish a defensible preservation process and may alter metadata.",
-      "takeaway": "When litigation is anticipated, suspend retention schedules and preserve relevant data under a documented legal hold."
-    },
-    {
-      "set": "C",
-      "domain": "5.0",
-      "objective": "5.5",
-      "difficulty": "easy",
-      "stem": "A state university's medical center hires an outside firm to test the campus from an internet-facing attacker's perspective. Testers receive only the public domain name and no network diagrams, credentials, IP inventories, or employee details. Which penetration-test model is the university requesting?",
-      "options": [
-        "Known-environment test",
-        "Partially known-environment test",
-        "Physical penetration test",
-        "Unknown-environment test"
-      ],
-      "answer": 3,
-      "explanation": "An unknown-environment test, also called black-box testing, simulates an external attacker with no prior internal knowledge and gives testers only what is publicly available. A known-environment test supplies full diagrams and credentials, a partially known-environment test supplies some internal details, and a physical penetration test targets facilities and badge controls rather than the external network model described.",
-      "takeaway": "Unknown-environment testing simulates an outside attacker with only public information."
-    },
-    {
-      "set": "C",
-      "domain": "5.0",
-      "objective": "5.5",
-      "difficulty": "medium",
-      "stem": "A defense contractor must confirm that managers completed quarterly access reviews for 8,400 user accounts. Rather than inspect every record, the compliance analyst pulls 150 completed review forms at random and examines each for manager sign-off and date. Which data-gathering technique is being used?",
-      "options": [
-        "Interviews",
-        "Questionnaires",
-        "Assertions",
-        "Sampling"
-      ],
-      "answer": 3,
-      "explanation": "Sampling examines a selected subset of records to draw a conclusion about the full population, which is exactly what the analyst is doing with 150 of 8,400 review forms. Interviews collect statements from people, questionnaires distribute structured questions to subjects, and assertions are management's representations rather than independently selected evidence records.",
-      "takeaway": "Sampling lets an auditor test a representative subset and extrapolate findings to the full population."
-    },
-    {
-      "set": "C",
-      "domain": "5.0",
-      "objective": "5.6",
-      "difficulty": "medium",
-      "stem": "A software company's annual phishing simulation shows 97 percent completion of the mandatory training module, yet 22 percent of employees still click simulated malicious links and many ignore the reporting button. The security manager wants a metric that reflects real behavior change rather than course completion. Which measure is most appropriate?",
-      "options": [
-        "Module completion rate by department",
-        "Manager satisfaction scores from the training vendor",
-        "Trend in simulation click and reporting rates across campaigns",
-        "Number of training videos published on the intranet"
-      ],
-      "answer": 2,
-      "explanation": "Tracking click and reporting rates across repeated simulations measures whether employee behavior actually changes, which is the goal the manager described. Completion rates only show who finished the course, vendor satisfaction scores reflect the training product rather than employee behavior, and counting published videos measures activity rather than effect.",
-      "takeaway": "Measure awareness effectiveness with behavior metrics such as simulation click and report rates over time, not completion alone."
-    },
-    {
-      "set": "D",
-      "domain": "5.0",
-      "objective": "5.1",
-      "difficulty": "medium",
-      "stem": "A municipal electric utility's server team keeps applying inconsistent security settings to Linux hosts across three data centers. The new security manager needs a document that defines the required configuration values, such as approved cipher suites and minimum password length, for every host, while leaving installation steps to a separate runbook. Which governance artifact is appropriate?",
-      "options": [
-        "Security guideline",
-        "Operating procedure",
-        "Hardening standard",
-        "Reference architecture"
-      ],
-      "answer": 2,
-      "explanation": "A hardening standard is a mandatory document that defines required technical configuration values, such as approved cipher suites and password length, and serves as the baseline for every host. A guideline is recommended rather than mandatory, an operating procedure gives step-by-step execution instructions, and a reference architecture describes system structure rather than specific configuration values.",
-      "takeaway": "A standard states mandatory requirements, a procedure states how to execute them, and a guideline is advisory."
-    },
-    {
-      "set": "D",
-      "domain": "5.0",
-      "objective": "5.2",
-      "difficulty": "hard",
-      "stem": "A regional e-commerce company's risk register lists an unsupported warehouse scanner system with an annualized loss expectancy of $45,000. Replacing the system costs $600,000 and the business cannot justify the spend; the system cannot be retired because shipping lines depend on it, and no compensating control reduces the exposure. Senior management formally approves operating with the exposure. Which risk treatment is being applied?",
-      "options": [
-        "Mitigate",
-        "Transfer",
-        "Avoid",
-        "Accept"
-      ],
-      "answer": 3,
-      "explanation": "Risk acceptance is an informed management decision to retain a residual risk when treatment cost exceeds the benefit and no reasonable control reduces it, which matches the documented approval described. Mitigation would require adding or improving a control, transfer would shift the exposure through insurance or contract, and avoidance would eliminate the risky activity or system.",
-      "takeaway": "Accepted risk must be explicitly documented and approved by the risk owner at the right management level."
-    },
-    {
-      "set": "D",
-      "domain": "5.0",
-      "objective": "5.3",
-      "difficulty": "easy",
-      "stem": "A hospital has signed a master services agreement with a cloud billing vendor. The vendor will migrate claims data, configure a new interface, and deliver three modules by June 1, with acceptance criteria and payment tied to those milestones. Which document should the hospital's procurement team use to define those project-specific deliverables?",
-      "options": [
-        "Service-level agreement",
-        "Master services agreement",
-        "Non-disclosure agreement",
-        "Statement of work"
-      ],
-      "answer": 3,
-      "explanation": "A statement of work defines the specific deliverables, timeline, acceptance criteria, and milestones for a particular engagement, so it is the right document for the billing project details. A service-level agreement sets ongoing performance targets, the master services agreement holds the general legal terms already signed, and a non-disclosure agreement protects confidential information rather than defining project deliverables.",
-      "takeaway": "An MSA holds the master terms while a SOW defines the specific project scope, deliverables, and milestones."
-    },
-    {
-      "set": "D",
-      "domain": "5.0",
-      "objective": "5.4",
-      "difficulty": "medium",
-      "stem": "A regional broadband provider uses a cloud CRM to store subscriber records. A customer emails asking for a copy of her data and correction of her mailing address. The provider determines what data to collect and why, while the CRM vendor only processes it on the provider's instructions. Who is responsible for responding to the request?",
-      "options": [
-        "The cloud CRM vendor, because it stores the records",
-        "The broadband provider as data controller, with the vendor assisting as processor",
-        "The provider's marketing team, because it determines how data is used",
-        "The privacy regulator, because access requests must be filed through it"
-      ],
-      "answer": 1,
-      "explanation": "The broadband provider determines the purposes and means of processing, making it the data controller responsible for honoring access and correction requests, while the CRM vendor acts as a processor on its instructions. The vendor does not decide how data is used, the marketing team is not the accountable legal entity, and a regulator does not handle individual requests before the organization does.",
-      "takeaway": "The data controller determines why and how data is processed and is accountable for data-subject requests; processors act on its instructions."
-    },
-    {
-      "set": "D",
-      "domain": "5.0",
-      "objective": "5.5",
-      "difficulty": "medium",
-      "stem": "A healthcare SaaS startup plans to obtain a SOC 2 Type II attestation report within a year. Its compliance lead wants an engagement that compares the startup's existing controls against the SOC 2 trust services criteria and identifies missing controls before committing to a formal audit. Which engagement type best fits?",
-      "options": [
-        "Gap analysis",
-        "Regulatory examination",
-        "Independent third-party attestation",
-        "Benchmarking against published industry averages"
-      ],
-      "answer": 0,
-      "explanation": "A gap analysis compares the current control environment with the requirements of a framework and identifies where controls are missing or insufficient, which prepares the startup for a later audit. A regulatory examination is conducted by an oversight body, an independent third-party attestation issues an opinion after controls are examined rather than scoping gaps beforehand, and benchmarking compares performance metrics with peers instead of testing control coverage against criteria.",
-      "takeaway": "Use a gap analysis to find missing controls against a framework before scheduling a formal audit."
-    },
-    {
-      "set": "D",
-      "domain": "5.0",
-      "objective": "5.6",
-      "difficulty": "easy",
-      "stem": "A freight carrier hires 120 seasonal dock workers each November. New hires receive badge access to the warehouse management system on their first shift. The security team wants every new worker to complete data-handling and phishing awareness before receiving access. Which training type should be required?",
-      "options": [
-        "Initial onboarding training",
-        "Ongoing annual refresher training",
-        "Targeted corrective training",
-        "Manager-only coaching sessions"
-      ],
-      "answer": 0,
-      "explanation": "Initial or onboarding training delivers security responsibilities before or at the start of employment so new workers understand data handling and phishing risks before receiving access. Ongoing refresher training updates existing employees, corrective training remediates specific failures after they occur, and manager-only coaching does not reach the seasonal workforce.",
-      "takeaway": "Deliver initial onboarding training before granting access, then reinforce with ongoing and targeted training."
-    },
-    {
-      "set": "D",
-      "domain": "5.0",
-      "objective": "5.6",
-      "difficulty": "hard",
-      "stem": "A retail bank's security team notices that a small group of employees repeatedly fail phishing simulations, share files with personal accounts, and trigger DLP alerts. The CISO wants to prioritize targeted training and monitoring using a combined indicator per employee rather than relying only on training completion. Which approach should the team use?",
-      "options": [
-        "Personnel behavior risk scoring that combines simulation and telemetry signals",
-        "Increasing the frequency of the bank-wide annual awareness module",
-        "Disabling DLP alerts for employees who complete the annual module",
-        "Publishing a quarterly newsletter about security policy changes"
-      ],
-      "answer": 0,
-      "explanation": "Personnel behavior risk scoring aggregates signals such as simulation failures, unsafe file sharing, and DLP incidents into a per-employee risk indicator that supports targeted training and monitoring. A bank-wide module ignores individual behavior differences, disabling alerts after course completion removes a detective control, and a newsletter does not prioritize employees by observed risk.",
-      "takeaway": "Combine simulation results and security telemetry into behavior risk scores to target awareness efforts where they matter most."
-    }
-  ]
+ "cluster": "d5_cd",
+ "questions": [
+  {
+   "set": "C",
+   "domain": "5.0",
+   "objective": "5.5",
+   "difficulty": "medium",
+   "stem": "A defense contractor must show that an independent external firm examined its access-review controls and issued an opinion on their effectiveness. The contractor has already completed an internal self-assessment. Which engagement best meets the requirement?",
+   "options": [
+    "An independent third-party audit",
+    "An internal self-assessment performed by the contractor's own staff",
+    "A regulatory examination by the government agency that oversees the contractor",
+    "A penetration test focused on the contractor's internet-facing web applications"
+   ],
+   "answer": 0,
+   "explanation": "An independent third-party audit is performed by an outside firm that examines the controls and issues an independent opinion, which is what the contractor must demonstrate. An internal self-assessment is performed by the organization's own staff, a regulatory examination is performed by an oversight body, and a penetration test targets technical vulnerabilities rather than providing an opinion on access-review controls.",
+   "takeaway": "An independent third-party audit supplies an outside opinion on control effectiveness; self-assessments lack that independence."
+  },
+  {
+   "set": "C",
+   "domain": "5.0",
+   "objective": "5.6",
+   "difficulty": "medium",
+   "stem": "A financial analyst who normally works 9-to-5 has been logging in at 2 a.m. from an unfamiliar country, downloading large volumes of client records, and emailing them to a personal address. The security team flags this activity. Which category best describes what they are observing?",
+   "options": [
+    "Anomalous behavior by a user that may be risky, unexpected, or unintentional",
+    "A known malicious insider threat confirmed by the user's intent",
+    "A routine business process that requires no investigation",
+    "A network intrusion by an external attacker exploiting a vulnerability"
+   ],
+   "answer": 0,
+   "explanation": "The activity deviates from the analyst's normal pattern in time, location, and data volume, which is anomalous behavior that could be risky, unexpected, or unintentional and warrants investigation. Labeling it a confirmed malicious insider assumes intent that has not been established. Calling it routine ignores the clear deviation from baseline. Describing it as an external intrusion assumes an attacker, but the activity is tied to a legitimate user account.",
+   "takeaway": "Anomalous behavior recognition flags deviations from a user's baseline without assuming intent, prompting investigation."
+  },
+  {
+   "set": "C",
+   "domain": "5.0",
+   "objective": "5.1",
+   "difficulty": "easy",
+   "stem": "A newly hired security manager at a regional university is reviewing the information security documentation and finds a statement requiring every university-issued laptop to use full-disk encryption with AES-256 and keys stored in the hardware TPM. The document marks the requirement as mandatory and auditable across all departments. Which type of governance artifact is this?",
+   "options": [
+    "A guideline recommending encryption practices",
+    "A procedure for enabling encryption on laptops",
+    "A business continuity plan for laptop recovery",
+    "A standard defining a mandatory configuration baseline"
+   ],
+   "answer": 3,
+   "explanation": "A standard sets mandatory, measurable requirements such as a specific cryptographic configuration that applies across the organization, so this document is a configuration standard or baseline. A guideline is advisory and does not make compliance mandatory, which contradicts the auditable requirement. A procedure would give ordered operational steps rather than the required configuration value, and a business continuity plan addresses continuing operations after disruption rather than encryption settings.",
+   "takeaway": "A standard is a mandatory, auditable requirement such as a baseline; a guideline is only a recommendation."
+  },
+  {
+   "set": "C",
+   "domain": "5.0",
+   "objective": "5.5",
+   "difficulty": "medium",
+   "stem": "A hospital's security team is told that a state regulator will conduct an examination of its patient data safeguards next quarter. Before that, the team wants to check its own readiness. Which activity best prepares them, and what should it produce?",
+   "options": [
+    "An internal self-assessment performed by hospital staff that produces a findings report with corrective action plans",
+    "An external regulatory examination performed by the state that produces a citation and penalty notice",
+    "A penetration test performed by a vendor that produces an exploit report",
+    "A vendor risk questionnaire sent to software suppliers that produces supplier scores"
+   ],
+   "answer": 0,
+   "explanation": "An internal audit or self-assessment is performed by the organization's own staff and produces findings and remediation plans that can be fixed before the regulator arrives. The external regulatory examination is the event being prepared for, not the preparation, and it produces citations rather than internal fixes. A penetration test addresses technical vulnerabilities, not broad compliance readiness. A supplier questionnaire covers third parties, not the hospital's own safeguards.",
+   "takeaway": "Internal self-assessments are performed by the organization and yield findings and remediation plans; external examinations are performed by regulators and yield citations."
+  },
+  {
+   "set": "C",
+   "domain": "5.0",
+   "objective": "5.1",
+   "difficulty": "medium",
+   "stem": "A regional hospital's compliance team is mapping accountability for its patient billing dataset. The billing director decides what data is collected and why, the IT operations team applies encryption and backups, and the cloud EHR provider stores the records on the hospital's behalf. The privacy officer asks which party is the data controller and which is the data processor. What is the correct assignment?",
+   "options": [
+    "The hospital is the controller because it determines the purpose and means of processing, and the EHR provider is the processor acting on its instructions",
+    "The EHR provider is the controller because it physically stores the records, and the hospital is the processor",
+    "The IT operations team is the controller because it applies the technical safeguards, and the billing director is the custodian",
+    "The billing director is the processor because they handle billing data daily, and the privacy officer is the controller"
+   ],
+   "answer": 0,
+   "explanation": "The controller is the entity that decides why and how personal data is processed, which is the hospital, while the processor handles data only on the controller's documented instructions, which fits the EHR provider. The provider cannot be the controller merely because it stores data, the IT team is a custodian applying safeguards rather than setting purpose, and the billing director is a business owner/steward, not a processor, while the privacy officer oversees compliance rather than owning the processing decision.",
+   "takeaway": "The controller sets the purpose and means of processing; the processor acts only on the controller's instructions."
+  },
+  {
+   "set": "C",
+   "domain": "5.0",
+   "objective": "5.3",
+   "difficulty": "medium",
+   "stem": "A regional credit union has outsourced card processing to a third-party payment processor. The contract already includes an uptime service-level agreement and annual compliance attestations, but the board wants the contractual ability to inspect the processor's logs and hire an independent assessor when concerns arise. Which agreement element should legal negotiate?",
+   "options": [
+    "A right-to-audit clause in the master services agreement",
+    "A service-level agreement covering uptime and response times",
+    "A statement of work listing implementation milestones",
+    "A non-disclosure agreement protecting customer data"
+   ],
+   "answer": 0,
+   "explanation": "A right-to-audit clause gives the credit union contractual authority to examine the processor's records, controls, and logs and to bring an independent assessor, which is exactly the board's concern. A service-level agreement measures performance commitments, a non-disclosure agreement restricts disclosure of confidential information, and a statement of work defines project deliverables and milestones; none grants inspection rights.",
+   "takeaway": "Negotiate a right-to-audit clause when the organization needs contractual inspection and independent assessment of a vendor."
+  },
+  {
+   "set": "C",
+   "domain": "5.0",
+   "objective": "5.6",
+   "difficulty": "medium",
+   "stem": "The CISO of a state agency reports 96 percent completion of the annual security awareness course, yet two employees recently wired funds to a fraudulent invoice. The board asks for evidence that the program is actually changing behavior rather than just recording attendance. Which metric best demonstrates that the awareness program is reducing risk?",
+   "options": [
+    "Trend in phishing simulation click and reporting rates",
+    "Total training hours logged per employee",
+    "Number of awareness emails distributed each month",
+    "Percentage of staff who completed the LMS course"
+   ],
+   "answer": 0,
+   "explanation": "Click and reporting rates from phishing simulations measure how employees behave when confronted with a real lure, so a falling click rate and rising reporting rate show the training is affecting behavior. Course completion percentage, emails sent, and hours logged all measure activity or participation, not whether staff can recognize and report an attack. Those output measures can stay high while behavior stays weak, as the two fraudulent payments demonstrate.",
+   "takeaway": "Measure behavior with simulation click and report rates, not attendance or activity counts."
+  },
+  {
+   "set": "C",
+   "domain": "5.0",
+   "objective": "5.4",
+   "difficulty": "medium",
+   "stem": "A retailer receives a verified data subject deletion request from a customer. The company's only retention obligation is a seven-year requirement to keep invoices for tax purposes; all other customer data has no retention mandate. How should the privacy team respond to the request?",
+   "options": [
+    "Reject the request entirely because the invoice retention obligation overrides all deletion rights",
+    "Delete all customer records including invoices to fully honor the request",
+    "Delete data not subject to retention and keep only the required invoice records with restricted access",
+    "Anonymize the entire customer profile and retain it indefinitely for analytics"
+   ],
+   "answer": 2,
+   "explanation": "The right to be forgotten requires deleting personal data that is no longer needed, but it is balanced against legal retention obligations, so the team should erase everything outside the mandated invoice records and restrict access to the retained invoices. Rejecting the request outright ignores the deletion right for data with no retention basis. Deleting the invoices would violate the seven-year tax requirement. Anonymizing and keeping the full profile indefinitely exceeds what the retention obligation permits.",
+   "takeaway": "Deletion requests are honored to the extent possible: erase non-retained data and retain only legally required records under restricted access."
+  },
+  {
+   "set": "C",
+   "domain": "5.0",
+   "objective": "5.3",
+   "difficulty": "easy",
+   "stem": "Two municipal agencies want to formalize a joint emergency-response exercise. They will share schedules and coordinate drills but exchange no sensitive data, no money, and no binding obligations. Legal counsel advises against a heavy contract for such a low-risk arrangement. Which agreement type is most appropriate?",
+   "options": [
+    "A memorandum of understanding that expresses the parties' intent to cooperate without creating binding obligations",
+    "A master service agreement defining enforceable service levels and remedies",
+    "A non-disclosure agreement covering confidential technical data",
+    "A business partner agreement establishing formal contractual duties"
+   ],
+   "answer": 0,
+   "explanation": "A memorandum of understanding is a lightweight, non-binding expression of intent suited to coordination with no sensitive data or obligations. A master service agreement and business partner agreement impose enforceable contractual duties that are unnecessary here, and an NDA addresses confidential data that the agencies are not exchanging.",
+   "takeaway": "Use an MOU for informal, non-binding cooperation; reserve binding agreements for enforceable obligations."
+  },
+  {
+   "set": "C",
+   "domain": "5.0",
+   "objective": "5.2",
+   "difficulty": "hard",
+   "stem": "A risk analyst at a regional insurer estimates that a ransomware event on the claims processing system would cost $750,000 in downtime, recovery, and customer credits. Historical claims data shows an event of this type occurs about once every four years. The risk register currently rates the event as medium likelihood. What is the annualized loss expectancy that should be recorded?",
+   "options": [
+    "$93,750",
+    "$3,000,000",
+    "$187,500",
+    "$750,000"
+   ],
+   "answer": 2,
+   "explanation": "Annualized loss expectancy is the single-loss expectancy multiplied by the annualized rate of occurrence, so $750,000 times one-quarter of an event per year equals $187,500. The $750,000 figure is the single-loss expectancy, the cost of one event, and is not yet annualized. The $3,000,000 figure comes from treating the four-year interval as a multiplier, and $93,750 halves the correct value by misreading the frequency as one event every eight years.",
+   "takeaway": "ALE equals SLE times ARO; convert the occurrence interval into events per year first."
+  },
+  {
+   "set": "D",
+   "domain": "5.0",
+   "objective": "5.3",
+   "difficulty": "easy",
+   "stem": "A hospital has signed a master services agreement with a cloud billing vendor. The vendor will migrate claims data, configure a new interface, and deliver three modules by June 1, with acceptance criteria and payment tied to those milestones. Which document should the hospital's procurement team use to define those project-specific deliverables?",
+   "options": [
+    "Statement of work",
+    "Master services agreement",
+    "Service-level agreement",
+    "Non-disclosure agreement"
+   ],
+   "answer": 0,
+   "explanation": "A statement of work defines the specific deliverables, timeline, acceptance criteria, and milestones for a particular engagement, so it is the right document for the billing project details. A service-level agreement sets ongoing performance targets, the master services agreement holds the general legal terms already signed, and a non-disclosure agreement protects confidential information rather than defining project deliverables.",
+   "takeaway": "An MSA holds the master terms while a SOW defines the specific project scope, deliverables, and milestones."
+  },
+  {
+   "set": "D",
+   "domain": "5.0",
+   "objective": "5.2",
+   "difficulty": "hard",
+   "stem": "An online retailer's order-management service had a published recovery point objective of one hour. After a four-hour outage, the team restored from a snapshot taken six hours before the failure, so orders placed in that window were lost. The service was fully restored in four hours, and the average time to repair similar failures is three hours. Which statement correctly describes the six-hour data loss against the stated objective?",
+   "options": [
+    "It exceeded the RPO, because the recovery point objective is the maximum tolerable data loss measured from the last good copy to the failure",
+    "It met the recovery time objective, because RTO measures how much data may be lost",
+    "It met the mean time to repair, because MTTR measures data loss",
+    "It met the RPO, because six hours is within the average repair time"
+   ],
+   "answer": 0,
+   "explanation": "The RPO is the maximum tolerable data loss, measured backward from the failure to the last recoverable copy, so losing six hours of orders against a one-hour RPO breached the objective. RTO and MTTR describe how long restoration takes, not how much data is lost, and MTBF measures reliability between failures rather than data loss.",
+   "takeaway": "RPO is the tolerable data loss; losing six hours against a one-hour RPO is an RPO breach."
+  },
+  {
+   "set": "D",
+   "domain": "5.0",
+   "objective": "5.3",
+   "difficulty": "easy",
+   "stem": "A county government's IT department already has a signed master services agreement with a systems integrator. A new identity-management project requires a document that defines specific deliverables, named resources, milestones, timeline, and acceptance criteria for this engagement. Which agreement should the county use to capture these project-specific obligations?",
+   "options": [
+    "A statement of work",
+    "A master services agreement",
+    "A memorandum of understanding",
+    "A non-disclosure agreement"
+   ],
+   "answer": 0,
+   "explanation": "A statement of work scopes a specific engagement by listing deliverables, named resources, milestones, schedule, and acceptance criteria, which is exactly what the identity-management project needs. A master services agreement sets overarching legal terms for the relationship but leaves project scope to a separate document. A memorandum of understanding records broad intent between parties without binding deliverables, and a non-disclosure agreement only protects confidential information, so neither captures the project scope.",
+   "takeaway": "Master agreements set the relationship; the statement of work sets the specific deliverables."
+  },
+  {
+   "set": "D",
+   "domain": "5.0",
+   "objective": "5.1",
+   "difficulty": "medium",
+   "stem": "A municipal electric utility's server team keeps applying inconsistent security settings to Linux hosts across three data centers. The new security manager needs a document that defines the required configuration values, such as approved cipher suites and minimum password length, for every host, while leaving installation steps to a separate runbook. Which governance artifact is appropriate?",
+   "options": [
+    "Operating procedure",
+    "Security guideline",
+    "Hardening standard",
+    "Reference architecture"
+   ],
+   "answer": 2,
+   "explanation": "A hardening standard is a mandatory document that defines required technical configuration values, such as approved cipher suites and password length, and serves as the baseline for every host. A guideline is recommended rather than mandatory, an operating procedure gives step-by-step execution instructions, and a reference architecture describes system structure rather than specific configuration values.",
+   "takeaway": "A standard states mandatory requirements, a procedure states how to execute them, and a guideline is advisory."
+  },
+  {
+   "set": "D",
+   "domain": "5.0",
+   "objective": "5.6",
+   "difficulty": "medium",
+   "stem": "A credit union's security team notices that tellers and wire-desk staff repeatedly fall for callers who impersonate vendors and pressure them into urgent transfers. The general annual awareness course has not reduced these losses. The CISO wants short, role-specific sessions on impersonation and wire-fraud schemes for those teams. Which training approach should be used?",
+   "options": [
+    "Initial onboarding training for new hires",
+    "Corrective training assigned after a confirmed incident",
+    "Targeted role-based training for high-risk teams",
+    "General annual awareness training for all staff"
+   ],
+   "answer": 2,
+   "explanation": "Targeted training focuses on the threats and duties of a specific role or group, so sessions built for tellers and wire-desk staff on impersonation and wire fraud match the observed risk. Initial onboarding reaches new hires once and would miss the employees currently exposed. General annual training is what already failed to change behavior, and corrective training is triggered after an individual incident and usually addresses the offender rather than the whole group's exposure.",
+   "takeaway": "When a specific role faces a specific threat, deliver targeted training rather than more general awareness."
+  },
+  {
+   "set": "D",
+   "domain": "5.0",
+   "objective": "5.2",
+   "difficulty": "medium",
+   "stem": "A credit union's risk team must decide how to assess a newly deployed mobile check-deposit feature. The board wants a repeatable view of risk that updates as threats and controls change, rather than a single snapshot before launch. The team has limited budget and needs a defensible, ongoing process. Which risk assessment approach best fits?",
+   "options": [
+    "A continuous risk assessment that re-evaluates the feature on a recurring basis as threats and controls evolve",
+    "A one-time quantitative assessment performed only before go-live",
+    "An ad hoc qualitative review triggered only when an incident occurs",
+    "A one-time qualitative workshop held once with business stakeholders"
+   ],
+   "answer": 0,
+   "explanation": "Continuous assessment matches the board's request for a repeatable, updating view of risk as threats and controls change. A one-time quantitative assessment gives a single snapshot and goes stale, an incident-triggered ad hoc review is reactive and not repeatable, and a one-time qualitative workshop also produces only a snapshot without ongoing monitoring.",
+   "takeaway": "Choose continuous assessment when risk must stay current as threats and controls evolve."
+  },
+  {
+   "set": "D",
+   "domain": "5.0",
+   "objective": "5.4",
+   "difficulty": "medium",
+   "stem": "A regional health insurer receives a written request from a policyholder asking it to stop using her claims data for wellness-program profiling while the insurer still administers her policy. The data is required for policy administration and cannot be deleted. Which privacy obligation should the privacy office apply?",
+   "options": [
+    "Restrict further processing for profiling while retaining data needed for the policy",
+    "Correct inaccurate profile attributes within ten days",
+    "Provide a copy of the data and resume profiling as before",
+    "Erase the policyholder's data under the right to be forgotten"
+   ],
+   "answer": 0,
+   "explanation": "The right to restrict processing lets an individual object to a specific secondary use, such as profiling, while the organization keeps data it still needs for the contract or legal obligation. Erasure under the right to be forgotten is unavailable because the data remains necessary for policy administration. Correction addresses inaccurate records, which is not the request, and providing a copy while continuing the profiling ignores the objection entirely.",
+   "takeaway": "Restriction lets you stop a specific secondary use without deleting data the contract still requires."
+  },
+  {
+   "set": "D",
+   "domain": "5.0",
+   "objective": "5.5",
+   "difficulty": "easy",
+   "stem": "A SaaS company hires an external team to test its public web applications. The team receives only domain names and authorization to attack from the internet; it is given no source code, network diagrams, or credentials. The team must find and exploit flaws the way an outside attacker would. Which engagement model is being used?",
+   "options": [
+    "An integrated penetration test",
+    "An unknown-environment penetration test",
+    "A known-environment penetration test",
+    "A physical penetration test"
+   ],
+   "answer": 1,
+   "explanation": "Testing with no inside information and only external addresses and authorization is an unknown-environment test, where testers work like an outside attacker. A known-environment test would supply diagrams, source, and credentials to simulate a knowledgeable insider. A physical test targets facilities and access controls rather than web applications, and an integrated test combines offensive and defensive teams working together rather than an external black-box engagement.",
+   "takeaway": "Unknown environment means no credentials or internal information; the tester starts from the attacker's outside view."
+  },
+  {
+   "set": "D",
+   "domain": "5.0",
+   "objective": "5.6",
+   "difficulty": "medium",
+   "stem": "A software company's annual phishing simulation shows 97 percent completion of the mandatory training module, yet 22 percent of employees still click simulated malicious links and many ignore the reporting button. The security manager wants a metric that reflects real behavior change rather than course completion. Which measure is most appropriate?",
+   "options": [
+    "Module completion rate by department",
+    "Number of training videos published on the intranet",
+    "Manager satisfaction scores from the training vendor",
+    "Trend in simulation click and reporting rates across campaigns"
+   ],
+   "answer": 3,
+   "explanation": "Tracking click and reporting rates across repeated simulations measures whether employee behavior actually changes, which is the goal the manager described. Completion rates only show who finished the course, vendor satisfaction scores reflect the training product rather than employee behavior, and counting published videos measures activity rather than effect.",
+   "takeaway": "Measure awareness effectiveness with behavior metrics such as simulation click and report rates over time, not completion alone."
+  },
+  {
+   "set": "D",
+   "domain": "5.0",
+   "objective": "5.5",
+   "difficulty": "easy",
+   "stem": "A state university's medical center hires an outside firm to test the campus from an internet-facing attacker's perspective. Testers receive only the public domain name and no network diagrams, credentials, IP inventories, or employee details. Which penetration-test model is the university requesting?",
+   "options": [
+    "Partially known-environment test",
+    "Physical penetration test",
+    "Unknown-environment test",
+    "Known-environment test"
+   ],
+   "answer": 2,
+   "explanation": "An unknown-environment test, also called black-box testing, simulates an external attacker with no prior internal knowledge and gives testers only what is publicly available. A known-environment test supplies full diagrams and credentials, a partially known-environment test supplies some internal details, and a physical penetration test targets facilities and badge controls rather than the external network model described.",
+   "takeaway": "Unknown-environment testing simulates an outside attacker with only public information."
+  }
+ ]
 }

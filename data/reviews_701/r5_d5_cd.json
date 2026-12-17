@@ -1,0 +1,122 @@
+[
+ {
+  "n": 1,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 2,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 3,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 4,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 5,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 6,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 7,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 8,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 9,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 10,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 11,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 12,
+  "verdict": "FLAWED",
+  "issue": "The stem asks which metric describes the six hours of lost order data, but the keyed answer is the recovery point objective, which is a forward-looking maximum tolerable data loss target, not a description of actual loss. The six-hour gap between the last good backup and the failure is the actual data loss (a realized recovery point), and the stem's own wording ('maximum tolerable data loss') does not match the scenario, where the loss already occurred and exceeded any stated RPO.",
+  "fix": "Rephrase the stem to ask which metric the six-hour backup gap represents relative to the organization's data-loss tolerance, or state that the organization's RPO is six hours and ask which metric that value defines. Alternatively, ask 'which metric is illustrated by the six-hour gap between the last backup and the failure' and keep the RPO key, removing the 'maximum tolerable' framing from the option."
+ },
+ {
+  "n": 13,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 14,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 15,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 16,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 17,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 18,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 19,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 20,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ }
+]

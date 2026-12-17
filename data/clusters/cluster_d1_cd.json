@@ -1,261 +1,197 @@
 {
-  "cluster": "d1_cd",
-  "questions": [
-    {
-      "set": "C",
-      "domain": "1.0",
-      "objective": "1.1",
-      "difficulty": "medium",
-      "stem": "A regional water utility's leadership team writes a security policy requiring every employee to lock their workstation when stepping away, and asks the security office to categorize the control so they can explain it to the regulator. The policy is enforced by managers and by an automated screen-lock timeout on managed laptops. Which control category best describes the written policy itself?",
-      "options": [
-        "A technical control, because the screen-lock timeout enforces the requirement automatically",
-        "A managerial/administrative control, because a written policy and the authority behind it govern human behavior",
-        "A physical/environmental control, because the requirement is enforced inside each building",
-        "An operational control, because it is carried out by staff during the course of their duties"
-      ],
-      "answer": 1,
-      "explanation": "A policy document and the management authority that issues it are managerial/administrative controls: they direct and govern how people behave rather than enforcing anything on their own. The screen-lock timeout is a separate technical control that the policy happens to require, and the automated timeout is what makes the workstation lock actually happen. Physical controls protect with barriers, badges, and locks, while operational controls are the day-to-day procedures the organization carries out. Nothing in this scenario depends on a barrier or on a recurring operating procedure.",
-      "takeaway": "A policy is a managerial control; the software or hardware that enforces it is the technical control."
-    },
-    {
-      "set": "C",
-      "domain": "1.0",
-      "objective": "1.1",
-      "difficulty": "medium",
-      "stem": "After a breach at a university, investigators must establish which individual accessed a specific student-record system, at what time, and from where, to support legal proceedings against an outside intruder. The system's logs already capture the authenticated identity, the granted permissions, and the resource touched. Which element of authentication, authorization, and accounting does this evidence satisfy?",
-      "options": [
-        "Authentication, because it proves which party presented valid credentials",
-        "Authorization, because it shows which permissions were granted to that party",
-        "Accounting, because it records and attributes the activity to a specific identity",
-        "Availability, because it shows the resource was accessible during the incident"
-      ],
-      "answer": 2,
-      "explanation": "Accounting is the AAA element that logs activity and ties it to an identified subject, which is exactly what produces evidence of who did what and when. Authentication establishes that the credential really belonged to the claimed party, and authorization determines what that party was permitted to do. Availability describes whether the system was reachable and usable, which this evidence says nothing about. Because the requirement is provable attribution of past activity to an individual, the correct element is accounting.",
-      "takeaway": "Authentication proves identity, authorization grants permission, accounting proves what was done and by whom."
-    },
-    {
-      "set": "C",
-      "domain": "1.0",
-      "objective": "1.1",
-      "difficulty": "hard",
-      "stem": "A university requires staff to lock workstations when unattended, and the policy states this clearly. During an audit, the auditors need evidence showing whether staff actually complied over the past month, and the security office can query the endpoint management platform for screen-lock state history. Which control type provides that compliance evidence?",
-      "options": [
-        "A preventive control, because it stops an unauthorized person from using an unattended session",
-        "A corrective control, because it repairs sessions that were left unlocked",
-        "A detective control, because it identifies and reports the state of the system after the fact",
-        "A deterrent control, because the possibility of being audited discourages staff from leaving sessions open"
-      ],
-      "answer": 2,
-      "explanation": "A detective control identifies conditions, activities, or violations after they have occurred and reports them, which is what screen-lock state history from the endpoint platform provides to the auditors. A preventive control would block the unauthorized use in the moment, such as an automatic lock enforced by policy, which is not what the audit evidence measures. A corrective control repairs damage or restores a known-good state, and a deterrent control relies on the threat of consequences to discourage behavior. The audit is looking for records of past compliance, which is definitionally detective.",
-      "takeaway": "If the control produces evidence about what already happened, it is detective; if it stops the event, it is preventive."
-    },
-    {
-      "set": "C",
-      "domain": "1.0",
-      "objective": "1.2",
-      "difficulty": "medium",
-      "stem": "A university registrar is replacing the student information system over a weekend window. The registrar's stated requirement is that if the migration fails, the legacy system must be serving students again before the Monday morning registration period opens. The change advisory board asks the team which part of the change record must answer that requirement most directly. Which element addresses it?",
-      "options": [
-        "The maintenance window, because it defines when the change is permitted to run",
-        "The test results, because they show the migration works in the test environment",
-        "The ownership assignment, because it names the team accountable for the outcome",
-        "The backout plan, because it defines how the team returns to the previous working state"
-      ],
-      "answer": 3,
-      "explanation": "The requirement is about recovering the old working state quickly if the change fails, which is precisely what a backout plan specifies, including the trigger conditions, the steps, and the time needed to restore service. The maintenance window only says when the work is allowed to happen, and test results demonstrate that the change succeeds in a non-production setting rather than defining the rollback path. Naming an owner establishes accountability but does not produce a recovery procedure. Because the registrar's condition is stated as a fallback to the prior state, the backout plan is the element that answers it.",
-      "takeaway": "A backout plan answers the question: if this change breaks, how do we get back to working?"
-    },
-    {
-      "set": "C",
-      "domain": "1.0",
-      "objective": "1.2",
-      "difficulty": "hard",
-      "stem": "A city agency's IT team proposes deploying a browser-based monitoring agent that records which internal sites employees visit. The change advisory board reviews the proposal and returns it because no manager will accept responsibility for the tool, its data, and the response to complaints. Which change-management element was missing from the proposal?",
-      "options": [
-        "A test plan, because the tool's behavior must be proven in a pilot before approval",
-        "Ownership, because a named accountable owner must accept responsibility for the change and its consequences",
-        "A version control procedure, because the tool's configuration must be tracked across the estate",
-        "An updated network diagram, because the agents add new traffic to the internal segment"
-      ],
-      "answer": 1,
-      "explanation": "The board's objection is that nobody accepted accountability, which is a failure of ownership in the change process; ownership identifies who is accountable for the system and what happens when it misbehaves. A test plan proves technical function, which was not what the board questioned. Version control and updated diagrams are documentation hygiene requirements that say nothing about accountability. When a board stalls because no one will take responsibility, the missing element is ownership rather than more technical evidence.",
-      "takeaway": "If a change stalls over accountability, the gap is ownership, not more documentation."
-    },
-    {
-      "set": "C",
-      "domain": "1.0",
-      "objective": "1.3",
-      "difficulty": "medium",
-      "stem": "A university registrar issues electronic transcripts that students download and employers verify. The registrar must be able to prove years later that it issued a given transcript and that the document was not altered afterward, and a verifier must be able to confirm that without ever receiving the registrar's secret key. Which cryptographic solution meets all of these requirements?",
-      "options": [
-        "A symmetric key shared with every employer so that employers can decrypt and compare the transcript",
-        "A digital signature created with the registrar's private key and verified with its public key",
-        "A one-way hash of the transcript stored in a central directory, published on a public website",
-        "An obfuscated transcript file that hides formatting so unauthorized parties cannot read it"
-      ],
-      "answer": 1,
-      "explanation": "A digital signature is created with the signer's private key and verified with the corresponding public key, which proves both origin and integrity while keeping the secret key with the signer. A shared symmetric key would require distributing a secret to every verifier and would not provide proof that the registrar alone signed the document. A plain hash published publicly proves integrity only, because anyone could recompute and publish a matching hash for a forged document. Obfuscation hides content without producing any proof of origin, so the signature is the only option that satisfies all three requirements.",
-      "takeaway": "Signatures give proof of origin plus integrity; hashes alone give integrity with no proof of who produced it."
-    },
-    {
-      "set": "C",
-      "domain": "1.0",
-      "objective": "1.3",
-      "difficulty": "medium",
-      "stem": "An online retailer runs its storefront at shop.example.com, its marketing site at www.example.com, and its checkout service at checkout.example.com. The security team wants one certificate that covers all three names, issued by the organization's internal certificate authority, with the private key generated and kept on the web server. Which approach fits this requirement?",
-      "options": [
-        "A wildcard certificate for *.example.com, requested from the internal CA with a certificate signing request generated on the server",
-        "A self-signed certificate generated on the web server and distributed to each browser by email",
-        "A separate single-name certificate for each hostname, all signed by a public certificate authority",
-        "A certificate signing request sent to a public CA for the domain, with the private key uploaded to the CA for safekeeping"
-      ],
-      "answer": 0,
-      "explanation": "A wildcard certificate for *.example.com covers the three listed hostnames in a single certificate, and the certificate signing request generated on the server lets the internal CA issue it while the private key never leaves the server. A self-signed certificate produces untrusted browser warnings unless every client is separately configured to trust it. Issuing three separate certificates from a public CA works technically but contradicts the requirement to use the internal certificate authority. Sending the private key to a CA contradicts the requirement to keep the key on the server.",
-      "takeaway": "Wildcard covers one label plus subdomains; keep the private key local and let the CA issue from a CSR."
-    },
-    {
-      "set": "C",
-      "domain": "1.0",
-      "objective": "1.3",
-      "difficulty": "hard",
-      "stem": "An engineering firm's internal certificate authority used an intermediate signing server to issue certificates to partner sites. The firm's incident response team discovers that the intermediate's private key was exposed and may have been used to issue rogue certificates. The team wants to limit the damage without trusting the exposed key for anything. Which response is most appropriate?",
-      "options": [
-        "Delete the intermediate certificate from the firm's own repository and reissue certificates to every partner",
-        "Publish a certificate revocation list that revokes the exposed intermediate and the certificates it issued, then reissue from a newly generated key",
-        "Rotate the private key on each partner server and keep the same intermediate in the trust chain",
-        "Ask partners to manually compare the certificate fingerprints against a phone call from the firm before trusting them"
-      ],
-      "answer": 1,
-      "explanation": "Revoking the exposed intermediate through a certificate revocation list invalidates both that key and the certificates it issued, which is what stops relying parties from trusting anything signed by it. Simply deleting the intermediate from the firm's own repository has no effect on copies already distributed to partners, and rotating keys on partner servers while keeping the compromised intermediate in the chain leaves the same exposure in place. Manual fingerprint verification by phone is a compensating practice for individual checks, but it does not revoke the bad certificates themselves.",
-      "takeaway": "When a signing key is exposed, revocation plus reissue from a new key is the containment; rotation alone is not."
-    },
-    {
-      "set": "D",
-      "domain": "1.0",
-      "objective": "1.1",
-      "difficulty": "medium",
-      "stem": "A freight company's yard already has an intact perimeter fence, a locked gate for scheduled deliveries, and a working gate camera. Management wants to reduce the theft of freight that has gone missing on a handful of overnight shifts. The security team cannot add a second lock or a covered dock without delaying deliveries, so it adds signage warning of camera coverage and scheduled visible patrols by a contracted guard who observes from the yard office and never intercepts anyone. Which control type do the signage and patrols represent?",
-      "options": [
-        "Deterring, because the warning signs and visible patrols discourage the behavior without blocking legitimate access",
-        "Preventive, because the patrols stop drivers from removing freight once they are observed",
-        "Corrective, because the patrols retrieve stolen freight and return it to the yard",
-        "Compensating, because the patrols make up for a control that failed, namely the missing freight"
-      ],
-      "answer": 0,
-      "explanation": "The chosen measures work by making unwanted behavior appear likely to be noticed and punished, which is the definition of a deterrent: it discourages without physically preventing it. The guard observes rather than intercepting, so nothing physically blocks the behavior and the control is not preventive. Nothing here repairs damage or restores a known-good state, so it is not corrective. Compensation would mean substituting a different control for a control that failed and is no longer usable, and no control failed here, so that pattern does not apply.",
-      "takeaway": "Deterrence discourages, prevention blocks, correction repairs, and compensation covers a gap in another control."
-    },
-    {
-      "set": "D",
-      "domain": "1.0",
-      "objective": "1.1",
-      "difficulty": "medium",
-      "stem": "At a pharmaceutical manufacturer's plant, an employee presents a smart card and PIN at a kiosk to clock in, and the kiosk confirms the card belongs to that person. The kiosk then grants that employee access only to the production areas listed for the employee's job role, and refuses entry to the restricted formulation vault. Which element of authentication, authorization, and accounting is the kiosk performing in the second step?",
-      "options": [
-        "Authentication, because the kiosk confirms which employee is presenting the card",
-        "Authorization, because the kiosk grants permissions based on the employee's job role",
-        "Accounting, because the kiosk records the employee's time and the area entered",
-        "Non-repudiation, because the kiosk produces a record that cannot be denied by the employee"
-      ],
-      "answer": 1,
-      "explanation": "The second step decides what the authenticated employee is permitted to do, which is authorization: the kiosk compares the identity's job role against the areas it may enter and grants only those. Authentication is the first step, where the card and PIN confirm who is presenting. Accounting would be logging the time and area, and non-repudiation is a property of evidence rather than a step in a gate decision. Because the scenario separates identity verification from the permission decision, the grant based on job role is authorization.",
-      "takeaway": "Authenticate who, then authorize what they may do; logging the activity is a third, separate element."
-    },
-    {
-      "set": "D",
-      "domain": "1.0",
-      "objective": "1.1",
-      "difficulty": "hard",
-      "stem": "An engineering firm's file server was encrypted by ransomware, taking the shared design drive offline for two days. The firm's backups were kept on immutable offline storage and the restoration completed successfully, returning the drive to normal operation with no data loss. Which control type describes the restoration activity that returned the environment to a known-good state?",
-      "options": [
-        "A preventive control, because it stopped the ransomware from reaching the file server",
-        "A corrective control, because it repaired the damaged environment and restored normal service",
-        "A detective control, because it identified which servers the ransomware had encrypted",
-        "A compensating control, because the offline backups operated in place of the controls that failed"
-      ],
-      "answer": 1,
-      "explanation": "Corrective controls repair damage and restore systems to a known-good state after an incident, which is exactly what restoring the encrypted drive from immutable backups did. Prevention would have meant stopping the ransomware before the server was affected, and detection would have meant identifying the affected hosts, neither of which is what the restoration accomplished. The offline backups are a separate design choice rather than something standing in for a failed control, so this is not compensation. Because the action repaired the environment and returned it to normal operation, corrective is the correct classification.",
-      "takeaway": "Restoring service to a known-good state after damage is corrective; preventing that damage is preventive."
-    },
-    {
-      "set": "D",
-      "domain": "1.0",
-      "objective": "1.2",
-      "difficulty": "medium",
-      "stem": "A retailer's card payment gateway is running a firmware version with a published vulnerability, and the security team must patch it during the next change window. The change advisory board tells the team that approval depends on evidence that the patched gateway still processes card transactions correctly, because the previous patch attempt disrupted settlement totals for a week. Which element of the change process provides that evidence?",
-      "options": [
-        "Test results, because they demonstrate how the change behaved before it reaches production",
-        "Impact analysis, because it identifies which business processes depend on the changed system",
-        "The maintenance window, because it defines the period in which the change may be attempted",
-        "Version control, because it preserves the ability to compare the new build against the previous one"
-      ],
-      "answer": 0,
-      "explanation": "The board wants proof that the change functions correctly, and test results are the evidence that the new build processes transactions without the disruption seen last time. Impact analysis identifies dependencies and business consequences but does not prove the change works. The maintenance window only sets the timing, and version control preserves change history and the ability to compare builds, which supports the process without demonstrating behavior. Because the requirement is functional evidence from a trial rather than a plan or a schedule, the correct element is test results.",
-      "takeaway": "Test results prove it works; impact analysis shows what it touches; the window only says when."
-    },
-    {
-      "set": "D",
-      "domain": "1.0",
-      "objective": "1.3",
-      "difficulty": "medium",
-      "stem": "A medical imaging provider sends patient studies from its hospital sites to a regional imaging cloud over an internet link that crosses two commercial networks. The provider must ensure that the studies cannot be read or altered while in transit, and that the receiving cloud can confirm the sender is the hospital it claims to be. Which combination addresses this requirement?",
-      "options": [
-        "Full-disk encryption on the imaging cloud plus a shared password sent to the hospital by a separate channel",
-        "Transport encryption using TLS for the data in transit plus a certificate issued to the hospital that the receiving cloud validates to confirm the sender's identity",
-        "Database-level encryption on the hospital's archive plus a hash file the receiving cloud compares against the download",
-        "A network firewall between the two commercial networks plus a one-way hash of each study transferred in a side channel"
-      ],
-      "answer": 1,
-      "explanation": "Protecting data in transit requires transport encryption such as TLS, and authenticating the sender requires the receiving side to validate a certificate issued for that sender rather than trusting a shared secret or a hash. Full-disk encryption protects data at rest on the cloud side and leaves the link unprotected. Database-level encryption protects stored records, and a comparison hash proves integrity but leaves the studies unencrypted on the link and proves nothing about who sent them. Firewalls reduce network exposure but do not encrypt or authenticate, so the transport and certificate combination is what meets both requirements.",
-      "takeaway": "In transit needs transport encryption; proving who sent it needs certificates, not a shared password."
-    },
-    {
-      "set": "D",
-      "domain": "1.0",
-      "objective": "1.3",
-      "difficulty": "medium",
-      "stem": "A software reseller downloads a 2 GB driver package from its supplier's portal and must confirm the file is intact before flashing it onto customer equipment. The supplier publishes a SHA-256 digest alongside the download in a separate email, and the reseller verifies the digest on its own workstation after the transfer completes. What does this verification establish, and what does it not establish?",
-      "options": [
-        "It establishes that the file was produced by the supplier and was not altered in transit",
-        "It establishes that the file was not altered in transit but does not establish who produced it",
-        "It establishes that the file is confidential to the reseller and the supplier",
-        "It establishes nothing, because digests published over email cannot be trusted at all"
-      ],
-      "answer": 1,
-      "explanation": "A digest confirms integrity, meaning the received bytes match the digest the supplier published, and it says nothing about authenticity because an attacker who can substitute the download can substitute a matching digest. Authenticity requires a digital signature, which ties the content to a key holder. Hashing also provides no confidentiality, since a digest reveals nothing about the underlying content rather than hiding it. Publishing the digest in a separate channel is a reasonable practice for catching corruption and truncation, but it is not a proof of origin.",
-      "takeaway": "A hash proves the bytes match; only a signature proves who produced them."
-    },
-    {
-      "set": "D",
-      "domain": "1.0",
-      "objective": "1.3",
-      "difficulty": "hard",
-      "stem": "An insurance group's API platform requires mutual TLS so that both the platform and each partner application prove their identity before exchanging policy data. Neither side wants to pre-distribute a shared symmetric key to every partner, and every partner must be able to verify the platform's identity. Which cryptographic approach supports this requirement?",
-      "options": [
-        "Asymmetric key establishment, where each party generates a key pair, exchanges public keys through the certificate infrastructure, and derives shared session keys from them",
-        "Symmetric encryption with a key derived from the partner's company name, since the naming convention is known to both sides",
-        "A one-way hash of the session transcript exchanged in advance, so neither side ever transmits a usable key",
-        "A key escrow arrangement in which every partner's private key is held by the insurance group's security team"
-      ],
-      "answer": 0,
-      "explanation": "Mutual TLS relies on asymmetric key establishment: each party holds a private key and publishes a public key through certificates, so both sides authenticate without pre-distributed secrets, and shared session keys are then derived for the actual traffic. Deriving a symmetric key from a publicly known name gives no secrecy, since anyone who knows the name can compute it. A hash of a transcript cannot serve as a session key, and escrowing every partner's private key with one party creates a single point of failure that contradicts the requirement that partners hold their own credentials. Asymmetric key establishment is the only approach satisfying both mutual authentication and no pre-shared secrets.",
-      "takeaway": "Mutual TLS works because public keys authenticate both sides and asymmetric agreement creates the session keys."
-    },
-    {
-      "set": "D",
-      "domain": "1.0",
-      "objective": "1.2",
-      "difficulty": "hard",
-      "stem": "A chemical manufacturer's IT team rolls out a new endpoint agent that hooks into the operating system kernel to monitor file writes. During the pilot, two laboratory analyzers from a discontinued vendor stop reporting results, and the team confirms the agent's kernel-level hooking breaks those instrument drivers. The change record must let the pilot continue without leaving the instruments unmonitored by policy. Which change-management element addresses this specific problem?",
-      "options": [
-        "An allow list, so the documented exception excludes the affected laboratory instruments from the agent's kernel-level hooking",
-        "A maintenance window, scheduled outside the hours when the analyzers run patient samples",
-        "A version control procedure, so the agent build that broke the drivers is tracked and can be reverted",
-        "A test results section, recording that the analyzers failed in the pilot environment"
-      ],
-      "answer": 0,
-      "explanation": "The pilot result is that a specific class of endpoints cannot tolerate a specific agent behavior, and the change-management mechanism for that is an allow list that scopes the agent so the affected instruments are excepted from the incompatible hooking while remaining covered by the rest of the controls. A maintenance window changes when work happens and cannot fix a driver conflict. Version control lets the team find and revert a build, which is a fallback rather than the mechanism for running the agent alongside incompatible instruments. Test results document the failure, but the question asks how the pilot continues with a documented exception, which is the allow list.",
-      "takeaway": "When a change is fine except for a specific group of systems, an allow list documents that exception precisely."
-    }
-  ]
+ "cluster": "d1_cd",
+ "questions": [
+  {
+   "set": "C",
+   "domain": "1.0",
+   "objective": "1.3",
+   "difficulty": "hard",
+   "stem": "A chemical manufacturer's IT team rolls out a new endpoint agent that hooks into the operating system kernel to monitor file writes. During the pilot, two laboratory analyzers from a discontinued vendor stop reporting results, and the team confirms the agent's kernel-level hooking breaks those instrument drivers. The change record must let the pilot continue without leaving the instruments unmonitored by policy. Which change-management element addresses this specific problem?",
+   "options": [
+    "A test results section, recording that the analyzers failed in the pilot environment",
+    "A maintenance window, scheduled outside the hours when the analyzers run patient samples",
+    "A version control procedure, so the agent build that broke the drivers is tracked and can be reverted",
+    "An allow list, so the documented exception excludes the affected laboratory instruments from the agent's kernel-level hooking"
+   ],
+   "answer": 3,
+   "explanation": "The pilot result is that a specific class of endpoints cannot tolerate a specific agent behavior, and the change-management mechanism for that is an allow list that scopes the agent so the affected instruments are excepted from the incompatible hooking while remaining covered by the rest of the controls. A maintenance window changes when work happens and cannot fix a driver conflict. Version control lets the team find and revert a build, which is a fallback rather than the mechanism for running the agent alongside incompatible instruments. Test results document the failure, but the question asks how the pilot continues with a documented exception, which is the allow list.",
+   "takeaway": "When a change is fine except for a specific group of systems, an allow list documents that exception precisely."
+  },
+  {
+   "set": "C",
+   "domain": "1.0",
+   "objective": "1.2",
+   "difficulty": "medium",
+   "stem": "At a pharmaceutical manufacturer's plant, an employee presents a smart card and PIN at a kiosk to clock in, and the kiosk confirms the card belongs to that person. The kiosk then grants that employee access only to the production areas listed for the employee's job role, and refuses entry to the restricted formulation vault. Which element of authentication, authorization, and accounting is the kiosk performing in the second step?",
+   "options": [
+    "Accounting, because the kiosk records the employee's time and the area entered",
+    "Non-repudiation, because the kiosk produces a record that cannot be denied by the employee",
+    "Authentication, because the kiosk confirms which employee is presenting the card",
+    "Authorization, because the kiosk grants permissions based on the employee's job role"
+   ],
+   "answer": 3,
+   "explanation": "The second step decides what the authenticated employee is permitted to do, which is authorization: the kiosk compares the identity's job role against the areas it may enter and grants only those. Authentication is the first step, where the card and PIN confirm who is presenting. Accounting would be logging the time and area, and non-repudiation is a property of evidence rather than a step in a gate decision. Because the scenario separates identity verification from the permission decision, the grant based on job role is authorization.",
+   "takeaway": "Authenticate who, then authorize what they may do; logging the activity is a third, separate element."
+  },
+  {
+   "set": "C",
+   "domain": "1.0",
+   "objective": "1.1",
+   "difficulty": "medium",
+   "stem": "A regional water utility's leadership team writes a security policy requiring every employee to lock their workstation when stepping away, and asks the security office to categorize the control so they can explain it to the regulator. The policy is enforced by managers and by an automated screen-lock timeout on managed laptops. Which control category best describes the written policy itself?",
+   "options": [
+    "A physical/environmental control, because the requirement is enforced inside each building",
+    "A technical control, because the screen-lock timeout enforces the requirement automatically",
+    "A managerial/administrative control, because a written policy and the authority behind it govern human behavior",
+    "An operational control, because it is carried out by staff during the course of their duties"
+   ],
+   "answer": 2,
+   "explanation": "A policy document and the management authority that issues it are managerial/administrative controls: they direct and govern how people behave rather than enforcing anything on their own. The screen-lock timeout is a separate technical control that the policy happens to require, and the automated timeout is what makes the workstation lock actually happen. Physical controls protect with barriers, badges, and locks, while operational controls are the day-to-day procedures the organization carries out. Nothing in this scenario depends on a barrier or on a recurring operating procedure.",
+   "takeaway": "A policy is a managerial control; the software or hardware that enforces it is the technical control."
+  },
+  {
+   "set": "C",
+   "domain": "1.0",
+   "objective": "1.4",
+   "difficulty": "medium",
+   "stem": "A university registrar issues electronic transcripts that students download and employers verify. The registrar must be able to prove years later that it issued a given transcript and that the document was not altered afterward, and a verifier must be able to confirm that without ever receiving the registrar's secret key. Which cryptographic solution meets all of these requirements?",
+   "options": [
+    "A symmetric key shared with every employer so that employers can decrypt and compare the transcript",
+    "A digital signature created with the registrar's private key and verified with its public key",
+    "An obfuscated transcript file that hides formatting so unauthorized parties cannot read it",
+    "A one-way hash of the transcript stored in a central directory, published on a public website"
+   ],
+   "answer": 1,
+   "explanation": "A digital signature is created with the signer's private key and verified with the corresponding public key, which proves both origin and integrity while keeping the secret key with the signer. A shared symmetric key would require distributing a secret to every verifier and would not provide proof that the registrar alone signed the document. A plain hash published publicly proves integrity only, because anyone could recompute and publish a matching hash for a forged document. Obfuscation hides content without producing any proof of origin, so the signature is the only option that satisfies all three requirements.",
+   "takeaway": "Signatures give proof of origin plus integrity; hashes alone give integrity with no proof of who produced it."
+  },
+  {
+   "set": "C",
+   "domain": "1.0",
+   "objective": "1.4",
+   "difficulty": "hard",
+   "stem": "An insurer encrypts employee laptops with full-disk encryption. Two employees forget their credentials and the recovery keys are needed to restore access to encrypted business records. The security policy requires that IT be able to recover keys without retaining them on the laptops. Which key management practice should be implemented?",
+   "options": [
+    "Escrow the recovery keys with a controlled custodian",
+    "Store private keys on the encrypted laptop for local recovery",
+    "Use self-signed certificates and disable recovery",
+    "Publish the keys in a CRL for centralized access"
+   ],
+   "answer": 0,
+   "explanation": "The recovery keys should be escrowed with a controlled custodian so IT can restore access when employees lose credentials while the keys are not kept solely on the endpoints. Storing the keys on the encrypted laptop leaves recovery unavailable when the laptop is lost or locked, and disabling recovery with self-signed certificates removes the required recovery path. Publishing keys in a certificate revocation list is nonsensical because a CRL distributes revoked certificate status, not secret keys.",
+   "takeaway": "Escrow recovery keys with a controlled custodian so encrypted data remains recoverable without storing keys on endpoints."
+  },
+  {
+   "set": "C",
+   "domain": "1.0",
+   "objective": "1.1",
+   "difficulty": "hard",
+   "stem": "A university requires staff to lock workstations when unattended, and the policy states this clearly. During an audit, the auditors need evidence showing whether staff actually complied over the past month, and the security office can query the endpoint management platform for screen-lock state history. Which control type provides that compliance evidence?",
+   "options": [
+    "A detective control, because it identifies and reports the state of the system after the fact",
+    "A preventive control, because it stops an unauthorized person from using an unattended session",
+    "A deterrent control, because the possibility of being audited discourages staff from leaving sessions open",
+    "A corrective control, because it repairs sessions that were left unlocked"
+   ],
+   "answer": 0,
+   "explanation": "A detective control identifies conditions, activities, or violations after they have occurred and reports them, which is what screen-lock state history from the endpoint platform provides to the auditors. A preventive control would block the unauthorized use in the moment, such as an automatic lock enforced by policy, which is not what the audit evidence measures. A corrective control repairs damage or restores a known-good state, and a deterrent control relies on the threat of consequences to discourage behavior. The audit is looking for records of past compliance, which is definitionally detective.",
+   "takeaway": "If the control produces evidence about what already happened, it is detective; if it stops the event, it is preventive."
+  },
+  {
+   "set": "D",
+   "domain": "1.0",
+   "objective": "1.2",
+   "difficulty": "medium",
+   "stem": "After a breach at a university, investigators must establish which individual accessed a specific student-record system, at what time, and from where, to support legal proceedings against an outside intruder. The system's logs already capture the authenticated identity, the granted permissions, and the resource touched. Which element of authentication, authorization, and accounting does this evidence satisfy?",
+   "options": [
+    "Authorization, because it shows which permissions were granted to that party",
+    "Availability, because it shows the resource was accessible during the incident",
+    "Authentication, because it proves which party presented valid credentials",
+    "Accounting, because it records and attributes the activity to a specific identity"
+   ],
+   "answer": 3,
+   "explanation": "Accounting is the AAA element that logs activity and ties it to an identified subject, which is exactly what produces evidence of who did what and when. Authentication establishes that the credential really belonged to the claimed party, and authorization determines what that party was permitted to do. Availability describes whether the system was reachable and usable, which this evidence says nothing about. Because the requirement is provable attribution of past activity to an individual, the correct element is accounting.",
+   "takeaway": "Authentication proves identity, authorization grants permission, accounting proves what was done and by whom."
+  },
+  {
+   "set": "D",
+   "domain": "1.0",
+   "objective": "1.2",
+   "difficulty": "medium",
+   "stem": "A healthcare SaaS startup plans to obtain a SOC 2 Type II attestation report within a year. Its compliance lead wants an engagement that compares the startup's existing controls against the SOC 2 trust services criteria and identifies missing controls before committing to a formal audit. Which engagement type best fits?",
+   "options": [
+    "Gap analysis",
+    "Independent third-party attestation",
+    "Regulatory examination",
+    "Benchmarking against published industry averages"
+   ],
+   "answer": 0,
+   "explanation": "A gap analysis compares the current control environment with the requirements of a framework and identifies where controls are missing or insufficient, which prepares the startup for a later audit. A regulatory examination is conducted by an oversight body, an independent third-party attestation issues an opinion after controls are examined rather than scoping gaps beforehand, and benchmarking compares performance metrics with peers instead of testing control coverage against criteria.",
+   "takeaway": "Use a gap analysis to find missing controls against a framework before scheduling a formal audit."
+  },
+  {
+   "set": "D",
+   "domain": "1.0",
+   "objective": "1.4",
+   "difficulty": "medium",
+   "stem": "A security engineer at a payroll processor is reviewing the authentication service after a database backup was exfiltrated from a third-party vendor. The stolen records contain user password hashes, and the engineer's penetration test showed that a consumer GPU cracked a large share of them within hours. The application already generates a unique random value per password before hashing. What should the engineer implement to make offline cracking of the stolen hashes impractical?",
+   "options": [
+    "Increase the password hashing function's work factor using an adaptive algorithm such as Argon2 or bcrypt",
+    "Shorten the session timeout and require re-authentication every fifteen minutes",
+    "Switch to SHA-256 with a longer per-password random value appended to the input",
+    "Enforce a twelve-character minimum with complexity rules at the next password reset"
+   ],
+   "answer": 0,
+   "explanation": "Adaptive key-stretching functions like Argon2 and bcrypt deliberately consume memory and CPU per guess, so raising the work factor makes each offline attempt far more expensive even though the attacker already holds the hashes. Session timeouts and re-authentication protect live sessions but do nothing to slow cracking of hashes already stolen. A fast general-purpose hash like SHA-256 remains trivially fast to brute force regardless of the random value's length, because the attacker can compute billions of guesses per second. Password complexity rules only affect future passwords and do not change the cost of cracking the existing stolen hashes.",
+   "takeaway": "Stolen hashes are only as safe as the per-guess cost of the hash function, so tune an adaptive key-stretching work factor."
+  },
+  {
+   "set": "D",
+   "domain": "1.0",
+   "objective": "1.1",
+   "difficulty": "easy",
+   "stem": "A laboratory administrator at a regional hospital learns that a legacy chemistry analyzer cannot enforce the new multifactor authentication policy. Instead of retiring the device, the security team places it on a dedicated subnet, restricts traffic to the vendor's support address, and logs every session. Which control type does this arrangement represent?",
+   "options": [
+    "Deterrent",
+    "Corrective",
+    "Compensating",
+    "Directive"
+   ],
+   "answer": 2,
+   "explanation": "This is a compensating control because the organization substitutes an alternative safeguard when the required MFA control cannot be applied to the legacy analyzer. A directive control is a policy or rule that prescribes required behavior rather than a technical substitute. A deterrent control discourages potential attackers through visible consequences, and a corrective control restores systems or data after an incident rather than compensating for a missing preventive requirement.",
+   "takeaway": "A compensating control substitutes an alternative safeguard when the required control cannot be applied to a system."
+  },
+  {
+   "set": "D",
+   "domain": "1.0",
+   "objective": "1.4",
+   "difficulty": "medium",
+   "stem": "A hospital's new internal API gateway uses a certificate issued by the hospital's own certificate authority. External billing partners report TLS trust errors when connecting, even though the certificate is valid and not expired. What should the security team do so partners can validate the gateway certificate?",
+   "options": [
+    "Provide the hospital's root CA certificate to the partners' trust stores",
+    "Replace the certificate with a self-signed certificate",
+    "Ask the CA to reissue the certificate with a longer key length",
+    "Disable certificate revocation checks on the gateway"
+   ],
+   "answer": 0,
+   "explanation": "The partners receive TLS trust errors because their trust stores do not include the hospital's internal root CA, so distributing that root certificate to the partners establishes the needed chain of trust. Reissuing the gateway certificate with a longer key length does not make the private CA trusted. Disabling revocation checks ignores a different validation step and weakens security, and replacing the certificate with a self-signed one would leave partners unable to validate it.",
+   "takeaway": "Internal CA certificates work externally only when the relying party trusts the CA's root certificate."
+  },
+  {
+   "set": "D",
+   "domain": "1.0",
+   "objective": "1.3",
+   "difficulty": "hard",
+   "stem": "An energy utility's OT team edits firewall rules directly on each substation gateway. During an audit after a routing outage, investigators cannot determine when a rule was changed, who changed it, or which version ran before the incident, and the written SOP still describes the old rule set. Which change management practice should the team adopt?",
+   "options": [
+    "Version control of configurations with updated documentation",
+    "An application allow list on each gateway",
+    "A shorter password rotation interval",
+    "A fail-open firewall policy during outages"
+   ],
+   "answer": 0,
+   "explanation": "The utility should adopt version control for its gateway configurations together with documentation updates, giving investigators an attributable history and a current SOP. A shorter password rotation interval addresses credential aging, not configuration traceability. An application allow list governs which software may execute on the gateway, and a fail-open firewall policy would explain unavailable traffic handling rather than record who changed rules.",
+   "takeaway": "Configuration changes need version control and documentation updates so past states and current procedures are auditable."
+  }
+ ]
 }

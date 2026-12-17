@@ -1,309 +1,293 @@
 {
-  "cluster": "d3_cd",
-  "questions": [
-    {
-      "set": "C",
-      "domain": "3.0",
-      "objective": "3.1",
-      "difficulty": "medium",
-      "stem": "A regional insurer keeps claims records in a public cloud in one country and a smaller analytics deployment in another vendor's cloud in a different country. The privacy regulator asks which controls apply before claims data is copied into the analytics tenant. The security architect must advise on the primary architectural concern raised by the planned multicloud copy. Which consideration should drive the decision?",
-      "options": [
-        "Data sovereignty and regulatory residency requirements in each cloud region",
-        "Whether both providers support the same hypervisor version",
-        "The number of availability zones each region offers",
-        "Which provider has the lower storage egress billing rate"
-      ],
-      "answer": 0,
-      "explanation": "Copying claims into a second provider's region creates a second jurisdiction, so the architect must confirm data sovereignty and residency obligations for the analytics tenant before the copy exists. Matching hypervisor versions is a compatibility question and is not the privacy concern the regulator raised. Availability zone count affects resilience, not whether the copy is lawful. Egress pricing is a cost comparison and does not determine the regulatory position.",
-      "takeaway": "Copying data to a second cloud creates a second jurisdiction, so residency rules come before convenience."
-    },
-    {
-      "set": "C",
-      "domain": "3.0",
-      "objective": "3.1",
-      "difficulty": "medium",
-      "stem": "An electric cooperative runs turbine controllers on an air-gapped network. The controller vendor says its engineers need direct remote access to patch firmware. The operations director asks the security team to keep the air gap while still allowing maintenance. Which approach best meets both requirements?",
-      "options": [
-        "Give the vendor a persistent VPN account scoped to the controller subnet",
-        "Require firmware to be validated in a staged enclave and moved by monitored media to the isolated network",
-        "Publish controller management ports through a corporate reverse proxy",
-        "Let the vendor connect directly while the turbine line is idle"
-      ],
-      "answer": 1,
-      "explanation": "Keeping the air gap means no path from the vendor into the controller network, so firmware should be validated in an isolated staging enclave and moved across by controlled media with scanning and logging. A persistent vendor VPN account would bridge the gap and defeat the isolation the cooperative requires. A reverse proxy on the corporate network still exposes management ports to the internet-facing estate. Direct connections during idle time still break the air gap and leave the vendor unsupervised.",
-      "takeaway": "Air gaps stay intact when vendor work is staged off-network and patches cross on monitored media."
-    },
-    {
-      "set": "C",
-      "domain": "3.0",
-      "objective": "3.2",
-      "difficulty": "medium",
-      "stem": "A heavy-equipment manufacturer lets contractors use personal laptops to reach its design portal. Logins with valid credentials pass, but several laptops lack current patches and disk encryption. The director wants access decisions to reflect whether the device is trustworthy before a session begins. Which Zero Trust capability should be added first?",
-      "options": [
-        "Longer single sign-on sessions after the first password login",
-        "An IP allowlist that permits the contractor's home address range",
-        "A device posture check that evaluates patch and encryption health before granting application access",
-        "A written reminder that contractors must encrypt their laptops"
-      ],
-      "answer": 2,
-      "explanation": "Zero Trust grants access from signals about the user and the device, so a posture check that verifies patching, disk encryption, and inventory before the session starts is the control needed here. Longer sessions only extend trust after a password check and ignore device state. An IP allowlist says nothing about whether the laptop is compromised or unpatched. A written reminder is an administrative nudge that cannot observe or enforce device health.",
-      "takeaway": "Identity proves who is connecting; posture proves whether the device deserves the session."
-    },
-    {
-      "set": "C",
-      "domain": "3.0",
-      "objective": "3.2",
-      "difficulty": "medium",
-      "stem": "A national retail chain's store managers reach a SaaS HR platform from home PCs. Traffic currently leaves through a split tunnel, and antivirus blocks malware on the endpoint, but the security team cannot see uploads to the SaaS service. They want web traffic inspected and one policy for remote access, with no appliances on each person's home network and no backhaul of their traffic to headquarters. Which architecture fits?",
-      "options": [
-        "Full-tunnel VPN from each home PC back to the head office",
-        "A stateful firewall installed at every store's edge network",
-        "Multifactor authentication on the SaaS HR platform",
-        "A security service edge that inspects remote web and SaaS traffic through a cloud broker"
-      ],
-      "answer": 3,
-      "explanation": "A security service edge places inspection and policy in a cloud-delivered broker, so remote staff get SaaS and web traffic filtered and logged without backhauling to a store or headquarters. Full-tunnel VPN back to headquarters is the classic pre-SSE design this organization is moving away from, and the stem rules it out by excluding backhauled traffic. A firewall at every store never sees traffic from home. MFA strengthens login but does not inspect uploads or web content.",
-      "takeaway": "SSE moves inspection to the cloud edge so home workers get policy without an appliance beside them."
-    },
-    {
-      "set": "C",
-      "domain": "3.0",
-      "objective": "3.2",
-      "difficulty": "hard",
-      "stem": "A biotech research building controls interior doors with badge readers tied to a central access server, including cold rooms holding regulated samples. During a scheduled server maintenance window the access server becomes unavailable. Researchers ask whether badges should fail open so nobody is locked out. The security architect must choose the door mode for these rooms. Which failure mode is appropriate?",
-      "options": [
-        "Fail closed, with a local emergency release and logged break-glass entry",
-        "Fail open, so staff are never locked out during maintenance",
-        "Fail open, with an alert sent after the maintenance window",
-        "Connect each reader directly to an internet service to remove the server dependency"
-      ],
-      "answer": 0,
-      "explanation": "Fail-closed denies entry when the access server cannot decide, which is right for rooms holding regulated samples, and a local emergency release with logged break-glass access keeps life-safety passage workable. Failing open leaves controlled rooms unlocked for the whole window, the exact exposure the lab cannot accept. Failing open with a delayed alert still leaves the rooms open while nobody has acted. Putting readers directly on the internet adds an attack path rather than solving the outage.",
-      "takeaway": "Fail closed where unauthorized entry is the greater harm, and give the door a monitored mechanical way out."
-    },
-    {
-      "set": "C",
-      "domain": "3.0",
-      "objective": "3.3",
-      "difficulty": "medium",
-      "stem": "A hospital gives a research partner a claims extract containing patient medical record numbers and dates of birth. The partner must link repeat visits to the same patient but must never see the direct identifiers. The privacy officer wants a method that preserves linkage without exposing identifiers. Which method fits?",
-      "options": [
-        "Hash identifiers with SHA-256 and share the hashes plus a lookup rule",
-        "Tokenize identifiers, keeping the mapping vault inside the hospital",
-        "Encrypt the extract and include the decryption password in the transmittal",
-        "Replace record numbers with sequential values and attach the original list in an appendix"
-      ],
-      "answer": 1,
-      "explanation": "Tokenization replaces direct identifiers with surrogate values the partner can use for linkage while the re-identification mapping stays in the hospital's vault. Hashing record numbers with a known rule is reversible by enumerating a small number space, so it does not hide identity. Sending the password with the encrypted file gives the partner the key and defeats the protection. A numbered list with the originals attached discloses the identifiers outright.",
-      "takeaway": "Tokenization preserves linkage while the vault owner alone keeps the power to re-identify."
-    },
-    {
-      "set": "C",
-      "domain": "3.0",
-      "objective": "3.3",
-      "difficulty": "easy",
-      "stem": "A city government is retiring a case-management system that holds resident personal data. Staff plan to delete the old database after the cutover, but counsel says a pending lawsuit requires preserving the records. The records manager asks what must happen to the data before any disposal. Which life-cycle action is required?",
-      "options": [
-        "Delete the database now because the application is unsupported",
-        "Copy the data to an unmanaged file share and remove the production copy",
-        "Suspend disposal under the legal hold, keep the records retrievable, and dispose only after the hold is released",
-        "Destroy the encryption key so the records become unreadable"
-      ],
-      "answer": 2,
-      "explanation": "A legal hold overrides normal retention and disposal, so the city must preserve the required records in retrievable form and document the hold until counsel releases it. Deleting the database because the application is retired would destroy evidence and invite sanctions. Moving data to an unmanaged share preserves no chain of custody and is not a controlled retention method. Destroying the key makes records unreadable, which is destruction by another name and violates the hold.",
-      "takeaway": "Legal hold pauses the life cycle; disposal waits for written release."
-    },
-    {
-      "set": "C",
-      "domain": "3.0",
-      "objective": "3.4",
-      "difficulty": "medium",
-      "stem": "A freight carrier's warehouse management system writes to a single database. The business says it can lose at most fifteen minutes of shipment updates, but backups run nightly. The recovery plan calls for restoring the nightly backup in eight hours. Which change closes the gap between the objectives and the current design?",
-      "options": [
-        "Run backups every four hours using the same nightly restore process",
-        "Add a second nightly backup set on separate media",
-        "Ship tapes to a cold site and test restoration each year",
-        "Replicate continuously to a warm standby site with transaction log shipping"
-      ],
-      "answer": 3,
-      "explanation": "The fifteen-minute recovery point rules out nightly or four-hourly backups, so continuous replication with log shipping to a warm standby addresses both the data loss limit and the eight-hour restore. More frequent backups still leave hours of updates exposed between runs. A second nightly set shortens nothing and keeps the same restore time. A cold site with annual tests offers older data and the slowest recovery.",
-      "takeaway": "RPO sets backup and replication frequency; RTO sets how warm the standby must be."
-    },
-    {
-      "set": "C",
-      "domain": "3.0",
-      "objective": "3.4",
-      "difficulty": "hard",
-      "stem": "A parts manufacturer's nightly backups replicate to a file share on the domain controller. A ransomware incident encrypts both production and backup copies, and the only surviving copies are two weeks old. The CIO wants the next design to survive a repeat attack without lengthening recovery. Which backup design element is most important?",
-      "options": [
-        "Immutable copies in a separate trust zone that production credentials cannot delete",
-        "More frequent incremental backups on the same network-attached storage",
-        "Storage array snapshots retained on the same array as production",
-        "Backups encrypted with a key held on the domain controller"
-      ],
-      "answer": 0,
-      "explanation": "Ransomware that has production credentials can delete or encrypt any backup that account can reach, so immutable copies isolated in another trust zone with separate credentials are what survive a repeat incident. More frequent incrementals on the same reachable storage are as deletable as the originals. Array snapshots on the production array share its fate once the array or admin credentials are compromised. A key held on the domain controller is retrievable by the same domain access the attacker used.",
-      "takeaway": "A backup is a recovery option only if the attacker who owns production cannot delete it."
-    },
-    {
-      "set": "D",
-      "domain": "3.0",
-      "objective": "3.1",
-      "difficulty": "medium",
-      "stem": "An online retailer plans to split its storefront into dozens of microservices running in containers, each owned by a different product team. The security architect is asked what new architectural concern must be addressed before rollout. Which implication of this architecture is most significant?",
-      "options": [
-        "Each service should share one database account to simplify deployment",
-        "Service-to-service traffic needs its own authentication, authorization, and segmentation",
-        "Containers remove the need for a network perimeter review",
-        "Small services eliminate the need for centralized logging"
-      ],
-      "answer": 1,
-      "explanation": "Many services multiply internal request paths, so every call needs authenticated, authorized, and segmented service identity instead of relying on a perimeter firewall. A shared database account removes attribution and breaks least privilege across product teams. Containers do not erase network boundaries and add east-west traffic that needs review. Small services still need centralized logging so events can be correlated across teams.",
-      "takeaway": "Microservices turn internal calls into a trust boundary; give each service its own identity and policy."
-    },
-    {
-      "set": "D",
-      "domain": "3.0",
-      "objective": "3.1",
-      "difficulty": "easy",
-      "stem": "A hospital is migrating its imaging archive to an infrastructure-as-a-service provider. The vendor's sales deck says it handles all security for the platform. The security lead must record which obligations remain with the hospital before signing. Which responsibility stays with the hospital under the shared responsibility model?",
-      "options": [
-        "Physical access controls inside the provider's data centers",
-        "Hypervisor and host infrastructure patching",
-        "Guest operating system patching and identity configuration for the imaging platform",
-        "The provider's backbone network and denial-of-service filtering"
-      ],
-      "answer": 2,
-      "explanation": "Under IaaS the provider secures facilities, hypervisor, and backbone, while the hospital keeps the guest operating system, its identity configuration, and the handling of patient imaging data. Physical access controls belong to the provider's facility security. Hypervisor and host patching are provider tasks in the IaaS layer. Transport and denial-of-service filtering sit with the provider's network, not the tenant.",
-      "takeaway": "The shared responsibility line for IaaS sits at the guest operating system, not the building."
-    },
-    {
-      "set": "D",
-      "domain": "3.0",
-      "objective": "3.2",
-      "difficulty": "medium",
-      "stem": "A hospital's imaging vendor must send large DICOM studies to the radiology reading platform each night. Vendor staff currently share consumer cloud links with passwords that are mailed monthly, and the security team wants a managed, auditable path that encrypts files in transit and at rest without opening an inbound VPN into the clinical network. Which architectural control should the team require?",
-      "options": [
-        "A managed file transfer service that authenticates both parties, encrypts data in transit and at rest, and logs every transfer",
-        "A shared SFTP account on the radiology server with its password mailed to vendor staff each month",
-        "Password-protected ZIP files sent as email attachments to the reading platform",
-        "A persistent VPN tunnel from the vendor's office into the radiology VLAN, with a shared account"
-      ],
-      "answer": 0,
-      "explanation": "A managed file transfer service gives the two parties an authenticated, encrypted, and auditable exchange path without opening an inbound VPN into the clinical network. A shared SFTP account removes individual accountability, and a monthly-mailed password is still a shared credential. Password-protected ZIP attachments rely on weak, often shared passwords and leave files outside managed logging. A persistent vendor VPN with a shared account widens the attack surface and outlives the exchange need.",
-      "takeaway": "Use a managed, authenticated file-transfer path for third-party data exchange instead of shared links or inbound VPNs."
-    },
-    {
-      "set": "D",
-      "domain": "3.0",
-      "objective": "3.2",
-      "difficulty": "hard",
-      "stem": "A power transmission company's network team manages routers only through in-band SSH and a VPN concentrator. A fiber cut made both unreachable, and field staff drove six hours to restore service. The vice president asks for a design that keeps management reachable during an outage. Which solution closes the gap?",
-      "options": [
-        "A dedicated out-of-band management path independent of production links, such as cellular or serial console access",
-        "A second VPN concentrator placed on the same internet circuit",
-        "Direct internet SSH exposed on every router",
-        "Longer SSH keys on the production routers"
-      ],
-      "answer": 0,
-      "explanation": "When the fiber and the VPN failed together, the missing element was reachability, so an out-of-band path such as a cellular console or serial terminal server that does not share production transport is the fix. A second concentrator on the same circuit fails with the same cut. Exposing SSH to the internet creates a permanent attack surface without adding path diversity. Longer keys improve cryptographic strength but cannot restore a severed route.",
-      "takeaway": "Management access needs its own path so a production outage is not also a management outage."
-    },
-    {
-      "set": "D",
-      "domain": "3.0",
-      "objective": "3.2",
-      "difficulty": "easy",
-      "stem": "A bank's branch lending staff keep access to the mortgage system after transferring to fraud operations. Quarterly access reviews are spot-checked by team leads who assume prior approvals still apply. An internal audit found several users holding excess rights. Which control best addresses the root cause?",
-      "options": [
-        "Require more complex passwords for lending staff",
-        "Remove prior role entitlements automatically on job change and recertify access with the role owner",
-        "Add multifactor authentication to the mortgage system",
-        "Assign annual security awareness training to the team"
-      ],
-      "answer": 1,
-      "explanation": "The excess rights follow the person instead of the current job, so role-based provisioning that strips old entitlements on transfer plus recertification by the role owner addresses the cause. Password complexity does not reduce permissions. MFA confirms identity but still authenticates the same excessive entitlements. Awareness training does not remove access; the provisioning process is the defect.",
-      "takeaway": "Privilege creep is an ownership problem; recertify entitlements against the current role, not the last approval."
-    },
-    {
-      "set": "D",
-      "domain": "3.0",
-      "objective": "3.3",
-      "difficulty": "easy",
-      "stem": "An insurer's claims testing team needs production-like records, but the vendor running the test environment cannot see policyholder names, account numbers, or health details. Testers still need records that behave like real claims, including valid date ranges. The privacy lead must pick a data protection method for the test copy. Which method fits best?",
-      "options": [
-        "Encrypt the production database and give the vendor the decryption key in the contract",
-        "Tokenize identifiers and send the vendor the mapping table",
-        "Mask or substitute identifying fields in a test copy while keeping formats and relationships intact",
-        "Copy production records unchanged and rely on a nondisclosure agreement"
-      ],
-      "answer": 2,
-      "explanation": "Testing needs realistic structure without real identifiers, so masking a copy preserves formats and relationships while removing names, account numbers, and health details. Handing the vendor the decryption key gives it access to the very data it must not see. Tokenization with the mapping table released exposes the re-identification path. Sending an unchanged production copy leans on a contract after the fact, which is not a technical safeguard.",
-      "takeaway": "Test environments get structure, not identifiers; mask the copy and keep the real data where it lives."
-    },
-    {
-      "set": "D",
-      "domain": "3.0",
-      "objective": "3.3",
-      "difficulty": "hard",
-      "stem": "A defense contractor stores engineering drawings classified as controlled technical data. A new cloud collaboration tool lets staff sync folders from phones and laptops in other countries. Internal audit asks how to prevent the drawings from leaving approved locations. Which data handling control best fits?",
-      "options": [
-        "A watermark placed in the footer of each drawing",
-        "Compressing the drawings with a password shared in the project chat",
-        "An annual reminder asking staff to check the data's origin before syncing",
-        "Classification labels enforced with location-based restrictions that block sync from unapproved regions"
-      ],
-      "answer": 3,
-      "explanation": "Controlled technical data needs handling rules enforced where the data lives, so classification labels tied to location-based restrictions stop syncing from countries outside the approved set. A footer watermark is a marking technique with no enforcement and is easy to crop. Protecting an archive with a password shared in the same chat provides no real access control. Asking staff to self-check relies on behavior and creates no technical boundary.",
-      "takeaway": "Labels matter only when they drive enforcement such as geofencing or data loss prevention."
-    },
-    {
-      "set": "D",
-      "domain": "3.0",
-      "objective": "3.3",
-      "difficulty": "easy",
-      "stem": "A staffing firm signs a contract with a payroll vendor that stores and processes employee data on its behalf. The vendor later asks to send a copy to a chatbot analytics subcontractor for product improvement. The staffing firm's legal team says someone must decide whether that purpose is permitted. Which role belongs to the staffing firm in this arrangement?",
-      "options": [
-        "Data controller",
-        "Data processor",
-        "Subprocessor",
-        "Data subject"
-      ],
-      "answer": 0,
-      "explanation": "The staffing firm decides why the payroll records are processed and on what terms, which makes it the data controller, so it answers whether the new analytics purpose is allowed. The payroll vendor acts as processor on the firm's instructions. The analytics subcontractor would be a subprocessor engaged by the vendor. The employees are the data subjects whose records are at issue, not the party deciding the purpose.",
-      "takeaway": "Whoever decides the purpose and means is the controller, even when a vendor runs the systems."
-    },
-    {
-      "set": "D",
-      "domain": "3.0",
-      "objective": "3.4",
-      "difficulty": "medium",
-      "stem": "A regional bank has a warm site with replicated storage and a documented four-hour recovery time objective. The board wants evidence that failover works without taking the production payment system offline for a day. The disaster recovery coordinator must choose a test approach. Which approach gives that evidence with the least disruption?",
-      "options": [
-        "Restore tapes into the production data center and shut down production for the day",
-        "Run a parallel test in the recovery environment using replicated data while production stays live",
-        "Collect attendance at a tabletop plan review with the recovery coordinator",
-        "Ask the vendor for a certificate of insurance"
-      ],
-      "answer": 1,
-      "explanation": "A parallel test exercises the recovery environment and replicated data while production keeps running, giving evidence the four-hour objective is achievable without a day-long outage. Restoring into production and shutting it down is a disruptive full failover, not what the board asked for. A tabletop plan review shows familiarity with the plan but not that the site can restore the system. A certificate of insurance says nothing about technical recoverability.",
-      "takeaway": "Parallel testing proves recovery capability while production stays up."
-    },
-    {
-      "set": "D",
-      "domain": "3.0",
-      "objective": "3.4",
-      "difficulty": "hard",
-      "stem": "A regional pharmaceutical manufacturer powers its data center and cold-storage monitoring with UPS units only; a generator quote was deferred two years ago. During a regional outage the batteries drained in forty minutes and temperature alarms went dark. The resilience review asks what gap should be closed first. Which change addresses the root shortfall?",
-      "options": [
-        "Add a second network interface to the servers",
-        "Expand the UPS battery bank so it lasts longer",
-        "Provide tested backup generation with maintained fuel and transfer switching",
-        "Move backups to tape stored off site"
-      ],
-      "answer": 2,
-      "explanation": "The site ran out of power when the batteries drained, so the gap is backup generation that is fueled, maintained, and tested to carry the load through an outage. A second network interface supplies no power. More battery capacity only extends runtime and still leaves the site with no refillable source. Off-site tape improves the backup copy but does nothing to keep environmental monitoring energized.",
-      "takeaway": "UPS ride-through buys minutes; tested generation is what carries the site through an outage."
-    }
-  ]
+ "cluster": "d3_cd",
+ "questions": [
+  {
+   "set": "C",
+   "domain": "3.0",
+   "objective": "3.4",
+   "difficulty": "hard",
+   "stem": "A regional pharmaceutical manufacturer powers its data center and cold-storage monitoring with UPS units only; a generator quote was deferred two years ago. During a regional outage the batteries drained in forty minutes and temperature alarms went dark. The resilience review asks what gap should be closed first. Which change addresses the root shortfall?",
+   "options": [
+    "Move backups to tape stored off site",
+    "Provide tested backup generation with maintained fuel and transfer switching",
+    "Add a second network interface to the servers",
+    "Expand the UPS battery bank so it lasts longer"
+   ],
+   "answer": 1,
+   "explanation": "The site ran out of power when the batteries drained, so the gap is backup generation that is fueled, maintained, and tested to carry the load through an outage. A second network interface supplies no power. More battery capacity only extends runtime and still leaves the site with no refillable source. Off-site tape improves the backup copy but does nothing to keep environmental monitoring energized.",
+   "takeaway": "UPS ride-through buys minutes; tested generation is what carries the site through an outage."
+  },
+  {
+   "set": "C",
+   "domain": "3.0",
+   "objective": "3.2",
+   "difficulty": "hard",
+   "stem": "A hospital's remote radiologists use full-tunnel VPN to view imaging studies, and latency makes studies slow to load. The vendor recommends split tunneling so only internal traffic uses the VPN. Which response best addresses that recommendation?",
+   "options": [
+    "Enable split tunneling for all devices because TLS protects the imaging application.",
+    "Replace the VPN with direct remote desktop from the internet and rely on strong passwords.",
+    "Keep full tunneling for everyone because split tunneling always exposes internal services to the internet.",
+    "Allow split tunneling only on managed devices that meet posture requirements, route only approved internal subnets, and enforce host firewall and endpoint detection."
+   ],
+   "answer": 3,
+   "explanation": "Split tunneling can be acceptable when it is limited to healthy managed devices, routes only the internal subnets that need protection, and keeps host firewall and endpoint detection active. Enabling it for every device ignores posture and lets an unmanaged endpoint mix internet and internal traffic, while claiming split tunneling always exposes internal services overstates the risk and blocks a workable design. Exposing remote desktop directly to the internet removes the VPN's access control and relies on passwords alone.",
+   "takeaway": "Conditional split tunneling works when device posture, narrow routes, and endpoint controls are enforced."
+  },
+  {
+   "set": "C",
+   "domain": "3.0",
+   "objective": "3.2",
+   "difficulty": "medium",
+   "stem": "A manufacturer's security team discovers malware command-and-control traffic moving between two internal network segments. Leadership wants the malicious traffic blocked in real time as it crosses the boundary, not merely detected and reported afterward. Which deployment best achieves this?",
+   "options": [
+    "A passive tap feeding an intrusion detection system",
+    "An inline intrusion prevention system placed between the two segments",
+    "A SPAN port mirroring segment traffic to an analysis console",
+    "A NetFlow collector aggregating flow records for review"
+   ],
+   "answer": 1,
+   "explanation": "An inline intrusion prevention system sits in the traffic path between the segments and can drop malicious packets as they are identified, providing real-time blocking. A passive tap feeding an IDS only copies traffic for alerting and cannot stop it. A SPAN port mirrors traffic to a monitoring device, which likewise detects but does not block. A NetFlow collector summarizes flow metadata for later analysis and has no enforcement capability.",
+   "takeaway": "Real-time blocking requires an inline prevention device in the traffic path; taps, SPAN ports, and flow collectors are passive and alert-only."
+  },
+  {
+   "set": "C",
+   "domain": "3.0",
+   "objective": "3.3",
+   "difficulty": "medium",
+   "stem": "A payroll administrator at a regional hospital must share a new list of employee salary and bank details with a vendor. Which combination best protects the data while still allowing the vendor to do the work?",
+   "options": [
+    "Label it confidential or restricted, mask or tokenize bank account numbers, encrypt it in transit, and give the vendor only the minimum access needed",
+    "Publish the list on the hospital intranet so employees can verify their own details",
+    "Store the list in a spreadsheet protected by a shared password emailed with the file",
+    "Encrypt the file and send the decryption key in a separate unencrypted email"
+   ],
+   "answer": 0,
+   "explanation": "Classifying the data as confidential or restricted, masking or tokenizing sensitive fields, encrypting it in transit, and limiting the vendor's access apply protection proportionate to the data and its state. Publishing it on the intranet exposes it widely, a shared password sent with the file gives the vendor no real protection, and emailing a decryption key separately in plaintext exposes the key. The classification and handling match the data type and the vendor's need to process it.",
+   "takeaway": "Protect sensitive data with classification, masking or tokenization, encryption, and least-privilege access."
+  },
+  {
+   "set": "C",
+   "domain": "3.0",
+   "objective": "3.1",
+   "difficulty": "medium",
+   "stem": "An electric cooperative runs turbine controllers on an air-gapped network. The controller vendor says its engineers need direct remote access to patch firmware. The operations director asks the security team to keep the air gap while still allowing maintenance. Which approach best meets both requirements?",
+   "options": [
+    "Require firmware to be validated in a staged enclave and moved by monitored media to the isolated network",
+    "Let the vendor connect directly while the turbine line is idle",
+    "Publish controller management ports through a corporate reverse proxy",
+    "Give the vendor a persistent VPN account scoped to the controller subnet"
+   ],
+   "answer": 0,
+   "explanation": "Keeping the air gap means no path from the vendor into the controller network, so firmware should be validated in an isolated staging enclave and moved across by controlled media with scanning and logging. A persistent vendor VPN account would bridge the gap and defeat the isolation the cooperative requires. A reverse proxy on the corporate network still exposes management ports to the internet-facing estate. Direct connections during idle time still break the air gap and leave the vendor unsupervised.",
+   "takeaway": "Air gaps stay intact when vendor work is staged off-network and patches cross on monitored media."
+  },
+  {
+   "set": "C",
+   "domain": "3.0",
+   "objective": "3.2",
+   "difficulty": "medium",
+   "stem": "A network administrator at a manufacturing plant discovers an unmanaged laptop plugged into an unused wall jack in a conference room, and the switch port immediately placed it on the production VLAN. The administrator wants any device connecting through wired access ports to prove its identity before receiving any network access, using the company's existing directory credentials and certificates. Which configuration should the administrator implement?",
+   "options": [
+    "Enable 802.1X port-based authentication with EAP on access ports and an authenticator that blocks traffic until authentication succeeds",
+    "Enable port security with sticky MAC addresses and a maximum of one learned address per port",
+    "Configure DHCP snooping and dynamic ARP inspection on the access VLAN",
+    "Place all unused wall jacks in a blackhole VLAN and disable them administratively"
+   ],
+   "answer": 0,
+   "explanation": "802.1X with EAP makes the switch an authenticator that holds the port in an unauthorized state until the device authenticates against the directory, so a rogue laptop gets no VLAN access at all. Sticky MAC port security only limits how many addresses are learned and can be defeated by spoofing an allowed MAC, and it does not verify identity. DHCP snooping and dynamic ARP inspection mitigate spoofing attacks on an already-connected host but do not authenticate devices before access. Disabling unused jacks is good hygiene but does not address devices plugged into jacks that must remain active, which is the scenario described.",
+   "takeaway": "Port security counts MAC addresses; 802.1X with EAP is what actually authenticates the device before it reaches the network."
+  },
+  {
+   "set": "C",
+   "domain": "3.0",
+   "objective": "3.1",
+   "difficulty": "easy",
+   "stem": "A security lead at an online retailer is reviewing a plan to move the coupon service from containers to serverless functions. The developers argue the change removes nearly all patching work. Which response best describes the shared responsibility model for these functions?",
+   "options": [
+    "The provider assumes all customer security duties once a function is deployed to production.",
+    "The provider patches the host operating system and runtime, while the team secures function code, secrets, and permissions.",
+    "The team must keep patching the host operating system because serverless functions run on customer-managed virtual machines.",
+    "The provider secures function code and stored secrets, leaving the team responsible only for network routing."
+   ],
+   "answer": 1,
+   "explanation": "Serverless shifts the host operating system and runtime to the provider, but the customer still owns function code, secrets, and least-privilege permissions. Assigning function code and secret protection to the provider transfers duties that stay with the customer, and the team does not manage virtual machines to patch in a serverless service. Assuming the provider covers every security duty ignores the customer's remaining responsibility for data and access configuration.",
+   "takeaway": "Serverless moves infrastructure patching to the provider, never the obligation to protect code, secrets, and access."
+  },
+  {
+   "set": "C",
+   "domain": "3.0",
+   "objective": "3.3",
+   "difficulty": "medium",
+   "stem": "A software team at an insurer plans to copy the production claims database into a test environment so developers can debug a billing defect. The database contains names, policy numbers, and medical diagnoses. Which approach best protects the data while keeping the test useful?",
+   "options": [
+    "Give developers a read-only account to production and skip the copy.",
+    "Use masked or deidentified fields with tokenized policy numbers and synthetic values where realistic detail is needed.",
+    "Remove all dates of birth so the records are no longer personal data.",
+    "Encrypt the copied database with a key shared by the development team."
+   ],
+   "answer": 1,
+   "explanation": "Test environments need realistic relationships without exposing real PHI, so masking or deidentifying fields and tokenizing policy numbers preserves usefulness while reducing sensitivity. A read-only production account still exposes live records and adds production risk, a shared development key leaves developers able to read the copied PHI, and removing dates of birth alone does not make medical diagnoses and names non-personal.",
+   "takeaway": "Use masked, tokenized, or synthetic test data instead of copying live sensitive records."
+  },
+  {
+   "set": "C",
+   "domain": "3.0",
+   "objective": "3.4",
+   "difficulty": "easy",
+   "stem": "During a business continuity review, a retail chain confirmed that its online store must return within four hours and can lose at most 30 minutes of orders. Its backup data center has hardware in place but requires application installation and data restore. Which site strategy best meets these targets?",
+   "options": [
+    "A cold site with offsite tapes and a two-day rebuild plan.",
+    "A hot site with no data replication because the store can tolerate 30 minutes of loss.",
+    "Backup dumps kept in the primary data center with a four-hour restore commitment.",
+    "A warm site with replicated data and a tested four-hour recovery procedure."
+   ],
+   "answer": 3,
+   "explanation": "A warm site already has hardware and can meet the four-hour recovery target when data is replicated and the restore procedure is tested, keeping data loss within 30 minutes. A cold site with tapes exceeds the recovery window, a hot site without replication cannot meet the 30-minute data loss limit, and backups in the primary site fail when the primary site is unavailable.",
+   "takeaway": "Choose the site tier and replication method together so both RTO and RPO are satisfied."
+  },
+  {
+   "set": "D",
+   "domain": "3.0",
+   "objective": "3.1",
+   "difficulty": "medium",
+   "stem": "An online retailer plans to split its storefront into dozens of microservices running in containers, each owned by a different product team. The security architect is asked what new architectural concern must be addressed before rollout. Which implication of this architecture is most significant?",
+   "options": [
+    "Each service should share one database account to simplify deployment",
+    "Small services eliminate the need for centralized logging",
+    "Service-to-service traffic needs its own authentication, authorization, and segmentation",
+    "Containers remove the need for a network perimeter review"
+   ],
+   "answer": 2,
+   "explanation": "Many services multiply internal request paths, so every call needs authenticated, authorized, and segmented service identity instead of relying on a perimeter firewall. A shared database account removes attribution and breaks least privilege across product teams. Containers do not erase network boundaries and add east-west traffic that needs review. Small services still need centralized logging so events can be correlated across teams.",
+   "takeaway": "Microservices turn internal calls into a trust boundary; give each service its own identity and policy."
+  },
+  {
+   "set": "D",
+   "domain": "3.0",
+   "objective": "3.3",
+   "difficulty": "easy",
+   "stem": "An insurer's claims testing team needs production-like records, but the vendor running the test environment cannot see policyholder names, account numbers, or health details. Testers still need records that behave like real claims, including valid date ranges. The privacy lead must pick a data protection method for the test copy. Which method fits best?",
+   "options": [
+    "Copy production records unchanged and rely on a nondisclosure agreement",
+    "Tokenize identifiers and send the vendor the mapping table",
+    "Encrypt the production database and give the vendor the decryption key in the contract",
+    "Mask or substitute identifying fields in a test copy while keeping formats and relationships intact"
+   ],
+   "answer": 3,
+   "explanation": "Testing needs realistic structure without real identifiers, so masking a copy preserves formats and relationships while removing names, account numbers, and health details. Handing the vendor the decryption key gives it access to the very data it must not see. Tokenization with the mapping table released exposes the re-identification path. Sending an unchanged production copy leans on a contract after the fact, which is not a technical safeguard.",
+   "takeaway": "Test environments get structure, not identifiers; mask the copy and keep the real data where it lives."
+  },
+  {
+   "set": "D",
+   "domain": "3.0",
+   "objective": "3.1",
+   "difficulty": "easy",
+   "stem": "A hospital is migrating its imaging archive to an infrastructure-as-a-service provider. The vendor's sales deck says it handles all security for the platform. The security lead must record which obligations remain with the hospital before signing. Which responsibility stays with the hospital under the shared responsibility model?",
+   "options": [
+    "Physical access controls inside the provider's data centers",
+    "Hypervisor and host infrastructure patching",
+    "The provider's backbone network and denial-of-service filtering",
+    "Guest operating system patching and identity configuration for the imaging platform"
+   ],
+   "answer": 3,
+   "explanation": "Under IaaS the provider secures facilities, hypervisor, and backbone, while the hospital keeps the guest operating system, its identity configuration, and the handling of patient imaging data. Physical access controls belong to the provider's facility security. Hypervisor and host patching are provider tasks in the IaaS layer. Transport and denial-of-service filtering sit with the provider's network, not the tenant.",
+   "takeaway": "The shared responsibility line for IaaS sits at the guest operating system, not the building."
+  },
+  {
+   "set": "D",
+   "domain": "3.0",
+   "objective": "3.4",
+   "difficulty": "hard",
+   "stem": "A payment processor's primary and disaster recovery sites both run the same hypervisor and storage vendor. A critical vulnerability in that platform forced both sites offline during a recent test. The board wants resilience against a repeat. Which change best addresses the root cause?",
+   "options": [
+    "Diversify the recovery platform across a different vendor and test failover from the primary stack.",
+    "Increase backup frequency at both sites and run restore tests quarterly.",
+    "Deploy identical hardware so the disaster recovery team can reuse configuration scripts.",
+    "Add more load balancers in front of the primary site so failover happens faster."
+   ],
+   "answer": 0,
+   "explanation": "Platform diversity breaks the shared dependency that let one hypervisor and storage flaw take down both sites. Load balancers do not remove the common platform vulnerability, more frequent backups still depend on the affected platform, and identical hardware preserves the single-vendor risk.",
+   "takeaway": "Avoid a shared platform failure by diversifying vendors and hardware across recovery sites."
+  },
+  {
+   "set": "D",
+   "domain": "3.0",
+   "objective": "3.3",
+   "difficulty": "hard",
+   "stem": "A defense contractor stores engineering drawings classified as controlled technical data. A new cloud collaboration tool lets staff sync folders from phones and laptops in other countries. Internal audit asks how to prevent the drawings from leaving approved locations. Which data handling control best fits?",
+   "options": [
+    "An annual reminder asking staff to check the data's origin before syncing",
+    "A watermark placed in the footer of each drawing",
+    "Compressing the drawings with a password shared in the project chat",
+    "Classification labels enforced with location-based restrictions that block sync from unapproved regions"
+   ],
+   "answer": 3,
+   "explanation": "Controlled technical data needs handling rules enforced where the data lives, so classification labels tied to location-based restrictions stop syncing from countries outside the approved set. A footer watermark is a marking technique with no enforcement and is easy to crop. Protecting an archive with a password shared in the same chat provides no real access control. Asking staff to self-check relies on behavior and creates no technical boundary.",
+   "takeaway": "Labels matter only when they drive enforcement such as geofencing or data loss prevention."
+  },
+  {
+   "set": "D",
+   "domain": "3.0",
+   "objective": "3.4",
+   "difficulty": "medium",
+   "stem": "A logistics company's DR plan states that its order-tracking platform can lose no more than 15 minutes of data and must be restored within two hours of an outage. The current plan ships nightly database dumps to a cloud bucket. Which change best closes the gap between the current design and these requirements?",
+   "options": [
+    "Add a second backup appliance in the same data center and replicate dumps between them.",
+    "Use continuous replication to a warm standby site with automated failover and regular restoration tests.",
+    "Increase backup frequency to every six hours while keeping the two-hour restore target.",
+    "Move the nightly dumps to cold storage and document a manual rebuild procedure."
+   ],
+   "answer": 1,
+   "explanation": "A fifteen-minute data loss limit and two-hour recovery target require continuous replication and a standby environment that can be brought up quickly, with tested failover. Six-hour backups still exceed the allowed data loss, and cold storage plus a manual rebuild works against the two-hour recovery goal. A second appliance in the same data center does not address a site outage or shorten the backup interval.",
+   "takeaway": "Match replication and site readiness to the stated RPO and RTO, then prove them with restore tests."
+  },
+  {
+   "set": "D",
+   "domain": "3.0",
+   "objective": "3.2",
+   "difficulty": "hard",
+   "stem": "A biotech research building controls interior doors with badge readers tied to a central access server, including cold rooms holding regulated samples. During a scheduled server maintenance window the access server becomes unavailable. Researchers ask whether badges should fail open so nobody is locked out. The security architect must choose the door mode for these rooms. Which failure mode is appropriate?",
+   "options": [
+    "Connect each reader directly to an internet service to remove the server dependency",
+    "Fail closed, with a local emergency release and logged break-glass entry",
+    "Fail open, with an alert sent after the maintenance window",
+    "Fail open, so staff are never locked out during maintenance"
+   ],
+   "answer": 1,
+   "explanation": "Fail-closed denies entry when the access server cannot decide, which is right for rooms holding regulated samples, and a local emergency release with logged break-glass access keeps life-safety passage workable. Failing open leaves controlled rooms unlocked for the whole window, the exact exposure the lab cannot accept. Failing open with a delayed alert still leaves the rooms open while nobody has acted. Putting readers directly on the internet adds an attack path rather than solving the outage.",
+   "takeaway": "Fail closed where unauthorized entry is the greater harm, and give the door a monitored mechanical way out."
+  },
+  {
+   "set": "D",
+   "domain": "3.0",
+   "objective": "3.2",
+   "difficulty": "easy",
+   "stem": "A facilities manager at a manufacturer learns that new IP cameras share the same VLAN as the production PLCs. The cameras use default credentials and are managed by an outside vendor. Which change best reduces the risk to production equipment?",
+   "options": [
+    "Change the camera default passwords and keep them on the PLC VLAN for simpler troubleshooting.",
+    "Move the cameras to an isolated VLAN whose firewall rules permit only camera-to-recorder traffic and block the PLC subnet.",
+    "Allow camera traffic to the PLCs only during business hours with a time-based firewall rule.",
+    "Enable port mirroring on the camera switch so PLC traffic can be monitored."
+   ],
+   "answer": 1,
+   "explanation": "Device placement matters: cameras on the PLC VLAN give a lightly managed, vendor-controlled device a direct path to production equipment, so an isolated camera VLAN with narrow firewall rules removes that path. Time-based rules still leave a route during business hours, changing default passwords does not fix shared segment access, and port mirroring only copies traffic rather than blocking it.",
+   "takeaway": "Put untrusted or vendor-managed devices on their own VLAN with explicit allow rules into critical segments."
+  },
+  {
+   "set": "D",
+   "domain": "3.0",
+   "objective": "3.2",
+   "difficulty": "medium",
+   "stem": "A national retail chain's store managers reach a SaaS HR platform from home PCs. Traffic currently leaves through a split tunnel, and antivirus blocks malware on the endpoint, but the security team cannot see uploads to the SaaS service. They want web traffic inspected and one policy for remote access, with no appliances on each person's home network and no backhaul of their traffic to headquarters. Which architecture fits?",
+   "options": [
+    "A secure access service edge (SASE) that inspects remote web and SaaS traffic through a cloud broker",
+    "Multifactor authentication on the SaaS HR platform",
+    "Full-tunnel VPN from each home PC back to the head office",
+    "A stateful firewall installed at every store's edge network"
+   ],
+   "answer": 0,
+   "explanation": "A secure access service edge (SASE) places inspection and policy in a cloud-delivered broker, so remote staff get SaaS and web traffic filtered and logged without backhauling to a store or headquarters. Full-tunnel VPN back to headquarters is the classic pre-SASE design this organization is moving away from, and the stem rules it out by excluding backhauled traffic. A firewall at every store never sees traffic from home. MFA strengthens login but does not inspect uploads or web content.",
+   "takeaway": "SASE moves inspection to the cloud edge so home workers get policy without an appliance beside them."
+  }
+ ]
 }

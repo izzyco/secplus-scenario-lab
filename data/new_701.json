@@ -1,0 +1,562 @@
+[
+ {
+  "objective": "1.4",
+  "difficulty": "medium",
+  "stem": "A regional hospital network's compliance lead is coordinating with three independent clinics and a cold-chain courier to track vaccine shipments. Each organization runs its own inventory system, and the clinics have publicly stated they will not accept any single vendor or the hospital holding write authority over the shared shipment history. The compliance lead needs an append-only record that all four parties can independently verify. Which approach best meets the requirement?",
+  "options": [
+   "A permissioned blockchain ledger where each participant holds a node and entries are validated by consensus",
+   "A shared cloud database hosted by the hospital with read-only accounts for the clinics and courier",
+   "A nightly batch file exchange between the four organizations with checksums emailed to a distribution list",
+   "A public cloud object store with versioning enabled and write access delegated to the courier"
+  ],
+  "answer": 0,
+  "explanation": "A permissioned blockchain gives every participant a replicated copy and uses consensus so no single party, including the hospital, can rewrite prior entries, which matches the stated governance requirement. A hospital-hosted database with read-only accounts still concentrates write authority in one organization, which the clinics explicitly rejected. Nightly file exchanges with emailed checksums are neither append-only nor independently verifiable, and a single party can alter history between batches. A versioned object store with delegated write access still has one controlling authority and no multi-party validation.",
+  "takeaway": "When multiple parties refuse to trust a single central authority, a replicated consensus ledger is the control that satisfies them."
+ },
+ {
+  "objective": "1.4",
+  "difficulty": "medium",
+  "stem": "A security engineer at a payroll processor is reviewing the authentication service after a database backup was exfiltrated from a third-party vendor. The stolen records contain user password hashes, and the engineer's penetration test showed that a consumer GPU cracked a large share of them within hours. The application already generates a unique random value per password before hashing. What should the engineer implement to make offline cracking of the stolen hashes impractical?",
+  "options": [
+   "Increase the password hashing function's work factor using an adaptive algorithm such as Argon2 or bcrypt",
+   "Shorten the session timeout and require re-authentication every fifteen minutes",
+   "Switch to SHA-256 with a longer per-password random value appended to the input",
+   "Enforce a twelve-character minimum with complexity rules at the next password reset"
+  ],
+  "answer": 0,
+  "explanation": "Adaptive key-stretching functions like Argon2 and bcrypt deliberately consume memory and CPU per guess, so raising the work factor makes each offline attempt far more expensive even though the attacker already holds the hashes. Session timeouts and re-authentication protect live sessions but do nothing to slow cracking of hashes already stolen. A fast general-purpose hash like SHA-256 remains trivially fast to brute force regardless of the random value's length, because the attacker can compute billions of guesses per second. Password complexity rules only affect future passwords and do not change the cost of cracking the existing stolen hashes.",
+  "takeaway": "Stolen hashes are only as safe as the per-guess cost of the hash function, so tune an adaptive key-stretching work factor."
+ },
+ {
+  "objective": "3.2",
+  "difficulty": "medium",
+  "stem": "A network administrator at a manufacturing plant discovers an unmanaged laptop plugged into an unused wall jack in a conference room, and the switch port immediately placed it on the production VLAN. The administrator wants any device connecting through wired access ports to prove its identity before receiving any network access, using the company's existing directory credentials and certificates. Which configuration should the administrator implement?",
+  "options": [
+   "Enable 802.1X port-based authentication with EAP on access ports and an authenticator that blocks traffic until authentication succeeds",
+   "Enable port security with sticky MAC addresses and a maximum of one learned address per port",
+   "Configure DHCP snooping and dynamic ARP inspection on the access VLAN",
+   "Place all unused wall jacks in a blackhole VLAN and disable them administratively"
+  ],
+  "answer": 0,
+  "explanation": "802.1X with EAP makes the switch an authenticator that holds the port in an unauthorized state until the device authenticates against the directory, so a rogue laptop gets no VLAN access at all. Sticky MAC port security only limits how many addresses are learned and can be defeated by spoofing an allowed MAC, and it does not verify identity. DHCP snooping and dynamic ARP inspection mitigate spoofing attacks on an already-connected host but do not authenticate devices before access. Disabling unused jacks is good hygiene but does not address devices plugged into jacks that must remain active, which is the scenario described.",
+  "takeaway": "Port security counts MAC addresses; 802.1X with EAP is what actually authenticates the device before it reaches the network."
+ },
+ {
+  "objective": "3.2",
+  "difficulty": "hard",
+  "stem": "A cloud operations team at an insurance company must let twelve administrators manage servers in a segmented payment-card zone. Auditors require that no administrator workstation connect directly to those servers, that every session be recorded, and that credentials for the zone never reside on endpoints. The team is choosing where to place a single appliance to satisfy these controls. Which placement and role best meets the requirement?",
+  "options": [
+   "A hardened jump server in a management VLAN that brokers all administrative sessions into the payment zone and logs them",
+   "An inline IPS between the administrator VLAN and the payment zone that inspects and blocks malicious traffic",
+   "A passive network tap feeding a monitoring appliance that captures administrative traffic for later review",
+   "A reverse proxy in the DMZ that terminates TLS for inbound requests to the payment servers"
+  ],
+  "answer": 0,
+  "explanation": "A hardened jump server in a dedicated management VLAN forces administrators to connect through one controlled, logged host, so endpoints never touch the payment zone directly and credentials stay off workstations. An inline IPS filters traffic but does not broker sessions or hold credentials, so administrators would still connect directly. A passive tap only observes traffic after the fact and cannot prevent direct connections or enforce session recording. A DMZ reverse proxy publishes application traffic to external clients and is not an administrative access path into the segmented zone.",
+  "takeaway": "For administrative access to a segmented zone, a hardened jump server provides the brokered, logged, credential-isolated path that auditors require."
+ },
+ {
+  "objective": "2.4",
+  "difficulty": "medium",
+  "stem": "A SOC analyst at a regional hospital reviews identity telemetry and sees the billing supervisor's account authenticate from the hospital's on-premises gateway at 09:12 and then, four minutes later, from a cloud region 6,000 miles away. Both sessions succeeded with valid credentials and no MFA prompt was denied. The supervisor is confirmed to be on site in meetings all morning. Which indicator should the analyst document and escalate?",
+  "options": [
+   "Impossible travel indicating likely credential compromise",
+   "Concurrent session usage from two devices",
+   "Out-of-cycle logging on the identity provider",
+   "Resource consumption spike on the endpoint"
+  ],
+  "answer": 0,
+  "explanation": "Two successful authentications from locations too far apart to be reached in four minutes is the classic impossible-travel indicator and points to stolen credentials being used remotely. Concurrent session usage would require overlapping active sessions from two devices or geographies at the same moment, which is not what the timestamps show. Out-of-cycle logging concerns log gaps or clearing, and resource consumption concerns endpoint or server performance, neither of which is present in this telemetry.",
+  "takeaway": "Authentication from two distant locations within a travel-impossible window is a strong credential-compromise signal."
+ },
+ {
+  "objective": "2.4",
+  "difficulty": "medium",
+  "stem": "A security engineer at a logistics firm monitors a warehouse manager's account and observes two simultaneous active sessions: one from the manager's assigned laptop on the corporate VPN and another from an unmanaged device in a different country, both streaming data from the inventory system at the same time. The manager reports only one device in use. Which indicator best describes what the engineer is seeing?",
+  "options": [
+   "Impossible travel between two authentication events",
+   "Concurrent session usage suggesting session hijacking or credential sharing",
+   "Missing security logs from the inventory server",
+   "Denial of service against the inventory application"
+  ],
+  "answer": 1,
+  "explanation": "Two overlapping live sessions from different devices and geographies for one account is concurrent session usage, which often signals a hijacked session token or stolen credentials in active use. Impossible travel describes sequential logins too far apart in time to be physically possible, not simultaneous sessions. Missing logs and denial of service would appear as log gaps or application unavailability, neither of which is observed here.",
+  "takeaway": "Overlapping sessions from separate devices or regions for one identity warrant investigation for token theft or hijacking."
+ },
+ {
+  "objective": "2.4",
+  "difficulty": "hard",
+  "stem": "A security operations lead at a manufacturing company notices that the Windows security event log on a production engineering workstation stopped forwarding to the SIEM at 02:40, well outside the scheduled 04:00 rotation window, and the local log was later found cleared with no change ticket. Other hosts continued logging normally. Which indicator should the lead prioritize in the incident report?",
+  "options": [
+   "Impossible travel on the engineering account",
+   "Concurrent session usage on the workstation",
+   "Out-of-cycle logging or missing logs indicating possible log tampering",
+   "Resource consumption spike on the workstation"
+  ],
+  "answer": 2,
+  "explanation": "A log stream that halts outside normal rotation and is then cleared without authorization is the out-of-cycle logging or missing logs indicator, a common sign an attacker is covering tracks after activity on the host. Impossible travel and concurrent session usage are identity-based indicators not evidenced by this telemetry. Resource consumption would show as CPU, disk, or network spikes, which is not what the lead observed.",
+  "takeaway": "Logs that stop or are cleared outside normal rotation should be treated as possible anti-forensic tampering."
+ },
+ {
+  "objective": "2.4",
+  "difficulty": "medium",
+  "stem": "A help desk technician at a law firm receives a burst of tickets reporting that a file server is unresponsive and shared case documents cannot be opened. Monitoring shows the server's CPU pinned at 100 percent, disk queues saturated, and outbound network traffic spiking, while the documents now carry unfamiliar extensions. Which indicator should the technician escalate to the security team?",
+  "options": [
+   "Impossible travel on the file server service account",
+   "Out-of-cycle logging on the file server",
+   "Concurrent session usage on the file server",
+   "Resource consumption spike with files becoming inaccessible, consistent with ransomware"
+  ],
+  "answer": 3,
+  "explanation": "Saturated CPU, disk, and network combined with inaccessible files and changed extensions is the resource consumption and inaccessibility indicator, strongly consistent with ransomware encryption in progress. Impossible travel and concurrent session usage are identity indicators that do not explain the performance and file-access symptoms. Out-of-cycle logging would present as log gaps or clearing, not as resource exhaustion and unreadable documents.",
+  "takeaway": "Performance spikes paired with files becoming inaccessible and renamed are a hallmark of active ransomware encryption."
+ },
+ {
+  "objective": "2.5",
+  "difficulty": "medium",
+  "stem": "A hospital's security team is rolling out application control on 4,000 clinical workstations after ransomware hit a peer facility. Nurses frequently install free PDF converters and screen-recording utilities to speed up documentation. The CISO wants only approved executables to run, but clinical staff must still be able to request new tools quickly. Which approach best meets the requirement?",
+  "options": [
+   "Deploy an application allow list that permits only signed, cataloged executables and routes new software requests through a rapid clinical approval workflow",
+   "Deploy an application block list built from known-bad hashes and update it weekly from threat intelligence feeds",
+   "Enable full-disk encryption and require smart-card logon on all clinical workstations",
+   "Grant nurses local administrator rights so they can install only the tools they need"
+  ],
+  "answer": 0,
+  "explanation": "An allow list inverts the default so anything not explicitly approved cannot execute, and pairing it with a fast approval workflow keeps clinicians productive while shrinking the attack surface. A block list only stops known-bad hashes and misses new or repackaged malware, so it does not meet the 'only approved executables' goal. Encryption and smart-card logon protect data and identity but do nothing to stop unapproved binaries from running. Local administrator rights widen the problem by letting staff install arbitrary software, which is exactly what the hospital is trying to prevent.",
+  "takeaway": "Allow listing with a fast approval path enforces 'approved only' without stalling clinical workflows."
+ },
+ {
+  "objective": "2.5",
+  "difficulty": "medium",
+  "stem": "A financial analyst forwards a PDF from an unknown sender to the security operations center, suspecting a phishing lure. The analyst needs the document's content reviewed today, but the SOC will not open it on a production workstation. Which control best lets the team inspect the file safely?",
+  "options": [
+   "Open the PDF in a sandboxed environment with no access to production networks or data, and observe its behavior",
+   "Open the PDF on the analyst's workstation with the endpoint protection agent set to alert-only mode",
+   "Rename the file extension and open it in a different PDF reader on the analyst's workstation",
+   "Submit the file to the email gateway's spam filter and wait for a verdict"
+  ],
+  "answer": 0,
+  "explanation": "A sandbox isolates the untrusted document so any malicious behavior, such as exploit attempts or outbound callbacks, is contained and observable without touching production systems. Opening it on the analyst's workstation in alert-only mode still exposes the host to exploitation and relies on detection after the fact. Renaming the extension and switching readers does not isolate anything and may still trigger the same exploit. The spam filter evaluates the message, not the document's runtime behavior, and gives no safe way to review the content.",
+  "takeaway": "Detonate suspicious files in an isolated sandbox so malicious behavior is contained and observed."
+ },
+ {
+  "objective": "2.5",
+  "difficulty": "medium",
+  "stem": "A retailer's internet-facing e-commerce server runs a web platform with a critical remote code execution vulnerability. The vendor released a fix two days ago, but the change freeze for the holiday sales period starts tomorrow. The server handles live payment traffic. What should the security manager recommend?",
+  "options": [
+   "Apply the vendor patch during an emergency change window now, then verify the fix and monitor for exploitation attempts",
+   "Defer the patch until after the holiday freeze and rely on the existing web application firewall rules",
+   "Wait for the next scheduled quarterly patch cycle to avoid disrupting sales",
+   "Disable the vulnerable service entirely and leave the storefront offline until the freeze ends"
+  ],
+  "answer": 0,
+  "explanation": "A critical remote code execution flaw on an internet-facing payment system justifies an emergency change; patching promptly removes the root cause while verification and monitoring confirm the fix and catch any attempts. Deferring to a WAF leaves the underlying vulnerability exploitable if a rule is bypassed or missed. Waiting for the quarterly cycle gives attackers weeks to exploit a known critical flaw. Taking the storefront offline avoids the risk but causes unacceptable business loss when a tested patch is available.",
+  "takeaway": "Critical internet-facing vulnerabilities warrant emergency patching ahead of change freezes."
+ },
+ {
+  "objective": "2.5",
+  "difficulty": "medium",
+  "stem": "A software company's configuration management scan shows that a developer manually disabled TLS on a production API server to troubleshoot a local issue and never reverted it. The server baseline requires TLS 1.2 or higher. The security engineer must ensure the approved configuration is enforced going forward. Which action best addresses this?",
+  "options": [
+   "Apply the approved baseline through automated configuration enforcement that detects drift and remediates the server back to the standard",
+   "Send the developer a reminder email asking them to restore TLS manually after troubleshooting",
+   "Document the deviation in the change log and schedule a review at the next quarterly audit",
+   "Exclude the API server from configuration scans so developer troubleshooting is not interrupted"
+  ],
+  "answer": 0,
+  "explanation": "Automated configuration enforcement continuously compares servers to the approved baseline and remediates drift, so the TLS setting is restored and future unauthorized changes are caught quickly. An email reminder depends on human follow-through and does not enforce anything. Logging the deviation and waiting for an audit leaves the weakened server exposed for months. Excluding the server from scans removes oversight entirely and guarantees the drift persists.",
+  "takeaway": "Enforce baselines with automated drift detection and remediation rather than manual reminders."
+ },
+ {
+  "objective": "2.5",
+  "difficulty": "easy",
+  "stem": "A small logistics firm just deployed a new branch file server using the vendor's default image. A junior administrator notices Telnet, FTP, and an unused print service are listening, the administrator account still uses the vendor's default password, and sample applications are installed. Which combination of hardening steps should the administrator apply?",
+  "options": [
+   "Disable unnecessary ports and services, change the default administrator password, remove unneeded software, and enable the host firewall and endpoint protection",
+   "Enable full-disk encryption and configure daily backups of the file shares",
+   "Move the server to a separate VLAN and restrict access to the branch office subnet",
+   "Install a web application firewall in front of the server and enable verbose logging"
+  ],
+  "answer": 0,
+  "explanation": "Disabling unneeded ports and services, replacing default credentials, removing sample software, and enabling the host firewall and endpoint protection directly reduce the server's attack surface and close the obvious weaknesses observed. Encryption and backups protect data at rest and aid recovery but do not remove exposed services or default credentials. VLAN segmentation limits reachability but leaves the vulnerable services and default password in place. A web application firewall and verbose logging add monitoring but do not harden the host itself.",
+  "takeaway": "Hardening means shrinking the attack surface: close ports, change defaults, remove software, and enable host defenses."
+ },
+ {
+  "objective": "2.5",
+  "difficulty": "medium",
+  "stem": "A regional manufacturer still runs a warehouse inventory application on a server whose operating system vendor ended support eight months ago. The application has no upgrade path, and the server holds no regulated data but connects to the corporate network. The IT director asks the security analyst for the best mitigation. Which recommendation is most appropriate?",
+  "options": [
+   "Decommission the unsupported server by migrating the inventory function to a supported platform or isolating it on a tightly restricted segment until replacement",
+   "Install the latest available operating system updates from the vendor's archive and continue as before",
+   "Add the server to the central monitoring dashboard and rely on alerts to detect compromise",
+   "Increase the frequency of full backups and store copies offsite"
+  ],
+  "answer": 0,
+  "explanation": "An unsupported system will not receive security fixes, so the durable mitigation is to decommission it by moving the function to a supported platform, or, if that is not immediately possible, isolate it behind strict segmentation until replacement. Installing archived updates does not help because no new patches exist for future vulnerabilities. Central monitoring can detect some compromise but does not remove the unpatched exposure. More frequent backups improve recovery but leave the vulnerable system exploitable.",
+  "takeaway": "Unsupported systems should be decommissioned or tightly isolated, not merely monitored or backed up."
+ },
+ {
+  "objective": "4.1",
+  "difficulty": "medium",
+  "stem": "A cloud operations lead at a logistics firm has 140 Linux virtual machines across three regions, each built by hand over two years with different patch levels and SSH settings. An audit found 22 hosts still permitting password-based root login. Leadership wants every new instance to start from an approved configuration and existing hosts to be brought into line. What should the lead implement?",
+  "options": [
+   "A documented secure baseline image with automated drift detection and a remediation runbook for existing hosts",
+   "A monthly manual checklist that each server owner signs after reviewing SSH settings",
+   "A perimeter firewall rule blocking SSH from all external addresses",
+   "A vulnerability scanner scheduled to run quarterly against the whole fleet"
+  ],
+  "answer": 0,
+  "explanation": "A secure baseline defines the approved configuration, and automated drift detection plus a remediation runbook both enforces it on new builds and corrects the 22 noncompliant hosts. A manual signed checklist is slow, unverifiable, and does not change the configuration. Blocking SSH externally does not fix password root login on internal hosts. Quarterly scanning only reports findings and never establishes or maintains a baseline.",
+  "takeaway": "A secure baseline is only effective when it is deployed automatically and continuously checked for drift."
+ },
+ {
+  "objective": "4.1",
+  "difficulty": "medium",
+  "stem": "A healthcare provider lets clinicians use personal smartphones to read email and view schedules, but patient data must never be stored on the device. The security team wants to enforce this without buying company phones. Which mobile deployment approach and control best meets the requirement?",
+  "options": [
+   "COPE with full-device encryption and remote wipe of the entire phone on separation",
+   "BYOD with an MDM container that isolates corporate email and allows selective wipe of only that container",
+   "CYOD with a corporate-owned device and a passcode policy enforced at enrollment",
+   "BYOD with no management agent, relying on a signed acceptable-use policy"
+  ],
+  "answer": 1,
+  "explanation": "BYOD with an MDM container keeps corporate data in a managed workspace separate from personal apps and permits selective wipe of just that container, matching the no-storage-on-device requirement. COPE gives the organization control of the whole device but requires company-owned hardware and full wipes that would erase personal data. CYOD also requires purchasing devices, which the team wants to avoid. An unmanaged BYOD phone with only a policy has no technical enforcement and cannot guarantee patient data stays off the device.",
+  "takeaway": "Containerization under BYOD lets you protect corporate data while leaving personal data untouched."
+ },
+ {
+  "objective": "4.1",
+  "difficulty": "medium",
+  "stem": "A regional bank is replacing its guest-and-staff Wi-Fi. Staff laptops must authenticate with individual credentials so access can be revoked per employee, and traffic must be encrypted over the air. The branch manager proposes keeping the existing shared passphrase to avoid new hardware. What should the network engineer recommend?",
+  "options": [
+   "WPA2-PSK with a passphrase rotated every quarter and MAC address filtering",
+   "An open SSID with a captive portal that requires employees to accept terms",
+   "WPA3-Enterprise with 802.1X authentication against RADIUS using per-user credentials",
+   "WPA3-Personal with a strong passphrase shared only among branch staff"
+  ],
+  "answer": 2,
+  "explanation": "WPA3-Enterprise with 802.1X and RADIUS authenticates each employee individually, so access can be revoked for one person and the session is encrypted. WPA2-PSK with a shared passphrase cannot identify individuals and rotating it disrupts everyone. An open SSID with a captive portal provides no over-the-air encryption. WPA3-Personal still relies on a shared passphrase, so revoking one departing employee would require changing it for all staff.",
+  "takeaway": "Per-user revocation and encrypted wireless require WPA3-Enterprise backed by 802.1X and RADIUS."
+ },
+ {
+  "objective": "4.1",
+  "difficulty": "medium",
+  "stem": "A distribution company is about to deploy Wi-Fi for handheld barcode scanners in a 200,000-square-foot warehouse filled with steel racking and stacked pallets. The IT manager wants to order access points now based on the office floor plan. What should the network architect do first?",
+  "options": [
+   "Order one access point per 5,000 square feet and adjust power levels after go-live",
+   "Conduct a predictive site survey and heat map modeling racking, shelving, and aisle layout before placing access points",
+   "Deploy a single high-power access point at the center of the building to cover all aisles",
+   "Install access points only along the perimeter walls to avoid interference from machinery"
+  ],
+  "answer": 1,
+  "explanation": "A predictive site survey with a heat map accounts for steel racking and pallet attenuation so access points are placed where scanners actually operate. Ordering by square footage and tuning after go-live risks dead zones and costly rework. One central high-power access point cannot penetrate dense racking across that footprint. Perimeter-only placement leaves the interior aisles, where scanners are used, with weak or no coverage.",
+  "takeaway": "Model the physical environment with a site survey and heat map before committing to access point placement."
+ },
+ {
+  "objective": "4.1",
+  "difficulty": "medium",
+  "stem": "A retail chain's customer portal stores a session identifier in a browser cookie. A penetration tester demonstrated that the cookie is readable by JavaScript and is sent over plain HTTP on some pages. The development lead wants a code-level fix before the next release. Which change best addresses both findings?",
+  "options": [
+   "Set the cookie with the HttpOnly and Secure attributes and enforce HTTPS on all portal pages",
+   "Base64-encode the session identifier before placing it in the cookie",
+   "Shorten the session timeout to five minutes and add a CAPTCHA to the login page",
+   "Move the session identifier into a hidden form field on each page"
+  ],
+  "answer": 0,
+  "explanation": "HttpOnly prevents JavaScript from reading the cookie, and Secure plus enforced HTTPS stops it from traveling in cleartext, closing both findings. Base64 encoding is reversible and does not stop script access or interception. A shorter timeout and CAPTCHA reduce abuse but leave the cookie exposed to script theft and plaintext transmission. A hidden form field is still readable by scripts and is transmitted in the page body without the cookie protections.",
+  "takeaway": "Session cookies need HttpOnly and Secure attributes with HTTPS enforced end to end."
+ },
+ {
+  "objective": "4.1",
+  "difficulty": "hard",
+  "stem": "A manufacturing firm's SOC receives a suspicious invoice attachment from a supplier. Analysts want to observe what the file does when opened without risking a production workstation, and they also need to run untrusted third-party analytics code for a separate project. Which approach best satisfies both needs?",
+  "options": [
+   "Open the attachment on an isolated workstation with full-disk encryption and a standard antivirus agent",
+   "Submit the attachment to a public online multi-engine scanner and run the analytics code on a developer laptop",
+   "Detonate the attachment in an isolated sandbox with no network egress and run the analytics code in a separate containerized sandbox with restricted resources",
+   "Forward the attachment to the supplier to confirm whether it is legitimate before opening it"
+  ],
+  "answer": 2,
+  "explanation": "A sandbox with no egress safely reveals the file's behavior, and a separate restricted container isolates the untrusted analytics code, addressing both needs. An encrypted workstation with antivirus is still a production-like host that malware could compromise. A public scanner only reports signatures and behavior summaries and may leak sensitive content, while a developer laptop gives the analytics code full access. Asking the supplier verifies nothing technically and leaves the file unexamined.",
+  "takeaway": "Detonate untrusted files and run untrusted code in isolated sandboxes with tightly limited network and resource access."
+ },
+ {
+  "objective": "4.5",
+  "difficulty": "medium",
+  "stem": "A security analyst at a regional logistics firm notices a warehouse scanner workstation resolving a newly registered domain every 60 seconds, even though no approved software should be contacting it. The domain is not on any blocklist yet, and the workstation's antivirus shows nothing. The analyst wants to stop the beaconing and capture evidence of which hosts attempt the same lookup. Which control best meets both goals?",
+  "options": [
+   "Deploy DNS filtering that logs all queries and blocks resolution of the suspicious domain",
+   "Enable file integrity monitoring on the workstation's system directories",
+   "Add the domain to the endpoint firewall's outbound deny list",
+   "Configure the workstation's hosts file to point the domain to localhost"
+  ],
+  "answer": 0,
+  "explanation": "DNS filtering both blocks resolution of the suspicious domain, cutting off the command-and-control channel, and logs queries so the analyst can identify every host attempting the same lookup. File integrity monitoring watches for file changes and would not stop or log DNS beaconing. An outbound firewall deny rule blocks traffic to the domain's IP but provides no visibility into other hosts resolving it and is easily bypassed by IP changes. Editing a single hosts file only affects one workstation and produces no centralized logging.",
+  "takeaway": "DNS filtering stops malicious resolution and gives centralized query logging that reveals other compromised hosts."
+ },
+ {
+  "objective": "4.5",
+  "difficulty": "medium",
+  "stem": "A hospital's web administrator receives an alert that a core PHP file on the public patient-portal server was modified at 02:14, outside any change window, and no deployment ticket exists. The server is still serving pages normally. The administrator wants to confirm the change was unauthorized and preserve evidence before restoring the file. Which control is providing this alert and should be used to verify the modification?",
+  "options": [
+   "File integrity monitoring, which compares file hashes against a known-good baseline",
+   "DNS filtering, which logs resolution attempts from the web server",
+   "Endpoint detection and response, which quarantines the server automatically",
+   "Full-disk encryption, which detects tampering with protected files"
+  ],
+  "answer": 0,
+  "explanation": "File integrity monitoring baselines critical files by hash and alerts when they change unexpectedly, which is exactly what flagged the out-of-window PHP modification and lets the administrator confirm it against the known-good state. DNS filtering only logs domain lookups and says nothing about file contents. Endpoint detection and response may quarantine a host but does not verify file integrity against a baseline. Full-disk encryption protects data at rest and provides no change detection.",
+  "takeaway": "File integrity monitoring detects unexpected changes to critical files by comparing them to a trusted baseline."
+ },
+ {
+  "objective": "5.1",
+  "difficulty": "medium",
+  "stem": "A regional hospital's compliance team is mapping accountability for its patient billing dataset. The billing director decides what data is collected and why, the IT operations team applies encryption and backups, and the cloud EHR provider stores the records on the hospital's behalf. The privacy officer asks which party is the data controller and which is the data processor. What is the correct assignment?",
+  "options": [
+   "The hospital is the controller because it determines the purpose and means of processing, and the EHR provider is the processor acting on its instructions",
+   "The EHR provider is the controller because it physically stores the records, and the hospital is the processor",
+   "The IT operations team is the controller because it applies the technical safeguards, and the billing director is the custodian",
+   "The billing director is the processor because they handle billing data daily, and the privacy officer is the controller"
+  ],
+  "answer": 0,
+  "explanation": "The controller is the entity that decides why and how personal data is processed, which is the hospital, while the processor handles data only on the controller's documented instructions, which fits the EHR provider. The provider cannot be the controller merely because it stores data, the IT team is a custodian applying safeguards rather than setting purpose, and the billing director is a business owner/steward, not a processor, while the privacy officer oversees compliance rather than owning the processing decision.",
+  "takeaway": "The controller sets the purpose and means of processing; the processor acts only on the controller's instructions."
+ },
+ {
+  "objective": "5.1",
+  "difficulty": "medium",
+  "stem": "A mid-sized logistics firm adopted an acceptable use policy three years ago and has not touched it since, even though it now uses cloud collaboration tools and personal devices that the policy never mentions. An auditor flags the gap. The CISO wants a governance structure that keeps policies current. Which approach best addresses the finding?",
+  "options": [
+   "Establish a security steering committee that reviews policies on a defined schedule and revises them when technology or risk changes",
+   "Have the help desk update the policy whenever an employee asks a question about it",
+   "Archive the old policy and rely on employee training slides as the governing document",
+   "Wait for the next external audit and revise the policy only if the auditor repeats the finding"
+  ],
+  "answer": 0,
+  "explanation": "A steering committee with a scheduled review cycle provides ongoing governance and ensures policies are revised as the environment changes, which directly closes the audit gap. Ad hoc updates by the help desk lack authority and consistency, training slides are not an approved governing document, and waiting for an audit repeats the same failure of leaving policy stale.",
+  "takeaway": "Policies need an owning governance body and a scheduled review-and-revision cycle, not one-time approval."
+ },
+ {
+  "objective": "5.2",
+  "difficulty": "medium",
+  "stem": "A credit union's risk team must decide how to assess a newly deployed mobile check-deposit feature. The board wants a repeatable view of risk that updates as threats and controls change, rather than a single snapshot before launch. The team has limited budget and needs a defensible, ongoing process. Which risk assessment approach best fits?",
+  "options": [
+   "A continuous risk assessment that re-evaluates the feature on a recurring basis as threats and controls evolve",
+   "A one-time quantitative assessment performed only before go-live",
+   "An ad hoc qualitative review triggered only when an incident occurs",
+   "A one-time qualitative workshop held once with business stakeholders"
+  ],
+  "answer": 0,
+  "explanation": "Continuous assessment matches the board's request for a repeatable, updating view of risk as threats and controls change. A one-time quantitative assessment gives a single snapshot and goes stale, an incident-triggered ad hoc review is reactive and not repeatable, and a one-time qualitative workshop also produces only a snapshot without ongoing monitoring.",
+  "takeaway": "Choose continuous assessment when risk must stay current as threats and controls evolve."
+ },
+ {
+  "objective": "5.2",
+  "difficulty": "hard",
+  "stem": "An online retailer's order-management service had a published recovery point objective of one hour. After a four-hour outage, the team restored from a snapshot taken six hours before the failure, so orders placed in that window were lost. The service was fully restored in four hours, and the average time to repair similar failures is three hours. Which statement correctly describes the six-hour data loss against the stated objective?",
+  "options": [
+   "It exceeded the RPO, because the recovery point objective is the maximum tolerable data loss measured from the last good copy to the failure",
+   "It met the recovery time objective, because RTO measures how much data may be lost",
+   "It met the mean time to repair, because MTTR measures data loss",
+   "It met the RPO, because six hours is within the average repair time"
+  ],
+  "answer": 0,
+  "explanation": "The RPO is the maximum tolerable data loss, measured backward from the failure to the last recoverable copy, so losing six hours of orders against a one-hour RPO breached the objective. RTO and MTTR describe how long restoration takes, not how much data is lost, and MTBF measures reliability between failures rather than data loss.",
+  "takeaway": "RPO is the tolerable data loss; losing six hours against a one-hour RPO is an RPO breach."
+ },
+ {
+  "objective": "5.3",
+  "difficulty": "hard",
+  "stem": "A manufacturing company is selecting a new cloud backup vendor. During due diligence, the security manager learns that the VP of IT holds a significant equity stake in one of the shortlisted vendors and has been pushing hard for that choice. The procurement lead wants the selection to withstand scrutiny. What should be done first?",
+  "options": [
+   "Disclose the financial interest and recuse the VP from the evaluation, then score all vendors against objective criteria",
+   "Award the contract to the VP's vendor since the VP has the most technical expertise",
+   "Remove the VP's vendor from consideration without documenting the conflict",
+   "Ask the VP to sign an NDA and proceed with the original selection process"
+  ],
+  "answer": 0,
+  "explanation": "Disclosing the conflict and recusing the interested executive preserves the integrity of the selection and lets all vendors be judged on objective criteria. Awarding to the VP's vendor ignores the conflict entirely, silently removing the vendor without documentation hides the issue rather than managing it, and an NDA does nothing to address a financial conflict of interest.",
+  "takeaway": "Conflicts of interest must be disclosed and the interested party recused before vendor selection proceeds."
+ },
+ {
+  "objective": "5.3",
+  "difficulty": "easy",
+  "stem": "Two municipal agencies want to formalize a joint emergency-response exercise. They will share schedules and coordinate drills but exchange no sensitive data, no money, and no binding obligations. Legal counsel advises against a heavy contract for such a low-risk arrangement. Which agreement type is most appropriate?",
+  "options": [
+   "A memorandum of understanding that expresses the parties' intent to cooperate without creating binding obligations",
+   "A master service agreement defining enforceable service levels and remedies",
+   "A non-disclosure agreement covering confidential technical data",
+   "A business partner agreement establishing formal contractual duties"
+  ],
+  "answer": 0,
+  "explanation": "A memorandum of understanding is a lightweight, non-binding expression of intent suited to coordination with no sensitive data or obligations. A master service agreement and business partner agreement impose enforceable contractual duties that are unnecessary here, and an NDA addresses confidential data that the agencies are not exchanging.",
+  "takeaway": "Use an MOU for informal, non-binding cooperation; reserve binding agreements for enforceable obligations."
+ },
+ {
+  "objective": "5.3",
+  "difficulty": "medium",
+  "stem": "A fintech firm relies on a critical SaaS accounting platform that holds customer financial records. Six months after onboarding, the vendor's security team has not provided any evidence that its encryption, access control, and patching controls remain effective. The vendor risk manager needs assurance of ongoing controls. What is the most appropriate next step?",
+  "options": [
+   "Send a security questionnaire and request current attestations or audit reports, then review the responses against the contract's rules of engagement",
+   "Accept the vendor's original onboarding documentation as sufficient proof of ongoing controls",
+   "Terminate the contract immediately without further review",
+   "Rely on the vendor's marketing materials and public website security page"
+  ],
+  "answer": 0,
+  "explanation": "Sending a questionnaire and requesting current attestations or audit reports provides evidence that controls are still operating, and reviewing them against agreed rules of engagement confirms compliance. Onboarding documentation only shows a point-in-time state, immediate termination is disproportionate without first gathering evidence, and marketing materials are not reliable proof of control effectiveness.",
+  "takeaway": "Critical vendors require periodic evidence of ongoing controls, not just initial onboarding documentation."
+ },
+ {
+  "objective": "5.4",
+  "difficulty": "medium",
+  "stem": "A regional credit union's compliance manager is preparing for an annual review of its access control policy. She wants documented evidence that every employee has read and agreed to follow the policy, and that managers have confirmed the controls are operating as described. Which approach best produces this evidence?",
+  "options": [
+   "Require each employee to complete a policy acknowledgement and each manager to sign a control attestation, with non-completion escalated to HR",
+   "Publish the policy on the intranet and rely on the honor system for compliance",
+   "Have the IT department verbally confirm to the board that controls are working",
+   "Email the policy to staff and count the email as implicit agreement"
+  ],
+  "answer": 0,
+  "explanation": "A formal acknowledgement plus a management attestation creates auditable evidence that individuals accepted the policy and that controls operate, and escalation to HR supplies a real consequence for non-compliance. Publishing on the intranet with an honor system produces no record of individual acceptance. A verbal confirmation from IT to the board is not documented attestation and does not cover employees. Treating a mass email as implicit agreement does not prove anyone read or accepted the policy.",
+  "takeaway": "Compliance evidence requires documented individual acknowledgement and management attestation, backed by a consequence for non-compliance."
+ },
+ {
+  "objective": "5.5",
+  "difficulty": "medium",
+  "stem": "A hospital's security team is told that a state regulator will conduct an examination of its patient data safeguards next quarter. Before that, the team wants to check its own readiness. Which activity best prepares them, and what should it produce?",
+  "options": [
+   "An internal self-assessment performed by hospital staff that produces a findings report with corrective action plans",
+   "An external regulatory examination performed by the state that produces a citation and penalty notice",
+   "A penetration test performed by a vendor that produces an exploit report",
+   "A vendor risk questionnaire sent to software suppliers that produces supplier scores"
+  ],
+  "answer": 0,
+  "explanation": "An internal audit or self-assessment is performed by the organization's own staff and produces findings and remediation plans that can be fixed before the regulator arrives. The external regulatory examination is the event being prepared for, not the preparation, and it produces citations rather than internal fixes. A penetration test addresses technical vulnerabilities, not broad compliance readiness. A supplier questionnaire covers third parties, not the hospital's own safeguards.",
+  "takeaway": "Internal self-assessments are performed by the organization and yield findings and remediation plans; external examinations are performed by regulators and yield citations."
+ },
+ {
+  "objective": "5.5",
+  "difficulty": "medium",
+  "stem": "A retail company hires a penetration testing firm to assess its e-commerce platform. The testers are given no information about the network, IP ranges, or architecture, and must discover everything themselves before attempting any exploitation. Which testing engagement does this describe?",
+  "options": [
+   "Unknown-environment (black-box) testing, where testers begin with no prior knowledge of the target",
+   "Known-environment (white-box) testing, where testers receive full documentation and credentials",
+   "Partially known-environment (gray-box) testing, where testers receive limited information",
+   "Passive reconnaissance, where testers only gather public information without touching the target"
+  ],
+  "answer": 0,
+  "explanation": "An unknown-environment test gives testers no prior knowledge, forcing them to discover the attack surface themselves, which matches the scenario. A known-environment test would supply full documentation and credentials, which the testers were not given. A partially known-environment test would provide some limited information, which was also not provided. Passive reconnaissance is a technique, not an engagement type, and the scenario states testers will attempt exploitation, which is active.",
+  "takeaway": "Unknown-environment testing starts with zero prior knowledge, known-environment testing supplies full details, and partially known sits in between."
+ },
+ {
+  "objective": "5.6",
+  "difficulty": "medium",
+  "stem": "A software company's security awareness lead wants to measure how well employees recognize and report suspicious emails. She plans a simulated phishing campaign and also wants department-level results so managers can target follow-up coaching. Which design best measures both reporting behavior and response behavior?",
+  "options": [
+   "Send simulated phishing emails with a unique reporting button and track clicks, credential submissions, and reports per department",
+   "Send a single simulated phishing email to all staff and count only how many clicked the link",
+   "Send real phishing emails from an external attacker and observe who reports them",
+   "Post a warning banner on the intranet and track how many employees read it"
+  ],
+  "answer": 0,
+  "explanation": "A simulated campaign with a reporting button and tracking of clicks, submissions, and reports measures both how employees respond to the lure and how many report it, broken down by department. Counting only clicks measures response but ignores reporting behavior. Sending real phishing emails is unethical and unsafe, and it does not measure a controlled campaign. An intranet banner measures awareness content consumption, not phishing response or reporting.",
+  "takeaway": "Effective phishing campaigns track both response actions and reporting rates, ideally segmented by group."
+ },
+ {
+  "objective": "5.6",
+  "difficulty": "medium",
+  "stem": "A financial analyst who normally works 9-to-5 has been logging in at 2 a.m. from an unfamiliar country, downloading large volumes of client records, and emailing them to a personal address. The security team flags this activity. Which category best describes what they are observing?",
+  "options": [
+   "Anomalous behavior by a user that may be risky, unexpected, or unintentional",
+   "A known malicious insider threat confirmed by the user's intent",
+   "A routine business process that requires no investigation",
+   "A network intrusion by an external attacker exploiting a vulnerability"
+  ],
+  "answer": 0,
+  "explanation": "The activity deviates from the analyst's normal pattern in time, location, and data volume, which is anomalous behavior that could be risky, unexpected, or unintentional and warrants investigation. Labeling it a confirmed malicious insider assumes intent that has not been established. Calling it routine ignores the clear deviation from baseline. Describing it as an external intrusion assumes an attacker, but the activity is tied to a legitimate user account.",
+  "takeaway": "Anomalous behavior recognition flags deviations from a user's baseline without assuming intent, prompting investigation."
+ },
+ {
+  "objective": "5.6",
+  "difficulty": "easy",
+  "stem": "A logistics firm has moved most staff to hybrid work. The security team notices employees plugging personal USB drives into work laptops and sharing cables found in conference rooms. Which guidance should the team prioritize for these employees?",
+  "options": [
+   "Prohibit connecting unknown removable media and cables, and provide approved encrypted drives for any necessary transfers",
+   "Allow personal USB drives as long as employees scan them with free antivirus software",
+   "Tell employees to share cables freely because conference room cables are always safe",
+   "Instruct employees to disable all USB ports on their own laptops without IT involvement"
+  ],
+  "answer": 0,
+  "explanation": "Prohibiting unknown removable media and cables while supplying approved encrypted drives directly addresses the risky behavior observed in hybrid work. Allowing personal drives with free antivirus still exposes the organization to malware and data loss. Treating conference room cables as always safe ignores the risk of tampered or malicious cables. Telling employees to disable ports on their own without IT coordination creates inconsistent controls and support problems.",
+  "takeaway": "Hybrid-work guidance should ban unknown removable media and cables and provide approved, encrypted alternatives."
+ },
+ {
+  "objective": "3.3",
+  "difficulty": "hard",
+  "stem": "A hospital's analytics team wants to run machine learning models on patient records to predict readmission risk. The records must remain in the hospital's cloud environment, but the vendor's engineers need to work with the data without being able to read individual patient identities. The compliance officer insists that the data remain protected even while it is being processed, not just while stored or transmitted. Which strategy best satisfies this requirement?",
+  "options": [
+   "Encrypt the dataset with AES-256 at rest and enforce TLS 1.3 for all connections to the analytics platform",
+   "Apply a classification label of restricted to the dataset and require signed acceptable-use agreements from vendor staff",
+   "Use a trusted execution environment or secure enclave so computation occurs on encrypted data that is decrypted only inside the protected processor",
+   "Store the dataset on write-once media and require multi-factor authentication for any access to the analytics environment"
+  ],
+  "answer": 2,
+  "explanation": "Data in use is protected by isolating processing inside a hardware-backed trusted execution environment, where data is decrypted only within the protected CPU boundary and is never exposed to the host or vendor engineers. Encryption at rest and TLS protect stored and moving data but leave the data readable in memory during processing, which is exactly the exposure the compliance officer wants to avoid. Classification labels and acceptable-use agreements are administrative controls that govern handling but do not technically protect data while it is being processed. Write-once media and MFA harden storage and access but do nothing to shield plaintext during computation.",
+  "takeaway": "Match the control to the data state: encryption at rest and in transit does not protect data in use, so processing-sensitive data requires enclave-based or otherwise isolated execution."
+ },
+ {
+  "objective": "3.2",
+  "difficulty": "medium",
+  "stem": "A regional bank is deploying a customer-facing web application that accepts online transfers. Security requires inspection of HTTP request bodies and headers for SQL injection and cross-site scripting, with TLS terminated at the edge so the appliance can read the decrypted traffic. Which firewall type best meets these requirements?",
+  "options": [
+   "Web application firewall performing Layer 7 inspection",
+   "Packet-filtering firewall matching IP addresses and ports",
+   "Stateful firewall tracking TCP connection state",
+   "Layer 4 load balancer distributing sessions across servers"
+  ],
+  "answer": 0,
+  "explanation": "A web application firewall operates at Layer 7, terminates TLS at the edge, and inspects HTTP requests for payloads such as SQL injection and cross-site scripting, which is exactly what the bank requires. A packet-filtering firewall only evaluates headers at Layers 3 and 4 and cannot see HTTP content. A stateful firewall tracks connection state but does not parse application payloads. A load balancer distributes traffic and may offload TLS, but it does not provide signature or rule-based inspection of HTTP requests.",
+  "takeaway": "When inspection must reach into HTTP content after TLS termination, choose a Layer 7 web application firewall rather than a packet filter, stateful filter, or load balancer."
+ },
+ {
+  "objective": "3.2",
+  "difficulty": "medium",
+  "stem": "A manufacturer's security team discovers malware command-and-control traffic moving between two internal network segments. Leadership wants the malicious traffic blocked in real time as it crosses the boundary, not merely detected and reported afterward. Which deployment best achieves this?",
+  "options": [
+   "A passive tap feeding an intrusion detection system",
+   "An inline intrusion prevention system placed between the two segments",
+   "A SPAN port mirroring segment traffic to an analysis console",
+   "A NetFlow collector aggregating flow records for review"
+  ],
+  "answer": 1,
+  "explanation": "An inline intrusion prevention system sits in the traffic path between the segments and can drop malicious packets as they are identified, providing real-time blocking. A passive tap feeding an IDS only copies traffic for alerting and cannot stop it. A SPAN port mirrors traffic to a monitoring device, which likewise detects but does not block. A NetFlow collector summarizes flow metadata for later analysis and has no enforcement capability.",
+  "takeaway": "Real-time blocking requires an inline prevention device in the traffic path; taps, SPAN ports, and flow collectors are passive and alert-only."
+ },
+ {
+  "objective": "5.4",
+  "difficulty": "medium",
+  "stem": "A retailer receives a verified data subject deletion request from a customer. The company's only retention obligation is a seven-year requirement to keep invoices for tax purposes; all other customer data has no retention mandate. How should the privacy team respond to the request?",
+  "options": [
+   "Reject the request entirely because the invoice retention obligation overrides all deletion rights",
+   "Delete all customer records including invoices to fully honor the request",
+   "Delete data not subject to retention and keep only the required invoice records with restricted access",
+   "Anonymize the entire customer profile and retain it indefinitely for analytics"
+  ],
+  "answer": 2,
+  "explanation": "The right to be forgotten requires deleting personal data that is no longer needed, but it is balanced against legal retention obligations, so the team should erase everything outside the mandated invoice records and restrict access to the retained invoices. Rejecting the request outright ignores the deletion right for data with no retention basis. Deleting the invoices would violate the seven-year tax requirement. Anonymizing and keeping the full profile indefinitely exceeds what the retention obligation permits.",
+  "takeaway": "Deletion requests are honored to the extent possible: erase non-retained data and retain only legally required records under restricted access."
+ },
+ {
+  "objective": "5.4",
+  "difficulty": "easy",
+  "stem": "A bank fails a regulatory privacy audit, and the regulator issues a monetary penalty along with a mandated corrective action plan. The board asks which category of non-compliance consequence this represents. Which consequence category applies?",
+  "options": [
+   "Reputational damage from negative press coverage",
+   "Loss of the bank's operating license",
+   "Contractual breach claims from business partners",
+   "Fines and sanctions imposed by the regulator"
+  ],
+  "answer": 3,
+  "explanation": "A monetary penalty and corrective action plan issued by a regulator are fines and sanctions, the direct regulatory consequence of non-compliance. Reputational damage may follow but is not what the regulator imposed. Loss of license would be a far more severe sanction than a fine and corrective plan. Contractual breach claims would arise from partners, not from the regulator's audit finding.",
+  "takeaway": "Regulatory penalties such as monetary fines and corrective action plans fall under the fines and sanctions consequence category."
+ }
+]

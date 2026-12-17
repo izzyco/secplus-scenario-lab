@@ -1,309 +1,293 @@
 {
-  "cluster": "d3_ab",
-  "questions": [
-    {
-      "set": "A",
-      "domain": "3.0",
-      "objective": "3.1",
-      "difficulty": "easy",
-      "stem": "A security lead at an online retailer is reviewing a plan to move the coupon service from containers to serverless functions. The developers argue the change removes nearly all patching work. Which response best describes the shared responsibility model for these functions?",
-      "options": [
-        "The provider secures function code and stored secrets, leaving the team responsible only for network routing.",
-        "The team must keep patching the host operating system because serverless functions run on customer-managed virtual machines.",
-        "The provider patches the host operating system and runtime, while the team secures function code, secrets, and permissions.",
-        "The provider assumes all customer security duties once a function is deployed to production."
-      ],
-      "answer": 2,
-      "explanation": "Serverless shifts the host operating system and runtime to the provider, but the customer still owns function code, secrets, and least-privilege permissions. Assigning function code and secret protection to the provider transfers duties that stay with the customer, and the team does not manage virtual machines to patch in a serverless service. Assuming the provider covers every security duty ignores the customer's remaining responsibility for data and access configuration.",
-      "takeaway": "Serverless moves infrastructure patching to the provider, never the obligation to protect code, secrets, and access."
-    },
-    {
-      "set": "A",
-      "domain": "3.0",
-      "objective": "3.1",
-      "difficulty": "medium",
-      "stem": "A security architect at an electric utility is designing connectivity for a new substation. Its legacy PLCs cannot be patched and must remain continuously available, but operations wants read-only telemetry in the corporate data lake. Which architecture decision best reduces risk while meeting that requirement?",
-      "options": [
-        "Send telemetry through a DMZ one-way broker that filters data into the corporate lake, with no inbound path to the OT zone.",
-        "Bridge the PLC VLAN directly to the corporate network so monitoring agents can query the devices.",
-        "Publish PLC management ports through the internet firewall using source-IP allowlists.",
-        "Disable the OT firewall temporarily so availability monitoring stays uninterrupted."
-      ],
-      "answer": 0,
-      "explanation": "An OT network with unpatched, availability-critical PLCs should be isolated behind a DMZ and unidirectional data flow, so corporate systems receive telemetry without a return path into the OT zone. Directly bridging the PLC VLAN merges trust zones and exposes the devices to lateral movement, while publishing management ports to the internet creates a remote attack surface regardless of allowlists. Turning off the OT firewall to preserve monitoring trades availability for control failure and removes the segmentation the design depends on.",
-      "takeaway": "Protect unpatchable OT systems by isolating them and moving telemetry out through a one-way brokered boundary."
-    },
-    {
-      "set": "A",
-      "domain": "3.0",
-      "objective": "3.2",
-      "difficulty": "easy",
-      "stem": "A physical security manager at a regional credit union is configuring electronic badge readers for its data center. The badge controller loses connectivity to the identity server during an outage, and the team must decide how the doors should behave. Which failure mode is most appropriate for this facility?",
-      "options": [
-        "Fail open so employees can enter the data center during the outage.",
-        "Fail closed and activate a documented manual approval process for essential access.",
-        "Fail open for contractors so maintenance schedules are not disrupted.",
-        "Fail closed by locking every door and suspending all access until service is restored."
-      ],
-      "answer": 1,
-      "explanation": "A data center badge system should fail closed and fall back to a documented manual approval process, so an identity outage cannot become an open door. Failing open for employees or contractors removes the control exactly when it cannot verify authorization, and suspending all access ignores safety and business continuity needs for essential staff. The manual exception path preserves security while allowing vetted access during the outage.",
-      "takeaway": "Fail closed for high-value access, but pair it with a documented manual exception process."
-    },
-    {
-      "set": "A",
-      "domain": "3.0",
-      "objective": "3.2",
-      "difficulty": "medium",
-      "stem": "An application security engineer at a software company discovers that a legacy HR application bypasses the identity-aware proxy because the vendor supports only local passwords. Remote employees can reach it directly, and the company wants to enforce Zero Trust application access. Which step best aligns the application with policy without breaking access?",
-      "options": [
-        "Publish the application in public DNS so the identity-aware proxy can route traffic to it.",
-        "Issue every remote employee a shared administrative password to protect the application.",
-        "Exclude the application from access reviews because the vendor does not support federation.",
-        "Place the application behind a reverse proxy with single sign-on and device posture checks, then block direct access."
-      ],
-      "answer": 3,
-      "explanation": "Zero Trust application access requires user authentication and device health checks in front of the app, so a reverse proxy with single sign-on and posture checks should replace the direct path. Publishing the app in public DNS increases exposure instead of adding control, and a shared administrative password destroys individual accountability and least privilege. Excluding the app from access reviews leaves unmanaged local credentials in place and ignores the policy the company is enforcing.",
-      "takeaway": "If an app cannot federate, front it with an identity-aware proxy and posture checks, and close the bypass."
-    },
-    {
-      "set": "A",
-      "domain": "3.0",
-      "objective": "3.2",
-      "difficulty": "medium",
-      "stem": "A mid-sized insurance company has remote underwriters who access SaaS claims tools through a full-tunnel VPN. Cloud video and file traffic now backhauls through the data center and slows the business. The CISO wants inline web filtering and data loss prevention for SaaS without running appliances. Which solution best fits?",
-      "options": [
-        "Add a second VPN concentrator at the regional office to increase tunnel throughput.",
-        "Install a hardware web application firewall in the data center to inspect SaaS sessions.",
-        "Deploy Security Service Edge to broker access to SaaS with cloud-delivered filtering and data loss prevention.",
-        "Allow split tunneling and rely on endpoint antivirus to inspect SaaS uploads."
-      ],
-      "answer": 2,
-      "explanation": "Security Service Edge delivers secure web gateway, cloud access broker, and data loss prevention controls from the cloud, matching remote SaaS access without appliances or backhaul. Adding VPN capacity keeps the data center in the path and does not remove the latency bottleneck, while an on-premises web application firewall protects published applications rather than outbound user sessions to SaaS. Split tunneling with only endpoint antivirus removes inline filtering and data loss prevention from SaaS traffic.",
-      "takeaway": "Use SSE to apply inline web and data controls to remote SaaS traffic without backhauling through appliances."
-    },
-    {
-      "set": "A",
-      "domain": "3.0",
-      "objective": "3.3",
-      "difficulty": "easy",
-      "stem": "A payroll administrator at a regional hospital is told that a new list of employees' salary and bank details must be labeled before it is shared with a vendor. The administrator is unsure who should decide whether the dataset is confidential or restricted. Which data role has that responsibility?",
-      "options": [
-        "Data owner",
-        "Data custodian",
-        "Data steward",
-        "Data operator"
-      ],
-      "answer": 0,
-      "explanation": "The data owner is the business role accountable for classifying data and deciding who may use it. The data custodian implements and operates the protective controls, the data steward manages definitions and quality, and the data operator runs the day-to-day processing; none of those roles sets the classification. Classification authority stays with the owner even when a custodian or steward assists with the labels.",
-      "takeaway": "The data owner classifies data; custodians, stewards, and operators apply and maintain it."
-    },
-    {
-      "set": "A",
-      "domain": "3.0",
-      "objective": "3.3",
-      "difficulty": "medium",
-      "stem": "A payment analyst at an e-commerce company is preparing a new checkout service. Card numbers must be stored for recurring billing, but the team wants to keep the cardholder data environment as narrow as possible. Which data protection method best supports the requirement?",
-      "options": [
-        "Hash the card numbers so they can be reversed for refunds.",
-        "Encrypt the card numbers with a key stored beside the application configuration.",
-        "Mask the card numbers at storage and keep only the last four digits.",
-        "Replace card numbers with tokens and keep the real values in a hardened vault."
-      ],
-      "answer": 3,
-      "explanation": "Tokenization replaces the card number with a surrogate that the application can use for recurring billing while the real value stays in a hardened vault outside the application's scope. Hashing is one-way and cannot support authorized recovery of the full number, while masking destroys the full value the recurring billing process needs. Encrypting with a key stored next to the application weakens key management and keeps the cardholder data environment in scope.",
-      "takeaway": "Tokenize payment data to keep the application out of cardholder data scope while retaining a usable reference."
-    },
-    {
-      "set": "A",
-      "domain": "3.0",
-      "objective": "3.4",
-      "difficulty": "medium",
-      "stem": "A logistics company's DR plan states that its order-tracking platform can lose no more than 15 minutes of data and must be restored within two hours of an outage. The current plan ships nightly database dumps to a cloud bucket. Which change best closes the gap between the current design and these requirements?",
-      "options": [
-        "Increase backup frequency to every six hours while keeping the two-hour restore target.",
-        "Use continuous replication to a warm standby site with automated failover and regular restoration tests.",
-        "Move the nightly dumps to cold storage and document a manual rebuild procedure.",
-        "Add a second backup appliance in the same data center and replicate dumps between them."
-      ],
-      "answer": 1,
-      "explanation": "A fifteen-minute data loss limit and two-hour recovery target require continuous replication and a standby environment that can be brought up quickly, with tested failover. Six-hour backups still exceed the allowed data loss, and cold storage plus a manual rebuild works against the two-hour recovery goal. A second appliance in the same data center does not address a site outage or shorten the backup interval.",
-      "takeaway": "Match replication and site readiness to the stated RPO and RTO, then prove them with restore tests."
-    },
-    {
-      "set": "A",
-      "domain": "3.0",
-      "objective": "3.4",
-      "difficulty": "hard",
-      "stem": "A hospital's ransomware tabletop exercise revealed that the attacker used a compromised administrator account to delete backups on a backup server joined to the same domain. Leadership wants the next design to survive a repeat. Which control is most important?",
-      "options": [
-        "Require a longer password and multifactor authentication for the backup service account.",
-        "Replicate the backups to a second folder on the same backup server.",
-        "Keep immutable offline copies in a separate trust zone with restore access restricted and tested.",
-        "Encrypt the backups with the domain's shared key so only administrators can read them."
-      ],
-      "answer": 2,
-      "explanation": "Immutable, offline copies in a separate trust zone remove the domain credentials from the path that can delete backup data, and restricting and testing restore access proves the copies are usable. A longer password and multifactor authentication help but still leave the backup server reachable with a compromised admin account, while a second folder on the same server shares the same deletion path. Encrypting with a domain shared key does not stop a domain administrator from deleting or encrypting the backups.",
-      "takeaway": "Protect backups with immutability, isolation, and restricted restore access, not just stronger credentials."
-    },
-    {
-      "set": "B",
-      "domain": "3.0",
-      "objective": "3.1",
-      "difficulty": "medium",
-      "stem": "A platform team at a SaaS provider provisions every cloud environment from Terraform stored in a Git repository. A developer proposes committing the database password to the repository so deployments stay reproducible. Which approach best meets the reproducibility goal while protecting the secret?",
-      "options": [
-        "Commit the password and rely on repository access controls to limit who can read it.",
-        "Store the password in a private branch that is merged only during deployments.",
-        "Encode the password in Base64 inside the Terraform file so it is not human-readable.",
-        "Keep the password in a secrets manager, reference it from Terraform, and add secret scanning to the pipeline."
-      ],
-      "answer": 3,
-      "explanation": "Referencing a secrets manager keeps the credential out of the repository and out of the Terraform plan output, while Terraform remains the reproducible deployment source, and scanning the pipeline catches accidental commits before they persist. The reference does not by itself keep the value out of Terraform state, so state still has to be protected with an encrypted remote backend and restricted access. Repository access controls still expose the password to everyone with read access and preserve it in history, a private branch is eventually merged and leaves the secret in Git, and Base64 is encoding rather than protection.",
-      "takeaway": "Keep secrets out of IaC repositories by referencing a secrets manager, scanning every commit, and protecting state."
-    },
-    {
-      "set": "B",
-      "domain": "3.0",
-      "objective": "3.1",
-      "difficulty": "hard",
-      "stem": "A government contractor operates an air-gapped lab that analyzes controlled technical data. Engineers need vendor firmware updates and must export diagnostic logs, but the lab has no internet connectivity. Which process best preserves the air gap while supporting those exchanges?",
-      "options": [
-        "Use a dedicated transfer workstation with scanned, signed media, dual-person approval, and a documented transfer log.",
-        "Allow a direct IPSec tunnel from the vendor to a lab jump host for approved support sessions.",
-        "Let engineers connect laptops to the corporate internet, download updates, and carry them into the lab.",
-        "Place an internet-facing file share on the lab boundary so vendors can upload patches directly."
-      ],
-      "answer": 0,
-      "explanation": "The air gap holds only if every data exchange crosses a controlled staging point, so a dedicated transfer workstation with scanned, signed media, dual approval, and logging limits both malware and insider risk. A direct tunnel or an internet-facing share gives the lab a network path and ends the air gap, and letting engineers use their own laptops creates an unmanaged bridge that bypasses media controls. Scanning and logging also preserve accountability for each update and export.",
-      "takeaway": "An air gap is maintained through a controlled transfer process, never a convenience tunnel."
-    },
-    {
-      "set": "B",
-      "domain": "3.0",
-      "objective": "3.2",
-      "difficulty": "easy",
-      "stem": "A facilities manager at a manufacturer learns that new IP cameras share the same VLAN as the production PLCs. The cameras use default credentials and are managed by an outside vendor. Which change best reduces the risk to production equipment?",
-      "options": [
-        "Allow camera traffic to the PLCs only during business hours with a time-based firewall rule.",
-        "Move the cameras to an isolated VLAN whose firewall rules permit only camera-to-recorder traffic and block the PLC subnet.",
-        "Change the camera default passwords and keep them on the PLC VLAN for simpler troubleshooting.",
-        "Enable port mirroring on the camera switch so PLC traffic can be monitored."
-      ],
-      "answer": 1,
-      "explanation": "Device placement matters: cameras on the PLC VLAN give a lightly managed, vendor-controlled device a direct path to production equipment, so an isolated camera VLAN with narrow firewall rules removes that path. Time-based rules still leave a route during business hours, changing default passwords does not fix shared segment access, and port mirroring only copies traffic rather than blocking it.",
-      "takeaway": "Put untrusted or vendor-managed devices on their own VLAN with explicit allow rules into critical segments."
-    },
-    {
-      "set": "B",
-      "domain": "3.0",
-      "objective": "3.2",
-      "difficulty": "medium",
-      "stem": "An IT administrator at a university finds a legacy backup service account with a static password that has not changed in four years and is used on twelve servers. The application supports directory-based managed service accounts. What is the best next step?",
-      "options": [
-        "Lengthen the password to 24 characters and rotate it annually.",
-        "Add the account to the domain administrators group so its use is audited.",
-        "Migrate the workload to a group managed service account so the directory rotates the password automatically.",
-        "Disable the account immediately and configure the servers to use a shared local administrator credential."
-      ],
-      "answer": 2,
-      "explanation": "A group managed service account removes the static shared password and lets the directory rotate it automatically, which addresses the stale credential and reduces blast radius. A longer password rotated annually still leaves a long-lived shared secret across twelve servers, adding the account to domain administrators increases privilege rather than containing risk, and replacing it with a shared local administrator credential recreates the same shared-secret problem.",
-      "takeaway": "Replace static service-account passwords with directory-managed service accounts and least privilege."
-    },
-    {
-      "set": "B",
-      "domain": "3.0",
-      "objective": "3.2",
-      "difficulty": "hard",
-      "stem": "A hospital's remote radiologists use full-tunnel VPN to view imaging studies, and latency makes studies slow to load. The vendor recommends split tunneling so only internal traffic uses the VPN. Which response best addresses that recommendation?",
-      "options": [
-        "Allow split tunneling only on managed devices that meet posture requirements, route only approved internal subnets, and enforce host firewall and endpoint detection.",
-        "Enable split tunneling for all devices because TLS protects the imaging application.",
-        "Keep full tunneling for everyone because split tunneling always exposes internal services to the internet.",
-        "Replace the VPN with direct remote desktop from the internet and rely on strong passwords."
-      ],
-      "answer": 0,
-      "explanation": "Split tunneling can be acceptable when it is limited to healthy managed devices, routes only the internal subnets that need protection, and keeps host firewall and endpoint detection active. Enabling it for every device ignores posture and lets an unmanaged endpoint mix internet and internal traffic, while claiming split tunneling always exposes internal services overstates the risk and blocks a workable design. Exposing remote desktop directly to the internet removes the VPN's access control and relies on passwords alone.",
-      "takeaway": "Conditional split tunneling works when device posture, narrow routes, and endpoint controls are enforced."
-    },
-    {
-      "set": "B",
-      "domain": "3.0",
-      "objective": "3.3",
-      "difficulty": "medium",
-      "stem": "A pharmacy chain is decommissioning a storage array that held prescription records. The retention period for the records has ended, and the hardware will be sold to a resale vendor. Which action best meets the disposal and compliance requirement?",
-      "options": [
-        "Delete the files and format the array so the records are no longer visible to the operating system.",
-        "Sanitize the drives with an approved method, verify the result, and obtain a certificate of destruction before resale.",
-        "Move the drives to a locked storage room and defer disposal until the next hardware refresh.",
-        "Overwrite the array metadata and rely on the resale vendor to wipe the drives before sale."
-      ],
-      "answer": 1,
-      "explanation": "Retention has ended, so the media should be sanitized with an approved method, verified, and documented before the hardware leaves organizational control. Deleting files or formatting leaves recoverable data, storing the drives indefinitely ignores the disposal obligation and the resale plan, and relying on the buyer to sanitize transfers responsibility and control to another party.",
-      "takeaway": "End-of-life media must be sanitized, verified, and documented before resale or reuse."
-    },
-    {
-      "set": "B",
-      "domain": "3.0",
-      "objective": "3.3",
-      "difficulty": "medium",
-      "stem": "A software team at an insurer plans to copy the production claims database into a test environment so developers can debug a billing defect. The database contains names, policy numbers, and medical diagnoses. Which approach best protects the data while keeping the test useful?",
-      "options": [
-        "Give developers a read-only account to production and skip the copy.",
-        "Encrypt the copied database with a key shared by the development team.",
-        "Remove all dates of birth so the records are no longer personal data.",
-        "Use masked or deidentified fields with tokenized policy numbers and synthetic values where realistic detail is needed."
-      ],
-      "answer": 3,
-      "explanation": "Test environments need realistic relationships without exposing real PHI, so masking or deidentifying fields and tokenizing policy numbers preserves usefulness while reducing sensitivity. A read-only production account still exposes live records and adds production risk, a shared development key leaves developers able to read the copied PHI, and removing dates of birth alone does not make medical diagnoses and names non-personal.",
-      "takeaway": "Use masked, tokenized, or synthetic test data instead of copying live sensitive records."
-    },
-    {
-      "set": "B",
-      "domain": "3.0",
-      "objective": "3.3",
-      "difficulty": "hard",
-      "stem": "A global payroll provider processes European employee records and wants to use a new cloud region for disaster recovery. Legal requires personal data to remain within the European Union and that processors be named. Which control should the security architect implement before enabling replication?",
-      "options": [
-        "Use client-side encryption with a key held by the vendor's global support team so location does not matter.",
-        "Replicate data to the nearest low-cost region and restrict access by role.",
-        "Enforce geofencing so replicas stay in approved European Union regions, and document the subprocessor in the processing agreement.",
-        "Anonymize only the salary fields and replicate the remaining records without location restrictions."
-      ],
-      "answer": 2,
-      "explanation": "Geofencing keeps replicas inside approved regions, and naming the subprocessor satisfies the legal requirement while supporting recovery. Encryption with a key held by a global support team does not change where personal data is stored or who processes it, choosing the nearest low-cost region ignores the location obligation, and anonymizing only salary fields leaves other personal data unrestricted.",
-      "takeaway": "Enforce data residency with geofencing and name every subprocessor in the processing terms."
-    },
-    {
-      "set": "B",
-      "domain": "3.0",
-      "objective": "3.4",
-      "difficulty": "easy",
-      "stem": "During a business continuity review, a retail chain confirmed that its online store must return within four hours and can lose at most 30 minutes of orders. Its backup data center has hardware in place but requires application installation and data restore. Which site strategy best meets these targets?",
-      "options": [
-        "A warm site with replicated data and a tested four-hour recovery procedure.",
-        "A cold site with offsite tapes and a two-day rebuild plan.",
-        "A hot site with no data replication because the store can tolerate 30 minutes of loss.",
-        "Backup dumps kept in the primary data center with a four-hour restore commitment."
-      ],
-      "answer": 0,
-      "explanation": "A warm site already has hardware and can meet the four-hour recovery target when data is replicated and the restore procedure is tested, keeping data loss within 30 minutes. A cold site with tapes exceeds the recovery window, a hot site without replication cannot meet the 30-minute data loss limit, and backups in the primary site fail when the primary site is unavailable.",
-      "takeaway": "Choose the site tier and replication method together so both RTO and RPO are satisfied."
-    },
-    {
-      "set": "B",
-      "domain": "3.0",
-      "objective": "3.4",
-      "difficulty": "hard",
-      "stem": "A payment processor's primary and disaster recovery sites both run the same hypervisor and storage vendor. A critical vulnerability in that platform forced both sites offline during a recent test. The board wants resilience against a repeat. Which change best addresses the root cause?",
-      "options": [
-        "Add more load balancers in front of the primary site so failover happens faster.",
-        "Increase backup frequency at both sites and run restore tests quarterly.",
-        "Deploy identical hardware so the disaster recovery team can reuse configuration scripts.",
-        "Diversify the recovery platform across a different vendor and test failover from the primary stack."
-      ],
-      "answer": 3,
-      "explanation": "Platform diversity breaks the shared dependency that let one hypervisor and storage flaw take down both sites. Load balancers do not remove the common platform vulnerability, more frequent backups still depend on the affected platform, and identical hardware preserves the single-vendor risk.",
-      "takeaway": "Avoid a shared platform failure by diversifying vendors and hardware across recovery sites."
-    }
-  ]
+ "cluster": "d3_ab",
+ "questions": [
+  {
+   "set": "A",
+   "domain": "3.0",
+   "objective": "3.3",
+   "difficulty": "hard",
+   "stem": "A hospital's analytics team wants to run machine learning models on patient records to predict readmission risk. The records must remain in the hospital's cloud environment, but the vendor's engineers need to work with the data without being able to read individual patient identities. The compliance officer insists that the data remain protected even while it is being processed, not just while stored or transmitted. Which strategy best satisfies this requirement?",
+   "options": [
+    "Encrypt the dataset with AES-256 at rest and enforce TLS 1.3 for all connections to the analytics platform",
+    "Apply a classification label of restricted to the dataset and require signed acceptable-use agreements from vendor staff",
+    "Use a trusted execution environment or secure enclave so computation occurs on encrypted data that is decrypted only inside the protected processor",
+    "Store the dataset on write-once media and require multi-factor authentication for any access to the analytics environment"
+   ],
+   "answer": 2,
+   "explanation": "Data in use is protected by isolating processing inside a hardware-backed trusted execution environment, where data is decrypted only within the protected CPU boundary and is never exposed to the host or vendor engineers. Encryption at rest and TLS protect stored and moving data but leave the data readable in memory during processing, which is exactly the exposure the compliance officer wants to avoid. Classification labels and acceptable-use agreements are administrative controls that govern handling but do not technically protect data while it is being processed. Write-once media and MFA harden storage and access but do nothing to shield plaintext during computation.",
+   "takeaway": "Match the control to the data state: encryption at rest and in transit does not protect data in use, so processing-sensitive data requires enclave-based or otherwise isolated execution."
+  },
+  {
+   "set": "A",
+   "domain": "3.0",
+   "objective": "3.2",
+   "difficulty": "medium",
+   "stem": "A mid-sized insurance company has remote underwriters who access SaaS claims tools through a full-tunnel VPN. Cloud video and file traffic now backhauls through the data center and slows the business. The CISO wants inline web filtering and data loss prevention for SaaS without running appliances. Which solution best fits?",
+   "options": [
+    "Install a hardware web application firewall in the data center to inspect SaaS sessions.",
+    "Add a second VPN concentrator at the regional office to increase tunnel throughput.",
+    "Deploy a secure access service edge (SASE) that brokers SaaS access with cloud-delivered web filtering and data loss prevention.",
+    "Allow split tunneling and rely on endpoint antivirus to inspect SaaS uploads."
+   ],
+   "answer": 2,
+   "explanation": "A secure access service edge (SASE) delivers secure web gateway, cloud access security broker, and data loss prevention controls from the cloud, matching remote SaaS access without appliances or backhaul. Adding VPN capacity keeps the data center in the path and does not remove the latency bottleneck, while an on-premises web application firewall protects published applications rather than outbound user sessions to SaaS. Split tunneling with only endpoint antivirus removes inline filtering and data loss prevention from SaaS traffic.",
+   "takeaway": "Use a SASE platform to apply inline web and data controls to remote SaaS traffic without backhauling through appliances."
+  },
+  {
+   "set": "A",
+   "domain": "3.0",
+   "objective": "3.1",
+   "difficulty": "medium",
+   "stem": "A security architect at an electric utility is designing connectivity for a new substation. Its legacy PLCs cannot be patched and must remain continuously available, but operations wants read-only telemetry in the corporate data lake. Which architecture decision best reduces risk while meeting that requirement?",
+   "options": [
+    "Publish PLC management ports through the internet firewall using source-IP allowlists.",
+    "Send telemetry through a DMZ one-way broker that filters data into the corporate lake, with no inbound path to the OT zone.",
+    "Disable the OT firewall temporarily so availability monitoring stays uninterrupted.",
+    "Bridge the PLC VLAN directly to the corporate network so monitoring agents can query the devices."
+   ],
+   "answer": 1,
+   "explanation": "An OT network with unpatched, availability-critical PLCs should be isolated behind a DMZ and unidirectional data flow, so corporate systems receive telemetry without a return path into the OT zone. Directly bridging the PLC VLAN merges trust zones and exposes the devices to lateral movement, while publishing management ports to the internet creates a remote attack surface regardless of allowlists. Turning off the OT firewall to preserve monitoring trades availability for control failure and removes the segmentation the design depends on.",
+   "takeaway": "Protect unpatchable OT systems by isolating them and moving telemetry out through a one-way brokered boundary."
+  },
+  {
+   "set": "A",
+   "domain": "3.0",
+   "objective": "3.3",
+   "difficulty": "hard",
+   "stem": "A global payroll provider processes European employee records and wants to use a new cloud region for disaster recovery. Legal requires personal data to remain within the European Union and that processors be named. Which control should the security architect implement before enabling replication?",
+   "options": [
+    "Replicate data to the nearest low-cost region and restrict access by role.",
+    "Anonymize only the salary fields and replicate the remaining records without location restrictions.",
+    "Use client-side encryption with a key held by the vendor's global support team so location does not matter.",
+    "Enforce geofencing so replicas stay in approved European Union regions, and document the subprocessor in the processing agreement."
+   ],
+   "answer": 3,
+   "explanation": "Geofencing keeps replicas inside approved regions, and naming the subprocessor satisfies the legal requirement while supporting recovery. Encryption with a key held by a global support team does not change where personal data is stored or who processes it, choosing the nearest low-cost region ignores the location obligation, and anonymizing only salary fields leaves other personal data unrestricted.",
+   "takeaway": "Enforce data residency with geofencing and name every subprocessor in the processing terms."
+  },
+  {
+   "set": "A",
+   "domain": "3.0",
+   "objective": "3.4",
+   "difficulty": "hard",
+   "stem": "A parts manufacturer's nightly backups replicate to a file share on the domain controller. A ransomware incident encrypts both production and backup copies, and the only surviving copies are two weeks old. The CIO wants the next design to survive a repeat attack without lengthening recovery. Which backup design element is most important?",
+   "options": [
+    "Immutable copies in a separate trust zone that production credentials cannot delete",
+    "Backups encrypted with a key held on the domain controller",
+    "Storage array snapshots retained on the same array as production",
+    "More frequent incremental backups on the same network-attached storage"
+   ],
+   "answer": 0,
+   "explanation": "Ransomware that has production credentials can delete or encrypt any backup that account can reach, so immutable copies isolated in another trust zone with separate credentials are what survive a repeat incident. More frequent incrementals on the same reachable storage are as deletable as the originals. Array snapshots on the production array share its fate once the array or admin credentials are compromised. A key held on the domain controller is retrievable by the same domain access the attacker used.",
+   "takeaway": "A backup is a recovery option only if the attacker who owns production cannot delete it."
+  },
+  {
+   "set": "A",
+   "domain": "3.0",
+   "objective": "3.4",
+   "difficulty": "medium",
+   "stem": "A freight carrier's warehouse management system writes to a single database. The business says it can lose at most fifteen minutes of shipment updates, but backups run nightly. The recovery plan calls for restoring the nightly backup in eight hours. Which change closes the gap between the objectives and the current design?",
+   "options": [
+    "Replicate continuously to a warm standby site with transaction log shipping",
+    "Run backups every four hours using the same nightly restore process",
+    "Add a second nightly backup set on separate media",
+    "Ship tapes to a cold site and test restoration each year"
+   ],
+   "answer": 0,
+   "explanation": "The fifteen-minute recovery point rules out nightly or four-hourly backups, so continuous replication with log shipping to a warm standby addresses both the data loss limit and the eight-hour restore. More frequent backups still leave hours of updates exposed between runs. A second nightly set shortens nothing and keeps the same restore time. A cold site with annual tests offers older data and the slowest recovery.",
+   "takeaway": "RPO sets backup and replication frequency; RTO sets how warm the standby must be."
+  },
+  {
+   "set": "A",
+   "domain": "3.0",
+   "objective": "3.2",
+   "difficulty": "hard",
+   "stem": "A power transmission company's network team manages routers only through in-band SSH and a VPN concentrator. A fiber cut made both unreachable, and field staff drove six hours to restore service. The vice president asks for a design that keeps management reachable during an outage. Which solution closes the gap?",
+   "options": [
+    "A second VPN concentrator placed on the same internet circuit",
+    "A dedicated out-of-band management path independent of production links, such as cellular or serial console access",
+    "Direct internet SSH exposed on every router",
+    "Longer SSH keys on the production routers"
+   ],
+   "answer": 1,
+   "explanation": "When the fiber and the VPN failed together, the missing element was reachability, so an out-of-band path such as a cellular console or serial terminal server that does not share production transport is the fix. A second concentrator on the same circuit fails with the same cut. Exposing SSH to the internet creates a permanent attack surface without adding path diversity. Longer keys improve cryptographic strength but cannot restore a severed route.",
+   "takeaway": "Management access needs its own path so a production outage is not also a management outage."
+  },
+  {
+   "set": "A",
+   "domain": "3.0",
+   "objective": "3.2",
+   "difficulty": "easy",
+   "stem": "A physical security manager at a regional credit union is configuring electronic badge readers for its data center. The badge controller loses connectivity to the identity server during an outage, and the team must decide how the doors should behave. Which failure mode is most appropriate for this facility?",
+   "options": [
+    "Fail open so employees can enter the data center during the outage.",
+    "Fail closed by locking every door and suspending all access until service is restored.",
+    "Fail open for contractors so maintenance schedules are not disrupted.",
+    "Fail closed and activate a documented manual approval process for essential access."
+   ],
+   "answer": 3,
+   "explanation": "A data center badge system should fail closed and fall back to a documented manual approval process, so an identity outage cannot become an open door. Failing open for employees or contractors removes the control exactly when it cannot verify authorization, and suspending all access ignores safety and business continuity needs for essential staff. The manual exception path preserves security while allowing vetted access during the outage.",
+   "takeaway": "Fail closed for high-value access, but pair it with a documented manual exception process."
+  },
+  {
+   "set": "A",
+   "domain": "3.0",
+   "objective": "3.1",
+   "difficulty": "hard",
+   "stem": "A government contractor operates an air-gapped lab that analyzes controlled technical data. Engineers need vendor firmware updates and must export diagnostic logs, but the lab has no internet connectivity. Which process best preserves the air gap while supporting those exchanges?",
+   "options": [
+    "Let engineers connect laptops to the corporate internet, download updates, and carry them into the lab.",
+    "Place an internet-facing file share on the lab boundary so vendors can upload patches directly.",
+    "Allow a direct IPSec tunnel from the vendor to a lab jump host for approved support sessions.",
+    "Use a dedicated transfer workstation with scanned, signed media, dual-person approval, and a documented transfer log."
+   ],
+   "answer": 3,
+   "explanation": "The air gap holds only if every data exchange crosses a controlled staging point, so a dedicated transfer workstation with scanned, signed media, dual approval, and logging limits both malware and insider risk. A direct tunnel or an internet-facing share gives the lab a network path and ends the air gap, and letting engineers use their own laptops creates an unmanaged bridge that bypasses media controls. Scanning and logging also preserve accountability for each update and export.",
+   "takeaway": "An air gap is maintained through a controlled transfer process, never a convenience tunnel."
+  },
+  {
+   "set": "B",
+   "domain": "3.0",
+   "objective": "3.2",
+   "difficulty": "hard",
+   "stem": "A cloud operations team at an insurance company must let twelve administrators manage servers in a segmented payment-card zone. Auditors require that no administrator workstation connect directly to those servers, that every session be recorded, and that credentials for the zone never reside on endpoints. The team is choosing where to place a single appliance to satisfy these controls. Which placement and role best meets the requirement?",
+   "options": [
+    "A hardened jump server in a management VLAN that brokers all administrative sessions into the payment zone and logs them",
+    "An inline IPS between the administrator VLAN and the payment zone that inspects and blocks malicious traffic",
+    "A passive network tap feeding a monitoring appliance that captures administrative traffic for later review",
+    "A reverse proxy in the DMZ that terminates TLS for inbound requests to the payment servers"
+   ],
+   "answer": 0,
+   "explanation": "A hardened jump server in a dedicated management VLAN forces administrators to connect through one controlled, logged host, so endpoints never touch the payment zone directly and credentials stay off workstations. An inline IPS filters traffic but does not broker sessions or hold credentials, so administrators would still connect directly. A passive tap only observes traffic after the fact and cannot prevent direct connections or enforce session recording. A DMZ reverse proxy publishes application traffic to external clients and is not an administrative access path into the segmented zone.",
+   "takeaway": "For administrative access to a segmented zone, a hardened jump server provides the brokered, logged, credential-isolated path that auditors require."
+  },
+  {
+   "set": "B",
+   "domain": "3.0",
+   "objective": "3.1",
+   "difficulty": "medium",
+   "stem": "A platform team at a SaaS provider provisions every cloud environment from Terraform stored in a Git repository. A developer proposes committing the database password to the repository so deployments stay reproducible. Which approach best meets the reproducibility goal while protecting the secret?",
+   "options": [
+    "Keep the password in a secrets manager, reference it from Terraform, and add secret scanning to the pipeline.",
+    "Encode the password in Base64 inside the Terraform file so it is not human-readable.",
+    "Commit the password and rely on repository access controls to limit who can read it.",
+    "Store the password in a private branch that is merged only during deployments."
+   ],
+   "answer": 0,
+   "explanation": "Referencing a secrets manager keeps the credential out of the repository and out of the Terraform plan output, while Terraform remains the reproducible deployment source, and scanning the pipeline catches accidental commits before they persist. The reference does not by itself keep the value out of Terraform state, so state still has to be protected with an encrypted remote backend and restricted access. Repository access controls still expose the password to everyone with read access and preserve it in history, a private branch is eventually merged and leaves the secret in Git, and Base64 is encoding rather than protection.",
+   "takeaway": "Keep secrets out of IaC repositories by referencing a secrets manager, scanning every commit, and protecting state."
+  },
+  {
+   "set": "B",
+   "domain": "3.0",
+   "objective": "3.3",
+   "difficulty": "medium",
+   "stem": "A payment analyst at an e-commerce company is preparing a new checkout service. Card numbers must be stored for recurring billing, but the team wants to keep the cardholder data environment as narrow as possible. Which data protection method best supports the requirement?",
+   "options": [
+    "Encrypt the card numbers with a key stored beside the application configuration.",
+    "Replace card numbers with tokens and keep the real values in a hardened vault.",
+    "Mask the card numbers at storage and keep only the last four digits.",
+    "Hash the card numbers so they can be reversed for refunds."
+   ],
+   "answer": 1,
+   "explanation": "Tokenization replaces the card number with a surrogate that the application can use for recurring billing while the real value stays in a hardened vault outside the application's scope. Hashing is one-way and cannot support authorized recovery of the full number, while masking destroys the full value the recurring billing process needs. Encrypting with a key stored next to the application weakens key management and keeps the cardholder data environment in scope.",
+   "takeaway": "Tokenize payment data to keep the application out of cardholder data scope while retaining a usable reference."
+  },
+  {
+   "set": "B",
+   "domain": "3.0",
+   "objective": "3.3",
+   "difficulty": "medium",
+   "stem": "A hospital gives a research partner a claims extract containing patient medical record numbers and dates of birth. The partner must link repeat visits to the same patient but must never see the direct identifiers. The privacy officer wants a method that preserves linkage without exposing identifiers. Which method fits?",
+   "options": [
+    "Encrypt the extract and include the decryption password in the transmittal",
+    "Tokenize identifiers, keeping the mapping vault inside the hospital",
+    "Hash identifiers with SHA-256 and share the hashes plus a lookup rule",
+    "Replace record numbers with sequential values and attach the original list in an appendix"
+   ],
+   "answer": 1,
+   "explanation": "Tokenization replaces direct identifiers with surrogate values the partner can use for linkage while the re-identification mapping stays in the hospital's vault. Hashing record numbers with a known rule is reversible by enumerating a small number space, so it does not hide identity. Sending the password with the encrypted file gives the partner the key and defeats the protection. A numbered list with the originals attached discloses the identifiers outright.",
+   "takeaway": "Tokenization preserves linkage while the vault owner alone keeps the power to re-identify."
+  },
+  {
+   "set": "B",
+   "domain": "3.0",
+   "objective": "3.2",
+   "difficulty": "medium",
+   "stem": "A hospital's imaging vendor must send large DICOM studies to the radiology reading platform each night. Vendor staff currently share consumer cloud links with passwords that are mailed monthly, and the security team wants a managed, auditable path that encrypts files in transit and at rest without opening an inbound VPN into the clinical network. Which architectural control should the team require?",
+   "options": [
+    "A shared SFTP account on the radiology server with its password mailed to vendor staff each month",
+    "A managed file transfer service that authenticates both parties, encrypts data in transit and at rest, and logs every transfer",
+    "Password-protected ZIP files sent as email attachments to the reading platform",
+    "A persistent VPN tunnel from the vendor's office into the radiology VLAN, with a shared account"
+   ],
+   "answer": 1,
+   "explanation": "A managed file transfer service gives the two parties an authenticated, encrypted, and auditable exchange path without opening an inbound VPN into the clinical network. A shared SFTP account removes individual accountability, and a monthly-mailed password is still a shared credential. Password-protected ZIP attachments rely on weak, often shared passwords and leave files outside managed logging. A persistent vendor VPN with a shared account widens the attack surface and outlives the exchange need.",
+   "takeaway": "Use a managed, authenticated file-transfer path for third-party data exchange instead of shared links or inbound VPNs."
+  },
+  {
+   "set": "B",
+   "domain": "3.0",
+   "objective": "3.4",
+   "difficulty": "hard",
+   "stem": "A hospital's ransomware tabletop exercise revealed that the attacker used a compromised administrator account to delete backups on a backup server joined to the same domain. Leadership wants the next design to survive a repeat. Which control is most important?",
+   "options": [
+    "Replicate the backups to a second folder on the same backup server.",
+    "Require a longer password and multifactor authentication for the backup service account.",
+    "Encrypt the backups with the domain's shared key so only administrators can read them.",
+    "Keep immutable offline copies in a separate trust zone with restore access restricted and tested."
+   ],
+   "answer": 3,
+   "explanation": "Immutable, offline copies in a separate trust zone remove the domain credentials from the path that can delete backup data, and restricting and testing restore access proves the copies are usable. A longer password and multifactor authentication help but still leave the backup server reachable with a compromised admin account, while a second folder on the same server shares the same deletion path. Encrypting with a domain shared key does not stop a domain administrator from deleting or encrypting the backups.",
+   "takeaway": "Protect backups with immutability, isolation, and restricted restore access, not just stronger credentials."
+  },
+  {
+   "set": "B",
+   "domain": "3.0",
+   "objective": "3.4",
+   "difficulty": "medium",
+   "stem": "A regional bank has a warm site with replicated storage and a documented four-hour recovery time objective. The board wants evidence that failover works without taking the production payment system offline for a day. The disaster recovery coordinator must choose a test approach. Which approach gives that evidence with the least disruption?",
+   "options": [
+    "Ask the vendor for a certificate of insurance",
+    "Restore tapes into the production data center and shut down production for the day",
+    "Run a parallel test in the recovery environment using replicated data while production stays live",
+    "Collect attendance at a tabletop plan review with the recovery coordinator"
+   ],
+   "answer": 2,
+   "explanation": "A parallel test exercises the recovery environment and replicated data while production keeps running, giving evidence the four-hour objective is achievable without a day-long outage. Restoring into production and shutting it down is a disruptive full failover, not what the board asked for. A tabletop plan review shows familiarity with the plan but not that the site can restore the system. A certificate of insurance says nothing about technical recoverability.",
+   "takeaway": "Parallel testing proves recovery capability while production stays up."
+  },
+  {
+   "set": "B",
+   "domain": "3.0",
+   "objective": "3.2",
+   "difficulty": "medium",
+   "stem": "A regional bank is deploying a customer-facing web application that accepts online transfers. Security requires inspection of HTTP request bodies and headers for SQL injection and cross-site scripting, with TLS terminated at the edge so the appliance can read the decrypted traffic. Which firewall type best meets these requirements?",
+   "options": [
+    "Web application firewall performing Layer 7 inspection",
+    "Packet-filtering firewall matching IP addresses and ports",
+    "Stateful firewall tracking TCP connection state",
+    "Layer 4 load balancer distributing sessions across servers"
+   ],
+   "answer": 0,
+   "explanation": "A web application firewall operates at Layer 7, terminates TLS at the edge, and inspects HTTP requests for payloads such as SQL injection and cross-site scripting, which is exactly what the bank requires. A packet-filtering firewall only evaluates headers at Layers 3 and 4 and cannot see HTTP content. A stateful firewall tracks connection state but does not parse application payloads. A load balancer distributes traffic and may offload TLS, but it does not provide signature or rule-based inspection of HTTP requests.",
+   "takeaway": "When inspection must reach into HTTP content after TLS termination, choose a Layer 7 web application firewall rather than a packet filter, stateful filter, or load balancer."
+  },
+  {
+   "set": "B",
+   "domain": "3.0",
+   "objective": "3.1",
+   "difficulty": "medium",
+   "stem": "A regional insurer keeps claims records in a public cloud in one country and a smaller analytics deployment in another vendor's cloud in a different country. The privacy regulator asks which controls apply before claims data is copied into the analytics tenant. The security architect must advise on the primary architectural concern raised by the planned multicloud copy. Which consideration should drive the decision?",
+   "options": [
+    "Which provider has the lower storage egress billing rate",
+    "The number of availability zones each region offers",
+    "Whether both providers support the same hypervisor version",
+    "Data sovereignty and regulatory residency requirements in each cloud region"
+   ],
+   "answer": 3,
+   "explanation": "Copying claims into a second provider's region creates a second jurisdiction, so the architect must confirm data sovereignty and residency obligations for the analytics tenant before the copy exists. Matching hypervisor versions is a compatibility question and is not the privacy concern the regulator raised. Availability zone count affects resilience, not whether the copy is lawful. Egress pricing is a cost comparison and does not determine the regulatory position.",
+   "takeaway": "Copying data to a second cloud creates a second jurisdiction, so residency rules come before convenience."
+  }
+ ]
 }

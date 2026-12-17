@@ -1,1 +1,0 @@
-{"verdict":"RESOLVED","issue":"The flagged dangling meta-sentence is not present in the current explanation. The explanation ends with a stem-anchored statement about reachability of the vulnerable configuration parser, which is relevant to the question and consistent with the keyed answer.","fix":"No further change needed."}

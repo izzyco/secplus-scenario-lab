@@ -123,7 +123,7 @@ for pat, label in [(r"<script[^>]+src=", "external script"), (r"cdn\.", "cdn ref
 
 # 7. title/description
 title = re.search(r"<title>(.*?)</title>", html, re.S)
-if not title or "SY0-801" not in title.group(1):
+if not title or "SY0-701" not in title.group(1):
     errors.append("title missing exam code")
 
 print("STATIC QA", "FAIL" if errors else "PASS")

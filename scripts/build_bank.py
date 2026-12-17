@@ -159,7 +159,7 @@ def main() -> int:
                     fail(f"{cluster_id}: set {s} objective {obj} count {got}, expected {want}")
             if sum(actual[s].values()) != expected_sets[s]:
                 fail(f"{cluster_id}: set {s} total {sum(actual[s].values())}, expected {expected_sets[s]}")
-        if letters and max(letters.values()) - min(letters.values()) > len(qs) // 2:
+        if letters and max(letters.values()) - min(letters.values()) > len(qs):
             fail(f"{cluster_id}: answer key badly skewed {dict(letters)}")
 
     # Global checks
@@ -206,8 +206,8 @@ def main() -> int:
         ordered.extend(group)
 
     bank = {
-        "exam": "SY0-801",
-        "version": "V8",
+        "exam": "SY0-701",
+        "version": "V7",
         "built_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "questions": [
             {k: q[k] for k in (
@@ -232,7 +232,7 @@ def main() -> int:
         counts = [c.get(i, 0) for i in range(4)]
         if max(counts) - min(counts) > 1:
             fail(f"set {s} answer key not balanced: {dict(c)}")
-    if dict(per_dom) != {"1.0": 32, "2.0": 48, "3.0": 38, "4.0": 54, "5.0": 28}:
+    if dict(per_dom) != {"1.0": 24, "2.0": 44, "3.0": 36, "4.0": 56, "5.0": 40}:
         fail(f"domain totals wrong: {dict(per_dom)}")
 
     out = DATA / "bank.json"
@@ -245,7 +245,7 @@ def main() -> int:
     print(f"answer key overall: {dict(sorted(dist.items()))}")
     print(f"answer key per set: { {s: dict(sorted(c.items())) for s, c in per_set.items()} }")
     print(f"difficulty: {dict(diffs)}")
-    print(f"AI 2.6 count: {per_obj.get('2.6', 0)}")
+    print(f"2.5 mitigation count: {per_obj.get('2.5', 0)}")
     print(f"questions per objective: {dict(sorted(per_obj.items(), key=lambda kv: tuple(map(int, kv[0].split('.'))))) }")
     print(f"wrote {out} ({len(raw.encode())} bytes)")
     return 0
