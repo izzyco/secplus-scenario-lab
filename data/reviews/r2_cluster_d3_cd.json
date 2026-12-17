@@ -1,0 +1,14 @@
+[
+ {
+  "n": 4,
+  "verdict": "RESOLVED",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 12,
+  "verdict": "STILL_BROKEN",
+  "issue": "Objective mapping never changed: item is still domain 3.0 / objective 3.2 while its keyed concept (just-in-time access, third-party account type, MFA) is enumerated in 4.5, and the stem was not reframed around a 3.2 concept either.",
+  "fix": "Recode to domain 4.0 / objective 4.5 (and rebalance Set D 3.0/4.0 counts back to 10/13 per the authoring brief), or rewrite the stem around a 3.2 concept (ZTNA/least-privilege vendor remote access to the radiology server) so the objective label matches the tested content."
+ }
+]

@@ -1,7 +1,7 @@
 {
  "exam": "SY0-801",
  "version": "V8",
- "built_at": "2026-12-17T04:29:23+00:00",
+ "built_at": "2026-12-17T05:05:16+00:00",
  "questions": [
   {
    "qid": "c231dc9541",
@@ -1445,7 +1445,7 @@
     "Whether the vulnerable code path is reachable in this environment, because likelihood and local impact set priority once the base severity is known"
    ],
    "answer": 3,
-   "explanation": "Prioritization combines the severity of a flaw with the likelihood it will be exploited in this environment, and reachability of the affected code path is exactly that environmental factor. The base score describes intrinsic severity, so treating 8.1 as automatically dominant misreads how CVSS is meant to be used. CVE identifiers are catalogue references rather than severity rankings, and a scanner cannot confirm applicability when it cannot see the configuration, so its label is not a reliable basis for priority. The practical next step for this engineer is separate from the priority question and belongs to vulnerability management.",
+   "explanation": "Prioritization combines the severity of a flaw with the likelihood it will be exploited in this environment, and reachability of the affected code path is exactly that environmental factor. The base score describes intrinsic severity, so treating 8.1 as automatically dominant misreads how CVSS is meant to be used. CVE identifiers are catalogue references rather than severity rankings, and a scanner cannot confirm applicability when it cannot see the configuration, so its label is not a reliable basis for priority. Whether the vulnerable configuration parser is actually reachable in this environment determines whether the published severity matters here.",
    "takeaway": "Score sets severity; environment sets likelihood, and priority needs both."
   },
   {
@@ -2656,21 +2656,21 @@
    "takeaway": "A standard states mandatory requirements, a procedure states how to execute them, and a guideline is advisory."
   },
   {
-   "qid": "ac26940eae",
+   "qid": "cdcae7423b",
    "set": "D",
    "domain": "3.0",
    "objective": "3.2",
    "difficulty": "medium",
-   "stem": "A hospital's managed service provider asks for a standing VPN account so its technicians can repair a radiology server when called. Past audits found the shared account still in use months after a contract ended. The chief information security officer allows vendor access but wants it tightly limited. Which replacement gives the provider the access it needs while limiting what it can reach?",
+   "stem": "A hospital's imaging vendor must send large DICOM studies to the radiology reading platform each night. Vendor staff currently share consumer cloud links with passwords that are mailed monthly, and the security team wants a managed, auditable path that encrypts files in transit and at rest without opening an inbound VPN into the clinical network. Which architectural control should the team require?",
    "options": [
-    "A shared service account with a ninety-day password rotation",
-    "Just-in-time access with MFA, time limits, approvals, and recorded sessions",
-    "A persistent VPN tunnel restricted to the vendor's office IP range",
-    "Direct RDP behind a captive portal open to all staff"
+    "A shared SFTP account on the radiology server with its password mailed to vendor staff each month",
+    "A managed file transfer service that authenticates both parties, encrypts data in transit and at rest, and logs every transfer",
+    "Password-protected ZIP files sent as email attachments to the reading platform",
+    "A persistent VPN tunnel from the vendor's office into the radiology VLAN, with a shared account"
    ],
    "answer": 1,
-   "explanation": "Vendor access should be per technician, tied to a ticket, approved for a window, and recorded, which just-in-time access with MFA and session recording provides while retiring the standing account. A shared account keeps the audit gap, and rotation does not stop misuse. A persistent tunnel locked to a source range is still standing access that outlives the contract. Exposed RDP behind a portal widens the attack surface and does not tie access to a ticket.",
-   "takeaway": "Vendor access should expire with the ticket, not with the contract."
+   "explanation": "A managed file transfer service gives the two parties an authenticated, encrypted, and auditable exchange path without opening an inbound VPN into the clinical network. A shared SFTP account removes individual accountability, and a monthly-mailed password is still a shared credential. Password-protected ZIP attachments rely on weak, often shared passwords and leave files outside managed logging. A persistent vendor VPN with a shared account widens the attack surface and outlives the exchange need.",
+   "takeaway": "Use a managed, authenticated file-transfer path for third-party data exchange instead of shared links or inbound VPNs."
   },
   {
    "qid": "1bfb3c2880",
