@@ -249,6 +249,10 @@ nav.bottom .btn{width:auto;flex:1 1 0}
   border-radius:10px;padding:11px 13px;font-size:14px;color:var(--ink-soft)
 }
 .miss b{display:block;color:var(--ink);font-size:13px;font-family:"Geist Mono",monospace;margin-bottom:5px;color:var(--peach-text)}
+.clean{
+  background:var(--good-bg);border:1px solid rgba(79,179,154,.35);border-left:3px solid var(--sage);
+  border-radius:10px;padding:11px 13px;font-size:14px;color:var(--sage-text)
+}
 
 /* ---------- misc ---------- */
 .disclaimer{
@@ -738,8 +742,7 @@ function finish(){
   const wrong = wrongIds;
   if (!wrong.length && !skipped){
     const el = document.createElement("div");
-    el.className = "miss";
-    el.style.borderLeftColor = "#4FB39A";
+    el.className = "clean";
     el.textContent = "No misses in this session. Increase the length or switch sets for a harder run.";
     miss.appendChild(el);
   }
