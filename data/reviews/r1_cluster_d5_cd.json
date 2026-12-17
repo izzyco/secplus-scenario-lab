@@ -1,0 +1,86 @@
+[
+ {
+  "n": 1,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 2,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 3,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 4,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 5,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 6,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 7,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 8,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 9,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 10,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 11,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 12,
+  "verdict": "FLAWED",
+  "issue": "Stem says 'pursue SOC 2 Type II certification'; SOC 2 is an attestation report, not a certification (no certificate is issued), which also blurs the stem's own gap-analysis vs. attestation distinction.",
+  "fix": "Change 'plans to pursue SOC 2 Type II certification within a year' to 'plans to obtain a SOC 2 Type II attestation report within a year'; keep the rest of the item unchanged."
+ },
+ {
+  "n": 13,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 14,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ }
+]

@@ -1,0 +1,98 @@
+[
+ {
+  "n": 1,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 2,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 3,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 4,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 5,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 6,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 7,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 8,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 9,
+  "verdict": "AMBIGUOUS",
+  "issue": "Stem explicitly says management rejected the gate lock and approved patrols/signage 'instead', while the fence is stated to be cuttable — that is the textbook compensating-control pattern, so the compensating option is defensible alongside the keyed deterrent answer.",
+  "fix": "Pick one: either key compensating (patrols substituted for the gate lock that could not be implemented) or rewrite the scenario so no control gap exists (solid fence and locked gate already in place; patrols/signage added only to discourage) and drop the compensating rationale so it cannot be read as a substitute control."
+ },
+ {
+  "n": 10,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 11,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 12,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 13,
+  "verdict": "FLAWED",
+  "issue": "Explanation states a comparison hash 'proves integrity but reveals the content' — a hash reveals nothing (it also contradicts the hash/integrity point made elsewhere in the same set), and the keyed option's phrase 'server certificates' is the wrong label for the cert the sender presents.",
+  "fix": "Reword to 'a comparison hash proves integrity but leaves the studies unencrypted in transit and proves nothing about who sent them,' and call it a CA-issued client certificate (or just 'certificates') that the receiving cloud validates."
+ },
+ {
+  "n": 14,
+  "verdict": "FLAWED",
+  "issue": "Explanation overclaims that the digest means 'the received bytes match what the supplier's system produced' — it only shows the bytes match the published digest — which contradicts the same explanation's 'no authenticity' point; the stem also says 'a separate email' while the explanation reasons about 'a separate channel'.",
+  "fix": "Change the first clause to 'the received bytes match the published digest,' and either state that the digest came through a separate trusted channel or remove the separate-channel argument from the explanation."
+ },
+ {
+  "n": 15,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 16,
+  "verdict": "OK",
+  "issue": "",
+  "fix": ""
+ }
+]

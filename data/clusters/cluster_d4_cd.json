@@ -1,0 +1,437 @@
+{
+  "cluster": "d4_cd",
+  "questions": [
+    {
+      "set": "C",
+      "domain": "4.0",
+      "objective": "4.1",
+      "difficulty": "medium",
+      "stem": "A mid-sized online outdoor-gear retailer sees SQL injection attempts against its checkout API spike before a holiday sale. The application team cannot patch the legacy PHP code for three weeks, and blocking all traffic would halt revenue. The security lead wants a control that inspects HTTP requests and blocks malicious payloads at the edge. Which solution should be deployed?",
+      "options": [
+        "Deploy a web application firewall in front of the checkout service and tune it to block known injection patterns",
+        "Place a network intrusion detection sensor on the DMZ segment to alert on suspicious packets",
+        "Enable a data loss prevention policy on the database server to block outbound customer records",
+        "Require network access control posture checks before shoppers reach the checkout service"
+      ],
+      "answer": 0,
+      "explanation": "A web application firewall inspects HTTP requests at layer 7 and can block injection payloads at the edge while the legacy code awaits a patch, so revenue traffic keeps flowing. A network intrusion detection sensor only generates alerts and cannot block the requests, and a data loss prevention policy watches data leaving the database rather than inbound attacks. Network access control checks device posture for admission and does nothing to filter application payloads.",
+      "takeaway": "Use an application-layer control such as a web application firewall when code cannot be patched and traffic must continue."
+    },
+    {
+      "set": "C",
+      "domain": "4.0",
+      "objective": "4.1",
+      "difficulty": "medium",
+      "stem": "Members of a regional credit union still receive spoofed messages showing the credit union's exact domain in the From header. The messages use look-alike envelope senders that pass the published SPF record, and outbound mail is signed with DKIM. The email administrator wants receiving providers to reject these unaligned messages. Which configuration change should be made?",
+      "options": [
+        "Add a BIMI record so receiving providers display the credit union logo on authentic mail",
+        "Add more IP addresses to the SPF record for the new third-party marketing platform",
+        "Request a new DKIM key and rotate it every thirty days on the mail gateway",
+        "Publish a DMARC policy that instructs receivers to reject messages failing alignment"
+      ],
+      "answer": 3,
+      "explanation": "A DMARC policy with a reject instruction makes receiving providers reject mail that fails alignment between the visible From header and authenticated SPF or DKIM identifiers, which is exactly the gap that lets spoofed messages reach members. A BIMI record only affects branding indicators for authenticated senders, adding IPs to SPF expands authorized senders rather than stopping unaligned From spoofing, and rotating DKIM keys does not instruct receivers to reject unaligned mail.",
+      "takeaway": "DMARC alignment enforcement stops visible From spoofing that SPF and DKIM alone cannot prevent."
+    },
+    {
+      "set": "C",
+      "domain": "4.0",
+      "objective": "4.2",
+      "difficulty": "easy",
+      "stem": "A hospital is retiring forty radiology workstations that stored cached patient images on locally encrypted drives. The devices will be resold through a certified asset-recovery broker, and the imaging data is classified as sensitive. The asset manager asks what must be completed before the workstations leave the hospital's control. What should be done?",
+      "options": [
+        "Remove the drives only after clearing the CMOS password and deleting the local user profiles",
+        "Sanitize or cryptographically erase the storage media and record the disposal in the asset register",
+        "Revoke the department's network certificates and change the shared radiology login password",
+        "Reassign the workstations to a spare inventory pool and update the name-plate labels"
+      ],
+      "answer": 1,
+      "explanation": "Disposal and decommissioning require sanitizing or cryptographically erasing the storage media and recording the action in the asset register so sensitive patient images cannot be recovered by the resale broker. Deleting user profiles and clearing firmware passwords leaves the encrypted data recoverable, while revoking certificates and changing a shared password does not remove stored images. Reassigning the workstations to a spare pool only delays retirement and leaves the disposal obligation unresolved.",
+      "takeaway": "Decommissioning is not complete until storage is sanitized and the disposal is documented."
+    },
+    {
+      "set": "C",
+      "domain": "4.0",
+      "objective": "4.3",
+      "difficulty": "medium",
+      "stem": "A health insurance analytics startup runs workloads in three cloud accounts. Developers create storage buckets weekly, and last month an engineer accidentally made a bucket containing member claims data publicly readable. Leadership wants continuous detection of misconfigured storage, overly broad IAM roles, and exposed security groups across all accounts. Which capability should the cloud security team implement?",
+      "options": [
+        "A scheduled credentialed vulnerability scan of each account's virtual machines",
+        "An agent-based endpoint detection tool deployed to every developer workstation",
+        "A cloud security posture management tool that continuously scans configurations against baselines",
+        "A data loss prevention policy installed on the corporate file shares"
+      ],
+      "answer": 2,
+      "explanation": "A cloud security posture management tool continuously evaluates cloud configurations against security baselines and can flag public buckets, overbroad IAM roles, and exposed security groups across accounts. Credentialed virtual machine scanning looks for host vulnerabilities rather than cloud configuration drift, and endpoint detection agents on developer workstations do not inspect cloud control-plane settings. A data loss prevention policy on corporate file shares neither sees cloud storage configurations nor IAM permissions.",
+      "takeaway": "Use cloud security posture management for continuous configuration and permissions drift across cloud accounts."
+    },
+    {
+      "set": "C",
+      "domain": "4.0",
+      "objective": "4.3",
+      "difficulty": "hard",
+      "stem": "An industrial manufacturer's vulnerability scan returns 312 findings. One is a 9.8-severity flaw in an internet-facing VPN appliance with a working exploit in the wild; another is a 7.5 finding on an isolated test bench not connected to production. The vulnerability manager must choose what to remediate first. Which action is most appropriate?",
+      "options": [
+        "Prioritize the internet-facing VPN flaw by combining severity, exploitability, exposure, and asset criticality",
+        "Patch the isolated test bench finding first because all findings must be handled by score order",
+        "Ignore both findings until the next annual penetration test confirms exploitability",
+        "Remediate the newest CVE first regardless of where the affected asset sits in the network"
+      ],
+      "answer": 0,
+      "explanation": "Prioritization should combine severity with exploitability, internet exposure, and business criticality, which puts the exploitable internet-facing VPN flaw ahead of an isolated test system. Patching only by raw score order ignores exposure and exploit availability, waiting for an annual penetration test leaves a known exploited exposure open, and choosing the newest CVE ignores where the asset sits and whether the flaw is being exploited.",
+      "takeaway": "Vulnerability priority reflects exploitability and exposure, not severity score alone."
+    },
+    {
+      "set": "C",
+      "domain": "4.0",
+      "objective": "4.4",
+      "difficulty": "medium",
+      "stem": "A logistics company's security team sees a warehouse server sending about 4 GB nightly to an unfamiliar external address at 2 a.m. Host logs on the server are minimal, and the firewall logs only denied connections. The analyst needs metadata about allowed flows, conversation volumes, and source-destination pairs without storing full packet payloads. Which data source should be enabled?",
+      "options": [
+        "Centralized syslog collection from the server's operating system",
+        "Simple Network Management Protocol polling of router interface counters",
+        "NetFlow or IPFIX export from the firewalls and distribution switches",
+        "Full packet capture on the core switch with ninety-day retention"
+      ],
+      "answer": 2,
+      "explanation": "NetFlow or IPFIX exports record flow metadata such as source and destination pairs, conversation volumes, and timestamps without capturing payloads, which matches the analyst's need to spot abnormal outbound transfers. Syslog from the server is minimal and does not provide network conversation records, SNMP interface counters give only aggregate traffic totals rather than per-conversation detail, and full packet capture would store payloads and consume far more storage than required.",
+      "takeaway": "Flow telemetry such as NetFlow or IPFIX answers who talked to whom and how much without storing payloads."
+    },
+    {
+      "set": "C",
+      "domain": "4.0",
+      "objective": "4.4",
+      "difficulty": "medium",
+      "stem": "A managed service provider's security operations center receives about 290 identical failed-login alerts each day from a backup service account that legitimately retries every five minutes. The noise hides real detections, and analysts have begun closing alerts without review. The SOC lead wants to reduce fatigue without losing visibility into genuine credential attacks. What should be done first?",
+      "options": [
+        "Disable the failed-login rule for the service account and delete its historic logs",
+        "Baseline the account's normal behavior and tune the rule to alert on deviations such as new sources or success after failures",
+        "Turn off logging on the backup application to stop the duplicate events at the source",
+        "Raise every remaining alert severity to critical so analysts respond faster"
+      ],
+      "answer": 1,
+      "explanation": "Alert tuning should start by baselining the backup account's normal retry pattern and narrowing the rule to deviations such as new source addresses or a success following repeated failures, which reduces noise without losing attack coverage. Disabling the rule and deleting history removes detection and investigation data, turning off application logging blinds the SOC to all events, and escalating every alert to critical does not reduce the volume of duplicate notifications.",
+      "takeaway": "Tune noisy detections against a documented baseline instead of deleting visibility."
+    },
+    {
+      "set": "C",
+      "domain": "4.0",
+      "objective": "4.5",
+      "difficulty": "hard",
+      "stem": "After a late-night MFA fatigue campaign against privileged administrators at a regional bank, one administrator approved a push notification out of frustration and the attacker used the session to reach an internal dashboard. The CISO wants to stop this pattern without removing multi-factor protection. Which control should be prioritized?",
+      "options": [
+        "Switch administrators to phishing-resistant FIDO2 security keys or passkeys",
+        "Require administrators to change their passwords every thirty days",
+        "Move administrators to SMS one-time codes sent to their primary phones",
+        "Add a longer lockout window for failed password attempts on the VPN"
+      ],
+      "answer": 0,
+      "explanation": "Phishing-resistant FIDO2 security keys or passkeys bind authentication to the legitimate origin and do not rely on a push prompt that a tired administrator can approve, which directly counters MFA fatigue. Password rotation does not affect approved push sessions, SMS one-time codes remain phishable and prone to SIM swapping, and a longer VPN lockout only slows password guessing rather than stopping push bombing.",
+      "takeaway": "MFA fatigue is defeated by phishing-resistant factors such as FIDO2 keys or passkeys."
+    },
+    {
+      "set": "C",
+      "domain": "4.0",
+      "objective": "4.5",
+      "difficulty": "medium",
+      "stem": "A state university's internal audit finds that a finance department employee who transferred to the registrar's office eighteen months ago still retains approval rights in the accounts-payable system. Similar stale entitlements appear on twelve other accounts. The identity team needs a repeatable control that catches this drift. Which practice should be established?",
+      "options": [
+        "Monthly password rotations for all finance and registrar system users",
+        "A one-time cleanup script run by the identity team at year-end",
+        "Single sign-on for the accounts-payable and registrar applications",
+        "Recurring access certifications tied to role changes, with entitlements revoked during deprovisioning"
+      ],
+      "answer": 3,
+      "explanation": "Recurring access certifications tied to role changes, with entitlements removed during deprovisioning, provide a repeatable detective and corrective control that catches privilege creep. Monthly password rotations do not remove excessive entitlements, a one-time year-end cleanup will not prevent future drift, and single sign-on centralizes authentication without fixing authorization assignments.",
+      "takeaway": "Access reviews must recur and be coupled to deprovisioning to stop privilege creep."
+    },
+    {
+      "set": "C",
+      "domain": "4.0",
+      "objective": "4.6",
+      "difficulty": "hard",
+      "stem": "A property insurer is piloting an agentic AI assistant that triages phishing reports, opens tickets, and drafts vendor emails. During testing the assistant closed a legitimate security ticket on its own and emailed an external vendor without approval. The team wants to keep the automation but prevent unsupervised external actions. What should they implement?",
+      "options": [
+        "Remove all controls so the assistant can learn faster from production actions",
+        "Grant the assistant a standing administrator account so it can resolve tickets end to end",
+        "Add approval guardrails for high-impact actions and scope the assistant to least-privilege tools",
+        "Log the assistant's actions after the fact and rely on yearly reviews"
+      ],
+      "answer": 2,
+      "explanation": "Guardrails that require human approval for high-impact actions and tool scopes limited to least privilege keep the assistant useful while preventing it from closing tickets or emailing vendors unsupervised. Removing controls or granting standing administrator rights expands the blast radius of a mistake, and logging after the fact only records damage rather than preventing it.",
+      "takeaway": "Automation and AI agents need scoped permissions and approval gates for consequential actions."
+    },
+    {
+      "set": "C",
+      "domain": "4.0",
+      "objective": "4.7",
+      "difficulty": "medium",
+      "stem": "An investment firm's incident response team images a compromised loan-origination laptop and plans to ship the drive to an external forensics laboratory. The legal team will challenge the evidence in a regulatory hearing. Before the drive leaves the firm's possession, what must the technician document and perform?",
+      "options": [
+        "Reformat the drive after copying the user files to a network share for easier transport",
+        "Record the device identifiers, hash the forensic image, seal it in tamper-evident packaging, and log every transfer in a custody form",
+        "Boot the laptop to a clean operating system and run a malware scan to confirm the infection",
+        "Take photographs of the screen and hand the original drive to the laboratory without any paperwork"
+      ],
+      "answer": 1,
+      "explanation": "Chain of custody requires recording device identifiers, hashing the forensic image, sealing the media in tamper-evident packaging, and logging every transfer so the legal team can show the evidence was not altered. Reformatting the drive after copying files destroys the original evidence, booting the laptop or running a malware scan modifies the system state before forensic imaging, and handing over the original drive without documentation breaks the custody record.",
+      "takeaway": "Unbroken chain of custody combines hashing, tamper-evident sealing, and a documented transfer log."
+    },
+    {
+      "set": "C",
+      "domain": "4.0",
+      "objective": "4.7",
+      "difficulty": "medium",
+      "stem": "A city government's IT team detects ransomware encrypting files on a finance server, and the encryption process is already reaching a mapped department share. Backups are offline and verified intact. The incident commander needs to prevent further spread while preserving evidence. What should be done next?",
+      "options": [
+        "Restore the finance server from backup immediately while leaving it on the network",
+        "Wipe the infected server's disk and rebuild it before alerting management",
+        "Wait for the attacker's ransom demand and then notify law enforcement first",
+        "Isolate the affected server and segment it from the network, preserving volatile evidence for investigation"
+      ],
+      "answer": 3,
+      "explanation": "Isolating the affected server and segmenting it from the network contains the ransomware and preserves volatile evidence for investigation, which is the immediate containment priority. Restoring from backup while the server remains connected can reintroduce the infection, wiping the disk destroys forensic evidence and may not remove the actor's access, and waiting for a ransom demand delays containment and endangers the rest of the network.",
+      "takeaway": "Containment comes before eradication: isolate infected hosts and preserve evidence first."
+    },
+    {
+      "set": "C",
+      "domain": "4.0",
+      "objective": "4.8",
+      "difficulty": "easy",
+      "stem": "A mortgage company's help-desk laptop is suspected of running fileless malware that stole customer documents. The laptop is still powered on, and the incident responder is told to preserve volatile evidence before touching the disk. What should the responder capture first?",
+      "options": [
+        "Capture a memory dump of the running system before shutting it down",
+        "Remove the hard drive and connect it to a forensic workstation for imaging",
+        "Run a full antivirus scan to identify the malware before collecting anything",
+        "Power off the laptop and photograph the screen to preserve the desktop state"
+      ],
+      "answer": 0,
+      "explanation": "Capturing a memory dump first preserves volatile artifacts such as running processes, network connections, and fileless malware traces that disappear when the system loses power. Removing the drive skips volatile memory, running an antivirus scan changes memory and disk state and may tip off the attacker, and powering off the laptop discards the very evidence the responder was told to preserve.",
+      "takeaway": "Collect volatile evidence such as memory before shutdown, then move to disk imaging."
+    },
+    {
+      "set": "C",
+      "domain": "4.0",
+      "objective": "4.8",
+      "difficulty": "hard",
+      "stem": "During a card-skimming investigation at a big-box retailer, legal counsel needs to demonstrate that firewall and point-of-sale logs were not altered after collection. The security team has already exported the relevant log files. What should be done to support the integrity of that evidence?",
+      "options": [
+        "Compress the exported logs and delete the original files from each appliance",
+        "Enable verbose logging on the point-of-sale terminals to create more records",
+        "Rely on the standard fourteen-day log rotation to age out older entries",
+        "Hash the exported logs at acquisition and store them in a write-once repository with an access audit trail"
+      ],
+      "answer": 3,
+      "explanation": "Hashing the exported logs at acquisition and storing them in a write-once repository with an access audit trail creates verifiable integrity and an unaltered record for legal review. Deleting original files after compression undermines provenance, enabling verbose logging does not authenticate existing evidence, and relying on log rotation allows older entries to be overwritten rather than preserved.",
+      "takeaway": "Preserve log integrity with hashes and write-once storage taken at acquisition."
+    },
+    {
+      "set": "D",
+      "domain": "4.0",
+      "objective": "4.1",
+      "difficulty": "medium",
+      "stem": "An energy utility's security review of its Linux-based substation servers finds that operators routinely log in as root and that a compromised web service could read unrelated configuration files. Auditors require mandatory access control that confines each service to only the resources it needs. Which control should the team implement?",
+      "options": [
+        "Switch operators from root to a shared sudo group and enforce quarterly banner changes",
+        "Enable SELinux in enforcing mode with confined policies for each service",
+        "Deploy a host intrusion detection system to alert on unusual file access",
+        "Set configuration files to mode 600 and disable remote logging"
+      ],
+      "answer": 1,
+      "explanation": "SELinux enforcing mode applies mandatory access control that confines each service to its permitted resources even if the process is compromised, which is what the auditors requested. Moving operators to sudo and changing banners does not confine a compromised service, a host intrusion detection system only observes and alerts, and file mode 600 permissions are discretionary controls that do not prevent a compromised web process from reading files it can already access.",
+      "takeaway": "Mandatory access control such as SELinux limits a compromised service even when file permissions are correct."
+    },
+    {
+      "set": "D",
+      "domain": "4.0",
+      "objective": "4.1",
+      "difficulty": "medium",
+      "stem": "Security analysts at a regional manufacturer confirm a workstation is compromised and see the intruder probing file shares for payment-related documents. The team wants an early warning if the attacker uses stolen service credentials to move laterally. Which deception control should be deployed?",
+      "options": [
+        "Deploy a network intrusion prevention system on the server VLAN",
+        "Enable endpoint detection and response on every workstation and server",
+        "Plant a honeytoken service account with decoy credentials that alerts when used",
+        "Configure the firewall to deny all SMB traffic between internal subnets"
+      ],
+      "answer": 2,
+      "explanation": "A honeytoken service account with decoy credentials is a deception tripwire that alerts the team when an intruder uses stolen credentials to move laterally. A network intrusion prevention system or endpoint detection and response platform may detect malicious activity but does not plant a decoy that reveals credential misuse, and denying all internal SMB traffic would disrupt business file sharing without providing an early warning specific to the stolen credentials.",
+      "takeaway": "Honeytokens and canary accounts generate high-signal alerts when stolen credentials are used."
+    },
+    {
+      "set": "D",
+      "domain": "4.0",
+      "objective": "4.2",
+      "difficulty": "medium",
+      "stem": "A university's network team discovers an unregistered wireless printer plugged into a research lab port, and the device had been on the network for two weeks before anyone noticed. The campus inventory has no record of the printer's owner or purchase. Which improvement addresses the asset management gap most directly?",
+      "options": [
+        "Publish a procurement policy requiring future printer purchases to follow a standard quote",
+        "Enable monthly vulnerability scans of the research lab subnet",
+        "Require device registration and 802.1X network admission with asset tracking before devices connect",
+        "Add the printer to the decommissioning checklist and schedule its disposal"
+      ],
+      "answer": 2,
+      "explanation": "Requiring device registration, 802.1X admission, and asset tracking enforces onboarding so an unknown printer cannot sit on the network unnoticed and closes the monitoring and accounting gap. A procurement policy for future purchases is administrative only, vulnerability scans do not register devices or identify ownership, and a decommissioning checklist is for retirement, not detection of rogue assets.",
+      "takeaway": "Asset tracking works only when unregistered devices are blocked from network admission."
+    },
+    {
+      "set": "D",
+      "domain": "4.0",
+      "objective": "4.3",
+      "difficulty": "hard",
+      "stem": "A government contractor's vulnerability management team keeps missing database servers because DHCP leases change addresses, so scans hit stale IPs and produce false 'host down' results. The team wants reliable identification of every active database host across two data centers. What should be implemented first?",
+      "options": [
+        "Increase the scan frequency on the same IP ranges and suppress host-down alerts",
+        "Integrate IP address management with the scanner and reconcile scan targets against the current asset inventory",
+        "Replace authenticated scans with quarterly external penetration tests",
+        "Deploy a cloud security posture management tool for the on-premises data centers"
+      ],
+      "answer": 1,
+      "explanation": "Integrating IP address management with the scanner lets the team reconcile targets against current leases and asset inventory, so scans reach each database host at its present address. Increasing scan frequency on stale ranges still misses moved hosts, quarterly penetration tests are point-in-time and not continuous asset identification, and CSPM addresses cloud configuration rather than on-premises address tracking.",
+      "takeaway": "Keep vulnerability scan targets synchronized with IP address management and asset inventory."
+    },
+    {
+      "set": "D",
+      "domain": "4.0",
+      "objective": "4.3",
+      "difficulty": "medium",
+      "stem": "A payroll software vendor receives an encrypted report from an independent researcher describing an access-control flaw that exposes tenant invoices. The researcher asks for a bounty and promises to publish details in thirty days. The vendor's policy follows coordinated disclosure. What is the most appropriate next step?",
+      "options": [
+        "Ignore the report until the researcher publishes proof publicly",
+        "Threaten legal action to force the researcher to delete the report and stay silent",
+        "Publish the researcher's report verbatim on the vendor's website to show transparency",
+        "Validate the finding, assign remediation ownership, and coordinate a timeline that fits the disclosure window"
+      ],
+      "answer": 3,
+      "explanation": "Coordinated disclosure calls for validating the flaw, assigning an owner, remediating it, and agreeing on a disclosure timeline that fits the reported window. Ignoring the report or threatening legal action damages the relationship and may push the researcher to publish early, while posting the report verbatim exposes customers before a fix exists.",
+      "takeaway": "Responsible disclosure is a process: validate, remediate, and agree on publication timing."
+    },
+    {
+      "set": "D",
+      "domain": "4.0",
+      "objective": "4.4",
+      "difficulty": "easy",
+      "stem": "A twelve-store hardware chain keeps router and point-of-sale server logs only on local disks. After a break-in suspect's routing records were overwritten within five days, the owner wants ninety-day retention and centralized alerting for failed administrator logins. Which solution should be deployed?",
+      "options": [
+        "Increase the local log file size limit on each store router",
+        "Enable SNMP polling from a central network management station",
+        "Deploy a centralized syslog server or SIEM that collects, retains, and alerts on the device logs",
+        "Install a NetFlow collector to store flow metadata from the store firewalls"
+      ],
+      "answer": 2,
+      "explanation": "A centralized syslog server or SIEM collects logs from routers and point-of-sale servers, provides the ninety-day retention the owner wants, and generates alerts for failed administrator logins. Enlarging local log files still leaves logs distributed and vulnerable to local overwrite, SNMP polling reports device health rather than log events, and NetFlow stores flow metadata instead of authentication records.",
+      "takeaway": "Centralize log collection when retention, tamper resistance, and alerting matter."
+    },
+    {
+      "set": "D",
+      "domain": "4.0",
+      "objective": "4.5",
+      "difficulty": "easy",
+      "stem": "A media company's employees juggle separate passwords for forty SaaS applications, and the security team wants workforce single sign-on through its existing identity provider without giving each application a copy of user credentials. Which approach should the team implement?",
+      "options": [
+        "Configure SAML federation between the identity provider and each application",
+        "Configure each application to bind directly to the corporate LDAP directory with a shared service account",
+        "Use OAuth 2.0 as an authentication standard for all workforce sign-ins",
+        "Replace single sign-on with a RADIUS server that authenticates users for each application"
+      ],
+      "answer": 0,
+      "explanation": "SAML federation lets the identity provider authenticate users and issue assertions to each SaaS application, so applications never receive or store corporate credentials. Binding applications directly to LDAP exposes directory credentials to every application, OAuth 2.0 is an authorization framework rather than a workforce authentication standard, and RADIUS is not an application single sign-on protocol.",
+      "takeaway": "Federated protocols such as SAML deliver single sign-on without sharing user credentials with each application."
+    },
+    {
+      "set": "D",
+      "domain": "4.0",
+      "objective": "4.5",
+      "difficulty": "hard",
+      "stem": "An aerospace manufacturer's cloud team grants permanent administrator roles to twelve engineers who need elevated access only during on-call incidents. An audit flags the standing privileges as excessive. The security lead wants users to elevate only when needed, for a limited time, with approval. Which access model should be adopted?",
+      "options": [
+        "Discretionary access control with managers sharing administrator passwords",
+        "Mandatory access control based on data classification labels",
+        "Role-based access control with permanent assignment to the administrator role",
+        "Just-in-time privileged access with time-bound elevation and approval"
+      ],
+      "answer": 3,
+      "explanation": "Just-in-time privileged access with time-bound elevation and approval gives the engineers administrator rights only when an incident requires them and removes standing access. Permanent role-based assignment is the existing problem, discretionary access with shared passwords removes accountability, and mandatory access control labels data rather than managing time-bound elevation.",
+      "takeaway": "Eliminate standing privilege with just-in-time elevation that expires automatically."
+    },
+    {
+      "set": "D",
+      "domain": "4.0",
+      "objective": "4.6",
+      "difficulty": "hard",
+      "stem": "A fintech company's engineers deploy infrastructure as code into production through a CI/CD pipeline. Twice this quarter, a merge opened a public cloud storage bucket containing transaction logs. Security wants the pipeline to reject noncompliant templates before deployment. What should be implemented?",
+      "options": [
+        "Add a manual change advisory board review for every infrastructure pull request",
+        "Insert policy-as-code guardrails and IaC scanning into the pipeline to block noncompliant templates",
+        "Rely on a web application firewall to block public access after deployment",
+        "Run an annual external penetration test against the production cloud account"
+      ],
+      "answer": 1,
+      "explanation": "Policy-as-code guardrails and infrastructure-as-code scanning in the pipeline reject noncompliant templates before deployment, blocking public buckets at the source. A manual change advisory board review for every pull request is slow and does not automatically parse templates, a web application firewall cannot undo a public storage configuration, and an annual penetration test finds issues long after deployment.",
+      "takeaway": "Shift cloud guardrails left with policy-as-code checks inside the deployment pipeline."
+    },
+    {
+      "set": "D",
+      "domain": "4.0",
+      "objective": "4.7",
+      "difficulty": "easy",
+      "stem": "A county elections office has a new ransomware response playbook but has never tested it. The director wants to validate roles, escalation paths, and decision-making with minimal operational disruption while preserving evidence. Which exercise should be conducted first?",
+      "options": [
+        "A tabletop exercise that walks the team through a hypothetical incident scenario",
+        "A full-scale failover simulation that shuts down the production network",
+        "A physical penetration test of the election warehouse",
+        "A live red-team engagement against the county's voter registration system"
+      ],
+      "answer": 0,
+      "explanation": "A tabletop exercise walks the team through a hypothetical incident, checks roles and escalation paths, and exposes playbook gaps without operational disruption. A full-scale failover shuts down production, a physical penetration test evaluates facility controls rather than incident roles, and a live red-team engagement against voter systems carries unnecessary risk and does not validate the playbook itself.",
+      "takeaway": "Use tabletop exercises to validate incident roles and playbooks before live disruption."
+    },
+    {
+      "set": "D",
+      "domain": "4.0",
+      "objective": "4.7",
+      "difficulty": "medium",
+      "stem": "Following a guest-data breach at a hotel chain, the security manager wants to understand why the phishing email bypassed filtering, why the response took six hours, and what should change. The incident is contained and notifications are complete. Which activity should be performed now?",
+      "options": [
+        "Quarantine the compromised workstation again and preserve the disk image",
+        "Conduct a post-incident review with root cause analysis and update playbooks and controls",
+        "Send a second breach notification to regulators immediately",
+        "Pay the threat actor to delete the stolen data"
+      ],
+      "answer": 1,
+      "explanation": "Once containment and notifications are complete, the post-incident phase calls for a lessons-learned review with root cause analysis and updates to playbooks and controls. Re-quarantining the workstation or re-imaging the disk repeats containment rather than learning from the event, another regulatory notification without new information is not the next step, and paying the attacker is not a recovery or improvement activity.",
+      "takeaway": "Close incidents with a blameless post-incident review that changes controls and playbooks."
+    },
+    {
+      "set": "D",
+      "domain": "4.0",
+      "objective": "4.8",
+      "difficulty": "easy",
+      "stem": "A municipal transit authority's investigators suspect a payroll administrator accessed a competitor's network from an agency laptop while clocked in at a depot. HR and legal want a defensible timeline. Which sources should the investigator correlate?",
+      "options": [
+        "Only the administrator's email mailbox and deleted-items folder",
+        "A single packet capture taken from the depot wireless access point",
+        "Endpoint, proxy, VPN, authentication, and physical badge-access logs with synchronized timestamps",
+        "The employee's annual security awareness training completion record"
+      ],
+      "answer": 2,
+      "explanation": "Correlating endpoint, proxy, VPN, authentication, and physical badge-access logs with synchronized timestamps builds a defensible timeline that ties the user's network activity to their physical location. A single mailbox or a single wireless packet capture misses network and physical context, and a training completion record says nothing about the alleged activity.",
+      "takeaway": "Correlate logical and physical access logs to place a user and their actions at a specific time."
+    },
+    {
+      "set": "D",
+      "domain": "4.0",
+      "objective": "4.8",
+      "difficulty": "medium",
+      "stem": "An airline's security team investigates an intrusion that spans a hub data center and a maintenance hangar. Events from the firewall, VPN appliance, and badge system disagree by up to forty-seven seconds, making the attack sequence hard to reconstruct. What should the team configure to improve the investigation?",
+      "options": [
+        "Enable Network Time Protocol synchronization on all log sources and network devices",
+        "Increase log retention from thirty to ninety days on each device",
+        "Switch devices from UDP syslog to TCP syslog for reliable delivery",
+        "Parse logs into JSON before forwarding them to the SIEM"
+      ],
+      "answer": 0,
+      "explanation": "Enabling Network Time Protocol synchronization on all log sources and network devices aligns timestamps so events from the firewall, VPN appliance, and badge system can be placed in the correct order. Extending retention keeps skewed timestamps, TCP syslog only improves delivery reliability, and parsing logs into JSON changes format rather than correcting clock drift.",
+      "takeaway": "Synchronize clocks with NTP so cross-source timelines are reliable in an investigation."
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "cluster": "d1_ab",
+  "questions": [
+    {
+      "set": "A",
+      "domain": "1.0",
+      "objective": "1.1",
+      "difficulty": "easy",
+      "stem": "A laboratory administrator at a regional hospital learns that a legacy chemistry analyzer cannot enforce the new multifactor authentication policy. Instead of retiring the device, the security team places it on a dedicated subnet, restricts traffic to the vendor's support address, and logs every session. Which control type does this arrangement represent?",
+      "options": [
+        "Compensating",
+        "Directive",
+        "Deterrent",
+        "Corrective"
+      ],
+      "answer": 0,
+      "explanation": "This is a compensating control because the organization substitutes an alternative safeguard when the required MFA control cannot be applied to the legacy analyzer. A directive control is a policy or rule that prescribes required behavior rather than a technical substitute. A deterrent control discourages potential attackers through visible consequences, and a corrective control restores systems or data after an incident rather than compensating for a missing preventive requirement.",
+      "takeaway": "A compensating control substitutes an alternative safeguard when the required control cannot be applied to a system."
+    },
+    {
+      "set": "A",
+      "domain": "1.0",
+      "objective": "1.1",
+      "difficulty": "medium",
+      "stem": "A manufacturing firm's email gateway missed a phishing message, but endpoint detection blocked the malicious script on the user's laptop, and network segmentation prevented the compromised host from reaching the production ERP servers. The CISO wants to explain why the incident caused no data loss. Which concept does this outcome demonstrate?",
+      "options": [
+        "Least privilege",
+        "Defense in depth",
+        "Separation of duties",
+        "Mandatory access control"
+      ],
+      "answer": 1,
+      "explanation": "The outcome shows defense in depth: independent layers failed safely, so a phishing message that bypassed the email gateway was still stopped by endpoint detection and limited by network segmentation. Least privilege concerns limiting account permissions, not layered detection and containment. Separation of duties divides critical tasks among different people, and mandatory access control enforces classification labels and clearances; neither explains why multiple independent controls prevented data loss.",
+      "takeaway": "Defense in depth assumes any single control can fail and relies on independent layers to prevent data loss."
+    },
+    {
+      "set": "A",
+      "domain": "1.0",
+      "objective": "1.1",
+      "difficulty": "medium",
+      "stem": "A regional bank's contractors currently connect through a VPN that trusts any device once the user authenticates. The bank wants to reduce risk from contractors using personal laptops and is redesigning access so each request is evaluated on user identity, device health, and application sensitivity. Which security principle should guide the redesign?",
+      "options": [
+        "Implicit trust for authenticated users",
+        "Perimeter-based defense in depth",
+        "Zero Trust",
+        "Security through obscurity"
+      ],
+      "answer": 2,
+      "explanation": "Zero Trust is the guiding principle because every request is evaluated using user identity, device health, and application sensitivity rather than trusting a session after VPN authentication. Implicit trust for authenticated users is the opposite of the goal and would leave personal devices over-privileged. Perimeter-based defense in depth focuses on hardening the network edge, while security through obscurity relies on hiding implementation details, neither of which delivers per-request verification.",
+      "takeaway": "Zero Trust evaluates every request on identity, device health, and application sensitivity instead of trusting a network location."
+    },
+    {
+      "set": "A",
+      "domain": "1.0",
+      "objective": "1.2",
+      "difficulty": "medium",
+      "stem": "A logistics company's team applied a routine update to its warehouse management system. After deployment, handheld scanners on the loading dock stopped syncing because the update changed a TLS setting. The change ticket listed only the application team, and no one had mapped the scanner dependency. Which change management activity was missing?",
+      "options": [
+        "Backout planning",
+        "Version control of source code",
+        "Impact analysis involving stakeholders and dependencies",
+        "Maintenance window scheduling"
+      ],
+      "answer": 2,
+      "explanation": "The missing activity was impact analysis with stakeholder and dependency review, which would have identified that loading-dock scanners depended on the old TLS setting. Backout planning would help recover after a failure but does not prevent an unknown dependency from being missed. Version control tracks source artifacts, and maintenance window scheduling controls timing; neither would have exposed the undocumented scanner dependency.",
+      "takeaway": "Impact analysis must identify affected stakeholders and dependencies before a change is approved."
+    },
+    {
+      "set": "A",
+      "domain": "1.0",
+      "objective": "1.2",
+      "difficulty": "hard",
+      "stem": "An energy utility's OT team edits firewall rules directly on each substation gateway. During an audit after a routing outage, investigators cannot determine when a rule was changed, who changed it, or which version ran before the incident, and the written SOP still describes the old rule set. Which change management practice should the team adopt?",
+      "options": [
+        "Version control of configurations with updated documentation",
+        "A shorter password rotation interval",
+        "An application allow list on each gateway",
+        "A fail-open firewall policy during outages"
+      ],
+      "answer": 0,
+      "explanation": "The utility should adopt version control for its gateway configurations together with documentation updates, giving investigators an attributable history and a current SOP. A shorter password rotation interval addresses credential aging, not configuration traceability. An application allow list governs which software may execute on the gateway, and a fail-open firewall policy would explain unavailable traffic handling rather than record who changed rules.",
+      "takeaway": "Configuration changes need version control and documentation updates so past states and current procedures are auditable."
+    },
+    {
+      "set": "A",
+      "domain": "1.0",
+      "objective": "1.3",
+      "difficulty": "medium",
+      "stem": "A hospital's new internal API gateway uses a certificate issued by the hospital's own certificate authority. External billing partners report TLS trust errors when connecting, even though the certificate is valid and not expired. What should the security team do so partners can validate the gateway certificate?",
+      "options": [
+        "Ask the CA to reissue the certificate with a longer key length",
+        "Provide the hospital's root CA certificate to the partners' trust stores",
+        "Disable certificate revocation checks on the gateway",
+        "Replace the certificate with a self-signed certificate"
+      ],
+      "answer": 1,
+      "explanation": "The partners receive TLS trust errors because their trust stores do not include the hospital's internal root CA, so distributing that root certificate to the partners establishes the needed chain of trust. Reissuing the gateway certificate with a longer key length does not make the private CA trusted. Disabling revocation checks ignores a different validation step and weakens security, and replacing the certificate with a self-signed one would leave partners unable to validate it.",
+      "takeaway": "Internal CA certificates work externally only when the relying party trusts the CA's root certificate."
+    },
+    {
+      "set": "A",
+      "domain": "1.0",
+      "objective": "1.3",
+      "difficulty": "medium",
+      "stem": "An e-commerce company stores customer orders in a relational database. The security team wants the Social Security number field unreadable to database administrators who can query the table, while leaving the rest of the order data in plaintext for reporting. Which encryption level should the team implement?",
+      "options": [
+        "Full-disk encryption",
+        "Volume-level encryption",
+        "File-level encryption",
+        "Record-level encryption"
+      ],
+      "answer": 3,
+      "explanation": "Record-level encryption protects individual records or fields, so the SSN remains ciphertext even when a DBA queries the table while other order data stays readable for reporting. Full-disk and volume-level encryption protect the storage substrate transparently and still expose the SSN to a database user with query access. File-level encryption protects entire files rather than a single field inside a shared database.",
+      "takeaway": "Choose the encryption level that matches the data boundary: record-level protects individual fields from database users."
+    },
+    {
+      "set": "A",
+      "domain": "1.0",
+      "objective": "1.3",
+      "difficulty": "easy",
+      "stem": "A retail website stores customer password hashes in a single database table. After a breach, investigators notice that two users with the same password have identical hash values, and the hashing method computes SHA-256 once without a salt. Which change most directly addresses this weakness?",
+      "options": [
+        "Encrypt the hash column with a shared symmetric key",
+        "Add a unique per-user salt and use an adaptive password hashing function",
+        "Switch to SHA-1 so hashes compute faster",
+        "Store passwords using reversible obfuscation"
+      ],
+      "answer": 1,
+      "explanation": "A unique per-user salt ensures identical passwords produce different hashes, and an adaptive function such as Argon2 or bcrypt makes offline guessing expensive. Encrypting the hash column with a shared symmetric key is reversible by anyone holding the key and does not fix duplicate hashes. SHA-1 is faster and weaker than SHA-256, and reversible obfuscation provides no real protection for stored passwords.",
+      "takeaway": "Salt each password uniquely and use an adaptive hash so identical passwords do not produce identical stored values."
+    },
+    {
+      "set": "B",
+      "domain": "1.0",
+      "objective": "1.1",
+      "difficulty": "easy",
+      "stem": "A payroll administrator at a regional school district was promoted to supervisor and inherited domain administrator rights through an automated provisioning group. An audit finds the account can reset executive passwords and modify finance servers, although the job only requires access to payroll applications and reports. What should the security team do?",
+      "options": [
+        "Require a longer password and keep the existing permissions",
+        "Add multifactor authentication and leave the group membership unchanged",
+        "Remove the excess rights and grant only the permissions the payroll role requires",
+        "Monitor the account for unusual activity without changing access"
+      ],
+      "answer": 2,
+      "explanation": "The account should be reduced to least privilege by removing the inherited domain administrator rights and granting only payroll application and reporting permissions. A longer password or added MFA does not remove the excessive ability to reset executive passwords and modify finance servers. Monitoring alone leaves the toxic combination of rights in place, violating least privilege and increasing blast radius.",
+      "takeaway": "Least privilege limits each account to only the permissions its role requires."
+    },
+    {
+      "set": "B",
+      "domain": "1.0",
+      "objective": "1.1",
+      "difficulty": "easy",
+      "stem": "A government contractor's data center installs a mantrap with badge readers and weight sensors at its entrance, adds bollards in front of the loading dock, and puts cameras over the server cage doors. Which control category do these measures represent?",
+      "options": [
+        "Managerial/administrative",
+        "Operational",
+        "Technical/logical",
+        "Physical/environmental"
+      ],
+      "answer": 3,
+      "explanation": "The mantrap, badge readers, weight sensors, bollards, and cage cameras are physical and environmental controls that restrict physical access. Managerial or administrative controls are policies and oversight activities, operational controls are day-to-day human processes such as incident response and training, and technical or logical controls are enforced through software and system configuration.",
+      "takeaway": "Physical/environmental controls restrict who can physically reach and touch assets."
+    },
+    {
+      "set": "B",
+      "domain": "1.0",
+      "objective": "1.1",
+      "difficulty": "medium",
+      "stem": "A mortgage lender's underwriters approve loans through a system that requires a hardware token, records the authenticated identity, and stores the approval with a signed audit entry. An underwriter later denies approving a high-risk loan. Which security concept does the signed, attributable approval record support during the dispute?",
+      "options": [
+        "Non-repudiation",
+        "Availability",
+        "Data masking",
+        "Deterrence"
+      ],
+      "answer": 0,
+      "explanation": "The signed, attributable approval record supports non-repudiation by proving the underwriter's identity and the integrity of the approval, making it difficult to deny the action later. Availability concerns timely access to systems, data masking obscures sensitive values, and deterrence discourages unwanted behavior through the prospect of consequences; none establishes attributable proof of an approval.",
+      "takeaway": "Non-repudiation uses attributable, integrity-protected evidence to prevent denial of an action."
+    },
+    {
+      "set": "B",
+      "domain": "1.0",
+      "objective": "1.2",
+      "difficulty": "hard",
+      "stem": "A payment processor begins deploying a new settlement service during a maintenance window. Mid-deployment, database migrations apply successfully, but the new application code fails health checks. Reverting the database is impossible without losing transactions already queued, so the release lead obtains emergency approval to complete a corrected release forward rather than revert. Which change management concept describes this approach?",
+      "options": [
+        "Fail open",
+        "Backout plan",
+        "Rollback",
+        "Fail forward"
+      ],
+      "answer": 3,
+      "explanation": "This is fail forward: because the database migration cannot be reverted without losing queued transactions, the team completes a corrected forward release under emergency change control. A backout plan or rollback would reverse the deployment to the prior state, which is not feasible here. Fail open is a failure mode in which access is allowed when a control fails, not a change management strategy.",
+      "takeaway": "Fail forward completes a change safely when rollback is impossible, under proper change control."
+    },
+    {
+      "set": "B",
+      "domain": "1.0",
+      "objective": "1.2",
+      "difficulty": "medium",
+      "stem": "A systems engineer at a supermarket chain updates failover settings on point-of-sale payment gateways during an approved maintenance window. The change succeeds, but the next shift follows the old runbook and triggers an unnecessary outage. A review finds the change record was closed without revising the operating procedure. Which change management requirement was missed?",
+      "options": [
+        "Stakeholder notification",
+        "Post-change penetration testing",
+        "Documentation updates",
+        "Test results"
+      ],
+      "answer": 2,
+      "explanation": "The missed requirement was documentation updates, since the operating procedure still described the old failover behavior and led the next shift to cause an outage. Stakeholder notification concerns informing affected parties, and test results document validation before deployment; neither corrects the stale runbook. Post-change penetration testing is a security validation step that checks whether the change introduced exposure, not a documentation requirement, and the change in this scenario already succeeded.",
+      "takeaway": "A change is not complete until the operating procedures and documentation reflect the new state."
+    },
+    {
+      "set": "B",
+      "domain": "1.0",
+      "objective": "1.3",
+      "difficulty": "medium",
+      "stem": "A medical device manufacturer downloads a firmware update from a vendor's portal. Before installing it on production imaging equipment, the security engineer wants to confirm that the file came from the vendor and was not altered in transit. The vendor publishes a SHA-256 hash but no signature. Which cryptographic mechanism should the vendor use to provide that assurance?",
+      "options": [
+        "Encrypt the firmware with the vendor's public key",
+        "Sign the firmware with the vendor's private key",
+        "Sign the firmware with the customer's public key",
+        "Compute an HMAC with a shared secret"
+      ],
+      "answer": 1,
+      "explanation": "The vendor should sign the firmware with its private key so customers can verify the signature with the vendor's public key, confirming origin and integrity. Encrypting the firmware with the vendor's public key would only let the vendor decrypt it and does not prove who produced the file. Signing with the customer's public key is not something the vendor can do without the customer's private key, and an HMAC with a shared secret requires distributing that secret to every customer and does not provide public verifiability.",
+      "takeaway": "Digital signatures are created with the signer's private key and verified with the signer's public key."
+    },
+    {
+      "set": "B",
+      "domain": "1.0",
+      "objective": "1.3",
+      "difficulty": "hard",
+      "stem": "An insurer encrypts employee laptops with full-disk encryption. Two employees forget their credentials and the recovery keys are needed to restore access to encrypted business records. The security policy requires that IT be able to recover keys without retaining them on the laptops. Which key management practice should be implemented?",
+      "options": [
+        "Store private keys on the encrypted laptop for local recovery",
+        "Use self-signed certificates and disable recovery",
+        "Publish the keys in a CRL for centralized access",
+        "Escrow the recovery keys with a controlled custodian"
+      ],
+      "answer": 3,
+      "explanation": "The recovery keys should be escrowed with a controlled custodian so IT can restore access when employees lose credentials while the keys are not kept solely on the endpoints. Storing the keys on the encrypted laptop leaves recovery unavailable when the laptop is lost or locked, and disabling recovery with self-signed certificates removes the required recovery path. Publishing keys in a certificate revocation list is nonsensical because a CRL distributes revoked certificate status, not secret keys.",
+      "takeaway": "Escrow recovery keys with a controlled custodian so encrypted data remains recoverable without storing keys on endpoints."
+    },
+    {
+      "set": "B",
+      "domain": "1.0",
+      "objective": "1.3",
+      "difficulty": "hard",
+      "stem": "A freight forwarder sends a 20 MB daily manifest to a customs broker. The team tried encrypting the whole file by splitting it into RSA-sized chunks and encrypting each chunk with the broker's RSA-4096 public key, but the result is painfully slow and the manifest size keeps growing. An architect recommends a hybrid approach. Which design correctly applies hybrid encryption?",
+      "options": [
+        "Encrypt the manifest with a random symmetric key, then wrap that key with the broker's public key",
+        "Encrypt the manifest with the broker's public key and wrap the ciphertext in a hash",
+        "Increase the RSA key length so bulk encryption becomes faster",
+        "Encrypt the manifest with an HMAC derived from the broker's public key"
+      ],
+      "answer": 0,
+      "explanation": "Hybrid encryption uses a random symmetric key for the bulk manifest and wraps that key with the broker's asymmetric public key, so only the broker's private key can recover the session key. Chunking the file and encrypting each chunk separately with RSA is the slow approach being replaced, and adding a hash wrapper does not make asymmetric bulk encryption efficient. Increasing RSA key length makes encryption slower still, and an HMAC derived from a public key provides integrity checking rather than confidentiality.",
+      "takeaway": "Use asymmetric cryptography to protect a symmetric key, and symmetric encryption for the bulk data."
+    }
+  ]
+}

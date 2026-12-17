@@ -1,0 +1,229 @@
+{
+  "cluster": "d5_ab",
+  "questions": [
+    {
+      "set": "A",
+      "domain": "5.0",
+      "objective": "5.1",
+      "difficulty": "easy",
+      "stem": "A newly hired security manager at a regional university is reviewing the information security documentation and finds a statement requiring every university-issued laptop to use full-disk encryption with AES-256 and keys stored in the hardware TPM. The document marks the requirement as mandatory and auditable across all departments. Which type of governance artifact is this?",
+      "options": [
+        "A guideline recommending encryption practices",
+        "A standard defining a mandatory configuration baseline",
+        "A procedure for enabling encryption on laptops",
+        "A business continuity plan for laptop recovery"
+      ],
+      "answer": 1,
+      "explanation": "A standard sets mandatory, measurable requirements such as a specific cryptographic configuration that applies across the organization, so this document is a configuration standard or baseline. A guideline is advisory and does not make compliance mandatory, which contradicts the auditable requirement. A procedure would give ordered operational steps rather than the required configuration value, and a business continuity plan addresses continuing operations after disruption rather than encryption settings.",
+      "takeaway": "A standard is a mandatory, auditable requirement such as a baseline; a guideline is only a recommendation."
+    },
+    {
+      "set": "A",
+      "domain": "5.0",
+      "objective": "5.1",
+      "difficulty": "medium",
+      "stem": "A warehouse manager at a national electronics distributor learns that a regional flood has closed the primary fulfillment center. Leadership asks for the document that defines how customer orders will continue at acceptable levels from a secondary site, who declares activation, and the maximum tolerable disruption, separately from any steps for restoring IT systems. Which document should be provided?",
+      "options": [
+        "The disaster recovery plan",
+        "The incident response plan",
+        "The business continuity plan",
+        "The risk treatment register"
+      ],
+      "answer": 2,
+      "explanation": "The business continuity plan describes how critical business functions keep operating at acceptable levels during a disruption and who activates the alternate arrangement. A disaster recovery plan focuses on restoring IT systems and data rather than the business process itself. An incident response plan covers detecting and containing security incidents, not sustaining order fulfillment, and a risk treatment register records risk decisions rather than operational continuity procedures.",
+      "takeaway": "Business continuity keeps the business running; disaster recovery brings technology back."
+    },
+    {
+      "set": "A",
+      "domain": "5.0",
+      "objective": "5.2",
+      "difficulty": "medium",
+      "stem": "A mid-sized regional bank's risk committee reviews the risk of a data breach at its online banking platform. Mitigation would cost more than the expected annual loss, and the bank cannot shut down the service because customers depend on it. The committee buys a cyber-liability policy with a $25 million limit covering breach response and liability claims. Which risk treatment does this represent?",
+      "options": [
+        "Risk transfer through insurance",
+        "Risk mitigation through technical controls",
+        "Risk avoidance by discontinuing the service",
+        "Risk acceptance with a documented exception"
+      ],
+      "answer": 0,
+      "explanation": "Purchasing insurance shifts the financial consequence of the risk to the insurer, which is risk transfer. Risk mitigation would mean funding controls that reduce the likelihood or impact, which the committee decided was too expensive. Risk avoidance would mean stopping the activity, and the bank specifically cannot discontinue the service. Risk acceptance would leave the loss with the bank and require documenting a decision to tolerate it, not paying a third party to absorb it.",
+      "takeaway": "Insurance shifts financial loss to another party; that is transfer, not acceptance."
+    },
+    {
+      "set": "A",
+      "domain": "5.0",
+      "objective": "5.3",
+      "difficulty": "easy",
+      "stem": "A county government's IT department already has a signed master services agreement with a systems integrator. A new identity-management project requires a document that defines specific deliverables, named resources, milestones, timeline, and acceptance criteria for this engagement. Which agreement should the county use to capture these project-specific obligations?",
+      "options": [
+        "A memorandum of understanding",
+        "A master services agreement",
+        "A non-disclosure agreement",
+        "A statement of work"
+      ],
+      "answer": 3,
+      "explanation": "A statement of work scopes a specific engagement by listing deliverables, named resources, milestones, schedule, and acceptance criteria, which is exactly what the identity-management project needs. A master services agreement sets overarching legal terms for the relationship but leaves project scope to a separate document. A memorandum of understanding records broad intent between parties without binding deliverables, and a non-disclosure agreement only protects confidential information, so neither captures the project scope.",
+      "takeaway": "Master agreements set the relationship; the statement of work sets the specific deliverables."
+    },
+    {
+      "set": "A",
+      "domain": "5.0",
+      "objective": "5.4",
+      "difficulty": "hard",
+      "stem": "A litigation counsel at a national retailer notifies IT that a former supplier has sued over disputed invoices. The notice names fourteen employees whose email and chat records may be evidence. The messaging administrator is scheduled to run the normal ninety-day retention job tonight, which would delete the oldest records. What must the administrator do before that run?",
+      "options": [
+        "Allow retention to run because the messages exceed the policy period",
+        "Suspend scheduled deletion for the named custodians and preserve their records",
+        "Export the entire company mailbox store to cold storage and let deletion continue",
+        "Delete the named custodians' records and report to counsel that they are unavailable"
+      ],
+      "answer": 1,
+      "explanation": "A legal hold requires the organization to stop routine destruction of potentially relevant records and preserve them for the matter, so deletion must be suspended for the named custodians. Letting the retention policy delete the records destroys evidence and invites sanctions for spoliation. Exporting the whole store to cold storage while letting the scheduled deletion run still removes the custodians' records from the live system and does not suspend the hold, so it fails the obligation. Deleting the records and then reporting unavailability is the same spoliation failure. Preserving only what the hold names is the defensible, scoped action.",
+      "takeaway": "A legal hold overrides retention schedules; suspend destruction of records that may be evidence."
+    },
+    {
+      "set": "A",
+      "domain": "5.0",
+      "objective": "5.5",
+      "difficulty": "easy",
+      "stem": "A SaaS company hires an external team to test its public web applications. The team receives only domain names and authorization to attack from the internet; it is given no source code, network diagrams, or credentials. The team must find and exploit flaws the way an outside attacker would. Which engagement model is being used?",
+      "options": [
+        "A known-environment penetration test",
+        "A physical penetration test",
+        "An unknown-environment penetration test",
+        "An integrated penetration test"
+      ],
+      "answer": 2,
+      "explanation": "Testing with no inside information and only external addresses and authorization is an unknown-environment test, where testers work like an outside attacker. A known-environment test would supply diagrams, source, and credentials to simulate a knowledgeable insider. A physical test targets facilities and access controls rather than web applications, and an integrated test combines offensive and defensive teams working together rather than an external black-box engagement.",
+      "takeaway": "Unknown environment means no credentials or internal information; the tester starts from the attacker's outside view."
+    },
+    {
+      "set": "A",
+      "domain": "5.0",
+      "objective": "5.6",
+      "difficulty": "medium",
+      "stem": "The CISO of a state agency reports 96 percent completion of the annual security awareness course, yet two employees recently wired funds to a fraudulent invoice. The board asks for evidence that the program is actually changing behavior rather than just recording attendance. Which metric best demonstrates that the awareness program is reducing risk?",
+      "options": [
+        "Trend in phishing simulation click and reporting rates",
+        "Percentage of staff who completed the LMS course",
+        "Number of awareness emails distributed each month",
+        "Total training hours logged per employee"
+      ],
+      "answer": 0,
+      "explanation": "Click and reporting rates from phishing simulations measure how employees behave when confronted with a real lure, so a falling click rate and rising reporting rate show the training is affecting behavior. Course completion percentage, emails sent, and hours logged all measure activity or participation, not whether staff can recognize and report an attack. Those output measures can stay high while behavior stays weak, as the two fraudulent payments demonstrate.",
+      "takeaway": "Measure behavior with simulation click and report rates, not attendance or activity counts."
+    },
+    {
+      "set": "B",
+      "domain": "5.0",
+      "objective": "5.1",
+      "difficulty": "medium",
+      "stem": "An on-call engineer at a cloud provider receives an alert that a customer's API key was committed to a public repository. The team maintains a document that lists the ordered steps for revoking the key, rotating secrets, invalidating active sessions, and confirming the fix with specific checks. Which type of governance artifact is the engineer following?",
+      "options": [
+        "A password standard",
+        "An acceptable use policy",
+        "A configuration guideline",
+        "A procedure or runbook"
+      ],
+      "answer": 3,
+      "explanation": "A procedure, often called a runbook when it covers operational tasks, gives the ordered steps and checks for executing a task consistently. A password standard states required parameters such as length and complexity but not ordered remediation actions. An acceptable use policy sets rules for how staff may use company systems, and a guideline offers recommendations without step-by-step instructions.",
+      "takeaway": "Policies state rules, standards state requirements, and procedures or runbooks state the ordered steps."
+    },
+    {
+      "set": "B",
+      "domain": "5.0",
+      "objective": "5.2",
+      "difficulty": "hard",
+      "stem": "A risk analyst at a regional insurer estimates that a ransomware event on the claims processing system would cost $750,000 in downtime, recovery, and customer credits. Historical claims data shows an event of this type occurs about once every four years. The risk register currently rates the event as medium likelihood. What is the annualized loss expectancy that should be recorded?",
+      "options": [
+        "$750,000",
+        "$187,500",
+        "$3,000,000",
+        "$93,750"
+      ],
+      "answer": 1,
+      "explanation": "Annualized loss expectancy is the single-loss expectancy multiplied by the annualized rate of occurrence, so $750,000 times one-quarter of an event per year equals $187,500. The $750,000 figure is the single-loss expectancy, the cost of one event, and is not yet annualized. The $3,000,000 figure comes from treating the four-year interval as a multiplier, and $93,750 halves the correct value by misreading the frequency as one event every eight years.",
+      "takeaway": "ALE equals SLE times ARO; convert the occurrence interval into events per year first."
+    },
+    {
+      "set": "B",
+      "domain": "5.0",
+      "objective": "5.2",
+      "difficulty": "hard",
+      "stem": "A wealth management firm's board sets its risk appetite at no more than $2 million in expected annual loss. A new trading platform introduces an annualized loss expectancy of $3.5 million from a data-integrity failure. A proposed set of controls would cost $400,000 per year and lower that expectancy to $1.6 million. What should the risk committee recommend?",
+      "options": [
+        "Accept the risk and record management's approval",
+        "Transfer the risk by buying insurance and take no other action",
+        "Implement the controls because residual risk falls within the board's appetite",
+        "Avoid the risk by rejecting the trading platform"
+      ],
+      "answer": 2,
+      "explanation": "The controls reduce residual expected loss to $1.6 million, which sits inside the board's $2 million appetite, and the reduction far outweighs the $400,000 annual cost, so implementing them is the right treatment. Accepting the $3.5 million exposure exceeds the stated appetite and would violate board direction. Insurance transfers some financial loss but is not defined here to bring the exposure within appetite, and rejecting the platform is unnecessary when a proportionate control achieves compliance with the appetite.",
+      "takeaway": "Choose treatment by comparing residual risk to the stated appetite and the cost of the control."
+    },
+    {
+      "set": "B",
+      "domain": "5.0",
+      "objective": "5.3",
+      "difficulty": "medium",
+      "stem": "A community bank's core payment processor holds its most sensitive customer data and supplies a SOC 2 Type II report each year. The bank's internal audit team also wants the contractual ability to visit the vendor's site, interview staff, and test controls whenever it chooses. Which contract provision should the bank's legal team negotiate?",
+      "options": [
+        "A right-to-audit clause",
+        "A service-level agreement",
+        "A mutual non-disclosure agreement",
+        "An indemnification clause"
+      ],
+      "answer": 0,
+      "explanation": "A right-to-audit clause gives the customer contractually enforceable permission to examine the vendor's controls, records, and facilities, which is what the internal audit team is requesting. A service-level agreement defines uptime and performance targets with remedies, not inspection rights. A non-disclosure agreement limits how information is shared, and an indemnification clause allocates who pays for losses, so neither grants access to test the vendor.",
+      "takeaway": "If you need to verify a vendor's controls yourself, put a right-to-audit clause in the contract."
+    },
+    {
+      "set": "B",
+      "domain": "5.0",
+      "objective": "5.4",
+      "difficulty": "medium",
+      "stem": "A regional health insurer receives a written request from a policyholder asking it to stop using her claims data for wellness-program profiling while the insurer still administers her policy. The data is required for policy administration and cannot be deleted. Which privacy obligation should the privacy office apply?",
+      "options": [
+        "Erase the policyholder's data under the right to be forgotten",
+        "Restrict further processing for profiling while retaining data needed for the policy",
+        "Correct inaccurate profile attributes within ten days",
+        "Provide a copy of the data and resume profiling as before"
+      ],
+      "answer": 1,
+      "explanation": "The right to restrict processing lets an individual object to a specific secondary use, such as profiling, while the organization keeps data it still needs for the contract or legal obligation. Erasure under the right to be forgotten is unavailable because the data remains necessary for policy administration. Correction addresses inaccurate records, which is not the request, and providing a copy while continuing the profiling ignores the objection entirely.",
+      "takeaway": "Restriction lets you stop a specific secondary use without deleting data the contract still requires."
+    },
+    {
+      "set": "B",
+      "domain": "5.0",
+      "objective": "5.5",
+      "difficulty": "easy",
+      "stem": "An auditor at a hospital is evaluating whether user access was granted with proper approvals. During the quarter, 1,150 provisioning tickets were closed. The auditor selects 65 tickets at random and examines the approval evidence supporting each one. Which data-gathering technique is the auditor using?",
+      "options": [
+        "Questionnaire",
+        "Interview",
+        "Benchmarking",
+        "Sampling"
+      ],
+      "answer": 3,
+      "explanation": "Examining a subset of the population, here randomly selected provisioning tickets, is sampling, which lets the auditor draw conclusions about the whole population of closed tickets. A questionnaire collects written answers from control owners rather than examining records. An interview gathers testimony, and benchmarking compares the organization's practices with peer or reference standards rather than testing individual transactions.",
+      "takeaway": "Testing a representative subset of records is sampling; it supports conclusions about the full population."
+    },
+    {
+      "set": "B",
+      "domain": "5.0",
+      "objective": "5.6",
+      "difficulty": "medium",
+      "stem": "A credit union's security team notices that tellers and wire-desk staff repeatedly fall for callers who impersonate vendors and pressure them into urgent transfers. The general annual awareness course has not reduced these losses. The CISO wants short, role-specific sessions on impersonation and wire-fraud schemes for those teams. Which training approach should be used?",
+      "options": [
+        "Initial onboarding training for new hires",
+        "General annual awareness training for all staff",
+        "Targeted role-based training for high-risk teams",
+        "Corrective training assigned after a confirmed incident"
+      ],
+      "answer": 2,
+      "explanation": "Targeted training focuses on the threats and duties of a specific role or group, so sessions built for tellers and wire-desk staff on impersonation and wire fraud match the observed risk. Initial onboarding reaches new hires once and would miss the employees currently exposed. General annual training is what already failed to change behavior, and corrective training is triggered after an individual incident and usually addresses the offender rather than the whole group's exposure.",
+      "takeaway": "When a specific role faces a specific threat, deliver targeted training rather than more general awareness."
+    }
+  ]
+}
