@@ -1,0 +1,20 @@
+[
+ {
+  "n": 2,
+  "verdict": "RESOLVED",
+  "issue": "",
+  "fix": ""
+ },
+ {
+  "n": 13,
+  "verdict": "STILL_BROKEN",
+  "issue": "Scope fix worked (ask is now pure 2.1 prioritization), but the rewrite left a dangling meta-sentence in the explanation: 'The reviewer is right that confirming applicability is a separate activity' — no reviewer exists in the stem, it argues with nobody, and it re-imports the 4.3 applicability-confirmation concept the rewrite was meant to purge (same stale text ships in bank.json qid 8e58b6377d).",
+  "fix": "Delete the final explanation sentence, or replace it with a stem-anchored one, e.g. 'Whether the vulnerable configuration parser is actually reachable in this environment determines whether the published severity matters here.'"
+ },
+ {
+  "n": 14,
+  "verdict": "RESOLVED",
+  "issue": "",
+  "fix": ""
+ }
+]

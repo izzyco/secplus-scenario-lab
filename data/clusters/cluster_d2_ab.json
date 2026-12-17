@@ -206,7 +206,7 @@
         "The scanner's own severity label, because the scanner knows the organization's configuration"
       ],
       "answer": 0,
-      "explanation": "Prioritization combines the severity of a flaw with the likelihood it will be exploited in this environment, and reachability of the affected code path is exactly that environmental factor. The base score describes intrinsic severity, so treating 8.1 as automatically dominant misreads how CVSS is meant to be used. CVE identifiers are catalogue references rather than severity rankings, and a scanner cannot confirm applicability when it cannot see the configuration, so its label is not a reliable basis for priority. The reviewer is right that confirming applicability is a separate activity, but the priority characteristic here is reachability.",
+      "explanation": "Prioritization combines the severity of a flaw with the likelihood it will be exploited in this environment, and reachability of the affected code path is exactly that environmental factor. The base score describes intrinsic severity, so treating 8.1 as automatically dominant misreads how CVSS is meant to be used. CVE identifiers are catalogue references rather than severity rankings, and a scanner cannot confirm applicability when it cannot see the configuration, so its label is not a reliable basis for priority. The practical next step for this engineer is separate from the priority question and belongs to vulnerability management.",
       "takeaway": "Score sets severity; environment sets likelihood, and priority needs both."
     },
     {

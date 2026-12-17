@@ -1,7 +1,7 @@
 {
  "exam": "SY0-801",
  "version": "V8",
- "built_at": "2026-12-17T04:21:37+00:00",
+ "built_at": "2026-12-17T04:29:23+00:00",
  "questions": [
   {
    "qid": "c231dc9541",
@@ -1445,7 +1445,7 @@
     "Whether the vulnerable code path is reachable in this environment, because likelihood and local impact set priority once the base severity is known"
    ],
    "answer": 3,
-   "explanation": "Prioritization combines the severity of a flaw with the likelihood it will be exploited in this environment, and reachability of the affected code path is exactly that environmental factor. The base score describes intrinsic severity, so treating 8.1 as automatically dominant misreads how CVSS is meant to be used. CVE identifiers are catalogue references rather than severity rankings, and a scanner cannot confirm applicability when it cannot see the configuration, so its label is not a reliable basis for priority. The reviewer is right that confirming applicability is a separate activity, but the priority characteristic here is reachability.",
+   "explanation": "Prioritization combines the severity of a flaw with the likelihood it will be exploited in this environment, and reachability of the affected code path is exactly that environmental factor. The base score describes intrinsic severity, so treating 8.1 as automatically dominant misreads how CVSS is meant to be used. CVE identifiers are catalogue references rather than severity rankings, and a scanner cannot confirm applicability when it cannot see the configuration, so its label is not a reliable basis for priority. The practical next step for this engineer is separate from the priority question and belongs to vulnerability management.",
    "takeaway": "Score sets severity; environment sets likelihood, and priority needs both."
   },
   {
@@ -2911,20 +2911,20 @@
    "takeaway": "Targeted theft of designs and pricing linked to a rival signals a competitor actor."
   },
   {
-   "qid": "6613c4dbff",
+   "qid": "a9a3bd6ecc",
    "set": "D",
    "domain": "1.0",
    "objective": "1.1",
    "difficulty": "medium",
-   "stem": "A freight company's yard already has a solid perimeter fence and a locked gate for scheduled deliveries. Management wants to reduce the theft of freight that drivers have been slipping out through a gap where two fence panels meet. The company will not repair the gap, because closing it would require a raised loading dock and would delay customer deliveries. Instead, the company approves signage warning of camera coverage and scheduled visible patrols by a contracted guard who observes from the yard office and never intercepts anyone. Which control type is that?",
+   "stem": "A freight company's yard already has an intact perimeter fence, a locked gate for scheduled deliveries, and a working gate camera. Management wants to reduce the theft of freight that has gone missing on a handful of overnight shifts. The security team cannot add a second lock or a covered dock without delaying deliveries, so it adds signage warning of camera coverage and scheduled visible patrols by a contracted guard who observes from the yard office and never intercepts anyone. Which control type do the signage and patrols represent?",
    "options": [
     "Corrective, because the patrols retrieve stolen freight and return it to the yard",
-    "Compensating, because the patrols make up for a control that failed, namely the damaged fence panels",
+    "Compensating, because the patrols make up for a control that failed, namely the missing freight",
     "Deterring, because the warning signs and visible patrols discourage the behavior without blocking legitimate access",
     "Preventive, because the patrols stop drivers from removing freight once they are observed"
    ],
    "answer": 2,
-   "explanation": "The chosen measures work by making unwanted behavior appear likely to be noticed and punished, which is the definition of a deterrent: it discourages without physically preventing it. The guard observes rather than intercepting, so nothing physically blocks the gap and the control is not preventive. Nothing here repairs damage or restores a known-good state, so it is not corrective. Compensation would mean substituting a different control for a control that failed and is no longer usable, and no existing control failed here; the patrols are added to discourage, so that pattern does not apply.",
+   "explanation": "The chosen measures work by making unwanted behavior appear likely to be noticed and punished, which is the definition of a deterrent: it discourages without physically preventing it. The guard observes rather than intercepting, so nothing physically blocks the behavior and the control is not preventive. Nothing here repairs damage or restores a known-good state, so it is not corrective. Compensation would mean substituting a different control for a control that failed and is no longer usable, and no control failed here, so that pattern does not apply.",
    "takeaway": "Deterrence discourages, prevention blocks, correction repairs, and compensation covers a gap in another control."
   },
   {

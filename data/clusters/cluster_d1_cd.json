@@ -134,15 +134,15 @@
       "domain": "1.0",
       "objective": "1.1",
       "difficulty": "medium",
-      "stem": "A freight company's yard already has a solid perimeter fence and a locked gate for scheduled deliveries. Management wants to reduce the theft of freight that drivers have been slipping out through a gap where two fence panels meet. The company will not repair the gap, because closing it would require a raised loading dock and would delay customer deliveries. Instead, the company approves signage warning of camera coverage and scheduled visible patrols by a contracted guard who observes from the yard office and never intercepts anyone. Which control type is that?",
+      "stem": "A freight company's yard already has an intact perimeter fence, a locked gate for scheduled deliveries, and a working gate camera. Management wants to reduce the theft of freight that has gone missing on a handful of overnight shifts. The security team cannot add a second lock or a covered dock without delaying deliveries, so it adds signage warning of camera coverage and scheduled visible patrols by a contracted guard who observes from the yard office and never intercepts anyone. Which control type do the signage and patrols represent?",
       "options": [
         "Deterring, because the warning signs and visible patrols discourage the behavior without blocking legitimate access",
         "Preventive, because the patrols stop drivers from removing freight once they are observed",
         "Corrective, because the patrols retrieve stolen freight and return it to the yard",
-        "Compensating, because the patrols make up for a control that failed, namely the damaged fence panels"
+        "Compensating, because the patrols make up for a control that failed, namely the missing freight"
       ],
       "answer": 0,
-      "explanation": "The chosen measures work by making unwanted behavior appear likely to be noticed and punished, which is the definition of a deterrent: it discourages without physically preventing it. The guard observes rather than intercepting, so nothing physically blocks the gap and the control is not preventive. Nothing here repairs damage or restores a known-good state, so it is not corrective. Compensation would mean substituting a different control for a control that failed and is no longer usable, and no existing control failed here; the patrols are added to discourage, so that pattern does not apply.",
+      "explanation": "The chosen measures work by making unwanted behavior appear likely to be noticed and punished, which is the definition of a deterrent: it discourages without physically preventing it. The guard observes rather than intercepting, so nothing physically blocks the behavior and the control is not preventive. Nothing here repairs damage or restores a known-good state, so it is not corrective. Compensation would mean substituting a different control for a control that failed and is no longer usable, and no control failed here, so that pattern does not apply.",
       "takeaway": "Deterrence discourages, prevention blocks, correction repairs, and compensation covers a gap in another control."
     },
     {

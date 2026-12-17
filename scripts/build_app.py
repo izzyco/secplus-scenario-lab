@@ -294,6 +294,14 @@ footer.page{border-top:1px solid var(--border);margin-top:34px;padding:22px 0 30
 </header>
 
 <main>
+<noscript>
+  <div class="wrap" style="padding-top:24px">
+    <div class="card">
+      <b>This practice app needs JavaScript.</b>
+      <p class="note" style="margin-top:8px">Enable JavaScript for this page to load the question bank and run the quiz. Nothing is sent anywhere — the questions are embedded in this file and your answers stay in this browser.</p>
+    </div>
+  </div>
+</noscript>
 <!-- ============ HOME ============ -->
 <div id="screenHome">
   <section class="block wrap">
